@@ -1,0 +1,7 @@
+- Requires HeliSim Core 1.6.0.0. Keyboard and mouse now fly the cyclic and pedals through HeliSim's rate command: a key or the mouse asks for a rate, and the aircraft holds its attitude on release
+- Ground taxi is HeliSim's: the Simple Flight Model taxi drive is removed, and keyboard and mouse pilots get HeliSim's auto taxi (forward key holds 6 kt, back key 6 kt backward, released brings the aircraft to a stop) and the taxi pedal regime
+- The parking brake lever, the Parking Brake keybind and HeliSim's own parking brake are now one control, so the lever, the advisory and the brake always agree
+- Torque in forward flight now follows gross weight and air density: a heavier aircraft, or the same aircraft in thin air, takes more torque at speed. Sea level, 15 C at 18,000 lb is unchanged
+- MFD velocity readouts no longer flicker - they read HeliSim's smoothed velocities
+- Known issue: on the ground the aircraft slides rather than rolls on its wheels, so taxi needs far more power than it should
+- Slower at altitude: at max range torque the aircraft now loses speed with height, about 140 kt at sea level, 135 kt at 4,000 ft and 126 kt at 8,000 ft on a 20 C day (it held 132 kt at 8,000 ft before). The altitude drag is scaled from the AH-64D's until it is fitted to the UH-60's own chart

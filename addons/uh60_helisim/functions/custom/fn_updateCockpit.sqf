@@ -46,7 +46,7 @@ if (local _heli) then {
 //HeliSim's state for the pages, in m, m/s, deg and g - each page scales it to what it shows.
 //Where the aircraft is local, like the fuel. Slots: main\script_macros.hpp, USERMFDV_*.
 if (local _heli) then {
-    (_heli getVariable ["bmkhs_velModelSpaceNoWind", [0, 0, 0]]) params ["_velX", "_velY"];
+    (_heli getVariable ["bmkhs_velModelSpaceNoWindFiltered", [0, 0, 0]]) params ["_velX", "_velY"];
     _heli setUserMFDvalue [37,  _velX];                                                    //VELOCITYX
     _heli setUserMFDvalue [38,  _velY];                                                    //VELOCITYY
     //The altimeters' own steps and range: baro in 10 ft, 0-20000 ft; radar in 10 ft above 50 ft,

@@ -10,6 +10,10 @@
     nrLimits[]         = {0.90, 1.05, 1.10, 1.10};
     nrLimitsPowerOn[]  = {0.95, 1.01, 1.07, 1.07};    //fn_updateLimits
     nrLimitsPowerOff[] = {0.90, 1.05, 1.10, 1.10};
+    //Cyclic lift coefficients against collective - {scale at the floor, collective at the floor, collective at full}
+    cyclicFade[]       = {0.5, 0.20, 0.30};
+    //Gross mass the main rotor tables were fitted at - 18,000 lb. Core adjusts lift for weight from it.
+    fitGrossMass       = 8165; //kg
     class SimpleRotors {
         class SimpleRotor01 {
             type             = "main";

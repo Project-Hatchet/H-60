@@ -260,7 +260,7 @@ class interaction {
       animStates[] = {1, 0};
       animLabels[] = {"ON", "OFF"};
       animEnd="_this call vtx_uh60_ground_fnc_wheelBrakes;";
-      animStart="";
+      animStart="[(_this # 0), 'parkBrake', (_this # 2)] call vtx_uh60_helisim_fnc_cockpitInteract";
       interactionCondition="";
       radius=0.1;
       animSpeed=3;

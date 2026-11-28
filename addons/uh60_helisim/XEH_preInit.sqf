@@ -41,10 +41,16 @@ vtx_uh60_helisim_fdLights = createHashMapFromArray [
         };
 
         case "controlMoved": {
-            //Hatchet animates the cockpit - nothing here moves a switch. See docs/HATCHET.md.
+            //Hatchet animates the cockpit on a click - see docs/HATCHET.md. The parking brake
+            //handle is moved from here, so a bind, a click and the other seat all leave it where Core has it.
             _data params ["_name", "_idx", "_prevIdx", "_value", "_posName"];
 
             switch (_name) do {
+                case "parkBrake": {
+                    //3 is the handle's animSpeed in the Hatchet interaction
+                    _heli animateSource ["Handle_wheelbrake", _value, 3];
+                    [_heli, true, ["OFF", "ON"] select (_value > 0.5)] call vtx_uh60_ground_fnc_wheelBrakes;
+                };
                 case "apuBtn": {
                     ["vtx_uh60_helisim_playAPUSound", [_heli, _value > 0]] call CBA_fnc_globalEvent;
                 };

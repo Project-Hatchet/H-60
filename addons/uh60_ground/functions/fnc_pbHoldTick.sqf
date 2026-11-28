@@ -20,7 +20,7 @@
 params ["_vehicle"];
 #include "\bmkhs_helisim\functions\core\core.hpp"
 
-// tuning knobs (one-time init; console-tunable live like the taxi set)
+// tuning knobs (one-time init; console-tunable live)
 if (isNil "vtx_uh60_pbHoldMaxSlope") then {
     vtx_uh60_pbHoldDamp     = 0.15; // horizontal velocity multiplier per tick
     vtx_uh60_pbHoldMaxKts   = 4.3;  // ground speed above this (8 km/h) the hold stands down (takeoff/rollout)

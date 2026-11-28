@@ -180,6 +180,19 @@ class Controls {
         };
     };
 
+    //Parking brake lever, set at rest. Named by Wheels brakeControl.
+    class ParkBrake {
+        variableName = "parkBrake";
+        hctInteraction[] = {"startUp", "l_wheelbrake"};
+        rest         = 1;
+        wraps        = 1;
+        networked    = 1;
+        class Positions {
+            class Off { displayName = "Parking Brake - Off"; value = 0;  };
+            class On  { displayName = "Parking Brake - On";  value = 1;  };
+        };
+    };
+
     //Power control levers, Off/Idle/Fly. FLY blocked by the rotor brake
     class Eng1PowerLever {
         variableName = "eng1PwrLvr";
