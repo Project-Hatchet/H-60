@@ -3,5 +3,5 @@
 - The parking brake lever, the Parking Brake keybind and HeliSim's own parking brake are now one control, so the lever, the advisory and the brake always agree
 - Torque in forward flight now follows gross weight and air density: a heavier aircraft, or the same aircraft in thin air, takes more torque at speed. Sea level, 15 C at 18,000 lb is unchanged
 - MFD velocity readouts no longer flicker - they read HeliSim's smoothed velocities
-- Known issue: on the ground the aircraft slides rather than rolls on its wheels, so taxi needs far more power than it should
+- Ground taxi on the rotor: the aircraft now rolls, stops, brakes and runs down a slope on its wheels from the rotor's push, where before it would not move until the rotor lifted nearly all its weight. The parking brake holds it through HeliSim, which replaces the old slope hold
 - Slower at altitude: at max range torque the aircraft now loses speed with height, about 140 kt at sea level, 135 kt at 4,000 ft and 126 kt at 8,000 ft on a 20 C day (it held 132 kt at 8,000 ft before). The altitude drag is scaled from the AH-64D's until it is fitted to the UH-60's own chart

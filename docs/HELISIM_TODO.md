@@ -63,9 +63,9 @@ Do after the H-60 HeliSim integration is complete.
 - [ ] **Tune the flight director.** It is Core's now (`FMC >> FlightDirector`, `uh60_fd`
   deleted); its gains in `helisim_flightControls.hpp` are a first cut. Fly each mode - RALT,
   ALT, ALTP capture, IAS, HDG (by bank above 20 kt, by pedal below), FMS and HVR - and tune.
-- [ ] **Ground handling outside HeliSim.** `uh60_ground` taxi and parking-brake hold
-  (`fnc_taxiTick`, `fnc_pbHoldTick`) set the aircraft's velocity directly. Decide whether
-  HeliSim owns ground handling (a Core item if so) and move it there.
+- [x] **Ground handling outside HeliSim.** HeliSim owns it: Core moves an aircraft on Arma's
+  wheels over the ground itself (`hasArmaWheels`, Core 1.6.0.0). `fnc_taxiTick` and
+  `fnc_pbHoldTick` are gone.
 - [ ] **MH-60S seats.** Its classes were not in the seat measurement, so they count pilots
   only.
 - [ ] **Finish tuning the control mixing.** All mixes come from the rig
