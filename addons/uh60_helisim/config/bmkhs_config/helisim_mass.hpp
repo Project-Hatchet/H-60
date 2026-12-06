@@ -15,6 +15,11 @@
     aftCgLimit          = 1.180;    //m, FS 364.5
     comCorrection[]     = {0.0, 0.0, 0.3};
 
+    //Inertia tensor about the center of mass, model space: {pitch, roll, yaw}, then {xy, xz, yz}. The UH-60's
+    //published values at 16,000 lb (38,512 / 4,659 / 36,796 slug ft2, Ixz 1,882). Read with useCoreRigidBody.
+    inertia[]         = {52215, 6317, 49889}; //kg m2
+    inertiaProducts[] = {0, 0, 2552};         //kg m2
+
 /////////////////////////////////////////////////////////////////////////////////////////////
 // Indexed mass items ///////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////

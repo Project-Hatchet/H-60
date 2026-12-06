@@ -155,7 +155,7 @@
             gate[]      = {{"UTIL_HYD", 1260}, "bmkhs_dcBusOn"};
             pitch[]     = {0.0026, 0.0000, 0.000035, 0.00};
             roll[]      = {0.0017, 0.0000, 0.000035, 0.00};
-            yaw[]       = {0.0052, 0.00087, 0.00044, 0.002523};
+            yaw[]       = {0.0156, 0.00261, 0.00132, 0.002523};
         };
         class AttitudeHold {
             gate[]      = {{"UTIL_HYD", 1260}, "bmkhs_dcBusOn"};
@@ -172,7 +172,7 @@
         class AltitudeHold {
             gate[]      = {{"UTIL_HYD", 1260}, "bmkhs_dcBusOn"};
             rad[]       = {0.015, 0.00003, 0.0015, 0.05};
-            bar[]       = {0.015, 0.00003, 0.0015, 0.05};
+            bar[]       = {0.015, 0.006, 0.015, 0.15};
         };
         class HeadingHold {
             gate[]      = {{"UTIL_HYD", 1260}, "bmkhs_dcBusOn"};
@@ -180,8 +180,8 @@
             blendToKts  = 50;
             trnEnterBankDeg = 0;
             trnExit[]   = {2, 2, 2};
-            hdg[]       = {0.0750, 0.0200, 0.0050, 0.1};
-            trn[]       = {0.2500, 0.0600, 0.3000, 0.1};      //integral holds the pedal that centres the ball
+            hdg[]       = {0.2250, 0.0600, 0.0150, 0.1};
+            trn[]       = {0.7500, 0.1800, 0.9000, 0.1};      //integral holds the pedal that centres the ball
         };
         //The FD panel: RALT, ALTP, ALT, IAS, HDG, FMS (nav) and HVR. Gains are a first cut - tune.
         class FlightDirector {
@@ -201,7 +201,7 @@
             ias[]         = {0.5000, 0.0500, 0.0000, 5};      //kt to deg
             pitch[]       = {0.0925, 0.0025,  0.0450, 0.1};
             roll[]        = {0.0400, 0.0015,  0.0180, 0.03};    //integral trims out a standing bank
-            yaw[]         = {0.0750, 0.0200,  0.0050, 0.1};
+            yaw[]         = {0.2250, 0.0600,  0.0150, 0.1};
             hvrPitch[]    = {1.0000, 0.2000, 0.0000, 5};      //kt to deg
             hvrRoll[]     = {1.0000, 0.2000, 0.0000, 5};
         };
@@ -210,14 +210,15 @@
     //Keyboard and mouse rate command: control per deg/s of rate error
     pidRateCommandPitch[] = {0.0300, 0.1500, 0.00030, 1.0};
     pidRateCommandRoll[]  = {0.0150, 0.0750, 0.00015, 1.0};
-    pidRateCommandYaw[]   = {0.0200, 0.0500, 0.00020, 1.0};
-    //Auto-pedal
-    pidAutoPedalHdg[]   = {0.1000, 0.0050, 0.0500, 0.15};
-    pidAutoPedalNtt[]   = {0.0150, 0.0080, 0.0100, 0.15};   //kp half the AH-64D's - hitched into NTT
-    pidAutoPedalAero[]  = {0.6000, 0.5000, 0.4000, 0.1};
-    pidAutoPedalTaxi[]  = {0.0100, 0.0020, 0.0020, 0.15};
+    pidRateCommandYaw[]   = {0.0800, 0.2000, 0.00080, 1.0};
+    //Auto-pedal - the pilot's feet: the limit is the whole pedal (the hover alone takes 0.41 left). Aero: its
+    //third value is pedal per deg/s of yaw rate, its limit keeps a full-power acceleration off the pedal stop
+    pidAutoPedalHdg[]   = {0.0400, 0.0080, 0.0400, 1.00};
+    pidAutoPedalNtt[]   = {0.0600, 0.0320, 0.0400, 1.00};   //kp half the AH-64D's - hitched into NTT
+    pidAutoPedalAero[]  = {2.4000, 8.0000, 0.0300, 0.50};
+    pidAutoPedalTaxi[]  = {0.0400, 0.0080, 0.0080, 1.00};
     //Heading hold on the wheels under 10 kt: pedal per deg of heading error
-    pidAutoPedalTaxiHdg[] = {0.0500, 0.0300, 0.0100, 0.50};
+    pidAutoPedalTaxiHdg[] = {0.2000, 0.1200, 0.0400, 1.00};
     //Auto taxi: cyclic per m/s of taxi speed error
     pidAutoTaxi[]       = {0.1000, 0.0200, 0.0000, 0.15};
     //Its roll, rolling on the wheels: cyclic per deg/s of roll rate, the limit the most cyclic

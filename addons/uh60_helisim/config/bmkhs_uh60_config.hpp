@@ -1,6 +1,9 @@
 class BMKHS_HeliSim {
     useSystems = 1;
 
+    //Core turns and moves the aircraft itself in flight, from its own forces and inertia[] (helisim_mass.hpp)
+    useCoreRigidBody = 1;
+
     numEngines = 2;
 
     #include "bmkhs_config\helisim_airfoils.hpp"
