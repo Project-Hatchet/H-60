@@ -5,21 +5,21 @@
             numElements    = 5;
             airfoil        = "NACA 0012";
             chordLinePos   = 0.25;
-            //Rotor downwash, {airspeed m/s, m/s}: to 100 kt what the schedule lines up with (airspeed x tan of
+            //Rotor downwash, {airspeed kt, fpm}: to 100 kt what the schedule lines up with (airspeed x tan of
             //its incidence), above it 3.0 x the rotor's mean induced velocity, as the schedule shows at 100 kt
             downwashTable[] =
             {
-              {  0.00,   0.00}
-             ,{ 15.43,  12.95}
-             ,{ 20.58,  17.27}
-             ,{ 25.72,  19.15}
-             ,{ 29.58,  18.84}
-             ,{ 41.16,  14.98}
-             ,{ 42.44,  14.41}
-             ,{ 51.44,   9.07}
-             ,{ 61.73,   7.55}
-             ,{ 72.02,   6.48}
-             ,{ 92.60,   5.04}
+              {   0,     0}
+             ,{  30,  2549}
+             ,{  40,  3400}
+             ,{  50,  3770}
+             ,{57.5,  3709}
+             ,{  80,  2949}
+             ,{82.5,  2837}
+             ,{ 100,  1785}
+             ,{ 120,  1486}
+             ,{ 140,  1276}
+             ,{ 180,   992}
             };
             dynPressureRatio = 0.4;   //the tail's dynamic pressure over the free stream's (NASA TM 85890)
             panels[] =
