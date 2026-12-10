@@ -7,15 +7,16 @@
         class FuselagePanel01 {
             name          = "fuselageFront";
             facing        = "forward";
-            //Solved in Core's rig with the main rotor tables, 18,000 lb, sea level: 0.8 deg nose low at 120 kt. The rows
-            //above 0 ft rise as the AH-64D's do over its 0 ft row - a stand-in until solved on the UH-60's max range chart.
+            //Solved in Core's rig with the main rotor tables, 18,000 lb, sea level: 3.0 deg nose low (the mast tilt) at
+            //max range, 129 kt. The rows above 0 ft rise over it as the AH-64D's fitted rows rise over its own 0 ft
+            //row (+20.9, +28.3, +38.7, +54.9 %) - a stand-in until solved on the UH-60's max range chart.
             dragCoefTable[] =
             {
-             {   0, 0.577}
-            ,{2000, 0.698}
-            ,{4000, 0.740}
-            ,{6000, 0.800}
-            ,{8000, 0.894}
+             {   0, 0.928}
+            ,{2000, 1.122}
+            ,{4000, 1.191}
+            ,{6000, 1.287}
+            ,{8000, 1.437}
             };
             panels[] =
             {
