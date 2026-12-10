@@ -2,7 +2,7 @@
 // Wheels ///////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////
 //Arma runs the wheels; friction is the AH-64D's
-//Wheels drawn only: Memory LOD axles, stroke from Arma's maxCompression / maxDroop
+//Wheels drawn and the squat switch, no forces: Memory LOD axles, stroke from Arma's maxCompression / maxDroop
 
     class Wheels {
         hasArmaWheels = 1;
