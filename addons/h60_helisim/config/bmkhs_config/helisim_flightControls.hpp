@@ -113,14 +113,12 @@
         };
         class AttitudeHold {
             gate[]      = {{"UTIL_HYD", 1260}, "bmkhs_dcBusOn"};
-            subModes[]  = {"att", "spd"};
+            subModes[]  = {"att"};
             alwaysOn    = 1;
-            spdAboveKts = 50;
             posPitch[]  = {0.0467, 0.003654, 0.03756, 0.1};  //FD HVR. 0.6x - it went unstable climbing at high power
             posRoll[]   = {0.01587, 0.00336, 0.02613, 0.1};
             attPitch[]  = {0.0939, 0.002538, 0.04568, 0.1};
             attRoll[]   = {0.03733, 0.0014, 0.0168, 0.1};
-            spdPitch[]  = {0.5000, 0.0500, 0.0000, 10};      //airspeed hold - retune
             trimGain[]  = {10, 10};         //deg per unit of beep trim
         };
         class AltitudeHold {

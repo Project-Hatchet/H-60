@@ -112,9 +112,7 @@ class AnimationSources: AnimationSources {
   class wheel_dumper_l;
   class wheel_dumper_r;
   class wheel_dumper_rear;
-  class Wheel_l_source;
-  class Wheel_r_source;
-  class Wheel_rear_source;
+  class tailWheelCastor;
   class Gatling_1;
   class Gatling_2;
   class Muzzle_flash;

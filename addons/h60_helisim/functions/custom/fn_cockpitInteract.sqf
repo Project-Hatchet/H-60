@@ -3,7 +3,7 @@ Function: hct_h60_helisim_fnc_cockpitInteract
 
 Description:
     Hatchet's animStart (or buttonUp) for a HeliSim control. Hatchet is already moving
-    the control; this tells HeliSim, on the aircraft's owner. See docs/HATCHET.md.
+    the control; this tells HeliSim through bmkhs_fnc_controlCrewSet. See docs/HATCHET.md.
 
 Parameters:
     _heli     - The helicopter [Object]
@@ -35,9 +35,5 @@ if (_control in ["eng1PwrLvr", "eng2PwrLvr"] && {_index == 2} && {isNil "hct_h60
     };
 };
 
-//Core's controlSet has no locality handling - it runs where the aircraft is local.
-if (local _heli) then {
-    [_control, _index, _heli] call bmkhs_fnc_controlSet;
-} else {
-    ["hct_h60_helisim_controlSet", [_control, _index, _heli], _heli] call CBA_fnc_targetEvent;
-};
+//Core moves it on the owner
+[_control, _index, _heli] call bmkhs_fnc_controlCrewSet;

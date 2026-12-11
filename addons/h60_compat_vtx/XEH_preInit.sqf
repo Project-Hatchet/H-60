@@ -98,7 +98,6 @@
     ["vtx_uh60_fms_fnc_selectWaypoint", "hct_h60_fms_fnc_selectWaypoint"],
     ["vtx_uh60_fms_fnc_hasWaypoint", "hct_h60_fms_fnc_hasWaypoint"],
     ["vtx_uh60_fms_fnc_deleteWaypoint", "hct_h60_fms_fnc_deleteWaypoint"],
-    ["vtx_uh60_ground_fnc_pbToggle", "hct_h60_ground_fnc_pbToggle"],
     ["vtx_uh60_ground_fnc_perSecond", "hct_h60_ground_fnc_perSecond"],
     ["vtx_uh60_ground_fnc_setup", "hct_h60_ground_fnc_setup"],
     ["vtx_uh60_ground_fnc_wheelBrakes", "hct_h60_ground_fnc_wheelBrakes"],

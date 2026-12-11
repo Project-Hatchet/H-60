@@ -6,12 +6,13 @@ on screen. Every HeliSim control follows this; don't add another path.
 ## The rule
 
 - **Hatchet is the only thing that moves a cockpit control.** Clicks, keybinds, linked
-  controls and the quickstart all go through a Hatchet interaction.
+  controls and the quickstart all go through a Hatchet interaction. The one exception is
+  Core's own wheel binds (below).
 - **HeliSim is the only state.** The pack tells HeliSim the moment Hatchet starts a move,
   and everything else reads HeliSim's published variables.
-- **The pack never animates a HeliSim control.** The `controlMoved` handler in
-  `uh60_helisim/XEH_preInit.sqf` reacts to moves (APU sound) but
-  moves nothing.
+- **The pack never animates a HeliSim control, except the parking brake handle.** The
+  `controlMoved` handler in `h60_helisim/XEH_preInit.sqf` reacts to moves (APU sound), and
+  moves the parking brake handle to where Core has the brake.
 
 ## The pieces
 
@@ -19,21 +20,22 @@ on screen. Every HeliSim control follows this; don't add another path.
 |---|---|---|
 | Hatchet interaction | `uh60_config/.../cfgHctCockpit.hpp` | Animates the control; calls the pack |
 | Control | `uh60_helisim/.../helisim_controls.hpp` | HeliSim's positions; `hctInteraction[]` names the interaction |
-| `cockpitAllowed` | `uh60_helisim/functions/custom` | `interactionCondition`: may it move there? |
+| `cockpitAllowed` | `uh60_helisim/functions/custom` | `interactionCondition`: may it move there, from this seat? |
 | `cockpitInteract` | `uh60_helisim/functions/custom` | `animStart` / `buttonUp`: tell HeliSim, on the owner |
 | `cockpitBind` | `uh60_helisim/functions/custom` | Keybinds and linked controls: drive the interaction |
 
 ## A click
 
 1. Hatchet checks `interactionCondition` → `cockpitAllowed`, which asks Core
-   (`bmkhs_fnc_controlAllowed`) - HeliSim's interlocks are Core's to answer. **Refused means the control does not
+   (`bmkhs_fnc_controlAllowed`, `bmkhs_fnc_controlCrewAllowed`) - HeliSim's interlocks, and
+   the seats a control's `crew[]` names, are Core's to answer. **Refused means the control does not
    move** - the guide's mechanical stop. Nothing has to snap back.
 2. Hatchet calls `animStart` → `cockpitInteract` with the target label, then starts the
    animation. Telling HeliSim here, not in `animEnd`, keeps the engine and the lever in
    step - `animEnd` fires on arrival (or after 3 s).
-3. `cockpitInteract` maps the label to a position and calls `bmkhs_fnc_controlSet` where
-   the aircraft is local. From the other seat it raises `hct_h60_helisim_controlSet` on
-   the owner (a CBA event, so CfgRemoteExec whitelists don't block it).
+3. `cockpitInteract` maps the label to a position and calls `bmkhs_fnc_controlCrewSet`.
+   Core moves it where the aircraft is local; from the other seat it sends it to the owner
+   as its CBA event `bmkhs_controlSet`, so CfgRemoteExec whitelists don't block it.
 
 ## A keybind
 
@@ -46,6 +48,14 @@ position's label. From there it is a click: steps 1-3 above.
   it.
 - `scriptedInteract` leaves its interaction as Hatchet's current button. `cockpitBind`
   restores the cursor's, or Hatchet's interact key could fire the scripted one again.
+
+### Core's wheel binds
+
+"Parking Brake - Release/Set" and "Tail Wheel - Unlock/Lock" are Core's binds, in its "HeliSim
+Flight Controls" group. They step `parkBrake` and `tailWheelLock` through
+`bmkhs_fnc_controlCrewSet`, not through Hatchet - both pilots, by each control's `crew[]`.
+The parking brake handle follows Core's brake from `controlMoved`; the tail wheel lock has no
+cockpit switch.
 
 ## The quick start
 
@@ -116,7 +126,8 @@ that time:
 ## Don'ts
 
 - Don't `animateSource` a HeliSim control from the pack.
-- Don't call `bmkhs_fnc_controlSet` from a keybind or script - go through `cockpitBind`.
+- Don't call `bmkhs_fnc_controlSet` or `bmkhs_fnc_controlCrewSet` from a keybind or script -
+  go through `cockpitBind`. Core's wheel binds are Core's.
 - Don't put an interaction's HeliSim call in `animEnd`.
 - Don't restate position phases in the controls config. Hatchet's `animStates[]` is the
   only place a position's phase lives.

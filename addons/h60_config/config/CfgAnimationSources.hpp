@@ -558,29 +558,19 @@ class AnimationSources {
     animPeriod=1;
     initPhase=0.5;
   };
+  //HeliSim's struts: the stroke, 0 fully extended, 1 at static
   class wheel_dumper_l {
-    source="damper";
-    wheel="Wheel_1";
+    source="user";
+    animPeriod=0;
+    initPhase=1;
   };
-  class wheel_dumper_r {
-    source="damper";
-    wheel="Wheel_2";
-  };
-  class wheel_dumper_rear {
-    source="damper";
-    wheel="Wheel_3";
-  };
-  class Wheel_l_source {
-    source="wheel";
-    wheel="Wheel_1";
-  };
-  class Wheel_r_source {
-    source="wheel";
-    wheel="Wheel_2";
-  };
-  class Wheel_rear_source {
-    source="wheel";
-    wheel="Wheel_3";
+  class wheel_dumper_r: wheel_dumper_l {};
+  class wheel_dumper_rear: wheel_dumper_l {};
+  //HeliSim's tail wheel swivel, deg clockwise from above
+  class tailWheelCastor {
+    source="user";
+    animPeriod=0;
+    initPhase=0;
   };
   class Gatling_1 {
     source="revolving";

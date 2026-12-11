@@ -1,7 +1,6 @@
 hct_h60_helisim_baseClass = getText (configFile >> "CfgPatches" >> "hct_h60_helisim" >> "bmkhsBaseClass");
 
-//Control moves and FMC input from a machine that doesn't own the aircraft
-["hct_h60_helisim_controlSet", {_this call bmkhs_fnc_controlSet}] call CBA_fnc_addEventHandler;
+//FMC input from a machine that doesn't own the aircraft. Control moves are Core's: bmkhs_fnc_controlCrewSet
 ["hct_h60_helisim_fmcInput", {_this call hct_h60_helisim_fnc_fmcInput}] call CBA_fnc_addEventHandler;
 
 //FD panel knobs - {animation source, target units per phase, range, Core's value action, step}
@@ -42,7 +41,7 @@ hct_h60_helisim_fdLights = createHashMapFromArray [
 
         case "controlMoved": {
             //Hatchet animates the cockpit on a click - see docs/HATCHET.md. The parking brake
-            //handle is moved from here, so a bind, a click and the other seat all leave it where Core has it.
+            //handle is moved from here, so Core's bind, a click and the other seat all leave it where Core has it.
             _data params ["_name", "_idx", "_prevIdx", "_value", "_posName"];
 
             switch (_name) do {

@@ -17,6 +17,12 @@ Open items for the H-60 pack (`addons/h60_helisim`) and the HeliSim Core work it
   at 0.85 (`SYS_COMP_DMG_THRESH`), dropping the accessory and tail drives - pumps, generators,
   hydraulics - while `breaksOnFailure` (rotors, engine overspeed) waits for 1.0. Before Core
   (AH-64D #804) it was one moment at 1.0. Applies to every pack.
+- [ ] **Core's rigid body feeds every reader** (pinned 2026-12-11). While it has the aircraft, 84
+  reads in 34 Core files still take Arma's state - attitude (`BIS_fnc_getPitchBank`, `vectorDir` /
+  `vectorUp`), heading (`getDir`, `direction`), position (`getPos`, `getPosASL`), `velocity`, and
+  model/world transforms (`vectorWorldToModel`) - and Arma's pose is Core's last write plus one
+  Arma step. The BET rotor (`fn_rotorBlade`) calls `addForce` itself, so its forces skip Core's
+  rigid body. Needed before fixed-step sub-stepping: Arma's state does not change between sub-steps.
 
 ## Possible future Core features
 
@@ -63,9 +69,8 @@ Do after the H-60 HeliSim integration is complete.
 - [ ] **Tune the flight director.** It is Core's now (`FMC >> FlightDirector`, `uh60_fd`
   deleted); its gains in `helisim_flightControls.hpp` are a first cut. Fly each mode - RALT,
   ALT, ALTP capture, IAS, HDG (by bank above 20 kt, by pedal below), FMS and HVR - and tune.
-- [x] **Ground handling outside HeliSim.** HeliSim owns it: Core moves an aircraft on Arma's
-  wheels over the ground itself (`hasArmaWheels`, Core 1.6.0.0). `fnc_taxiTick` and
-  `fnc_pbHoldTick` are gone.
+- [x] **Ground handling outside HeliSim.** HeliSim owns it: Core's wheels carry the aircraft and
+  Core's rigid body moves it on them (Core 1.6.0.0). `fnc_taxiTick` and `fnc_pbHoldTick` are gone.
 - [ ] **MH-60S seats.** Its classes were not in the seat measurement, so they count pilots
   only.
 - [ ] **Finish tuning the control mixing.** All mixes come from the rig
@@ -81,7 +86,7 @@ Do after the H-60 HeliSim integration is complete.
   Next step: the same `[YAWDAMP]` test in the AH-64D, to tell a common cause from an H-60 one.
 - [ ] **Pedal turns while taxiing.** On the ground Core's rigid body is off and Arma's physics turns
   the aircraft, and its damping holds the yaw: the rate sits flat as the speed changes (3.3-3.6 deg/s
-  from 3.2 to 6.3 kt on right pedal), which a tyre would not do. Full keyboard pedal at taxi collective:
+  from 3.2 to 6.3 kt on right pedal), which a tire would not do. Full keyboard pedal at taxi collective:
 
   | Wheels (`H60_base.hpp`) | Right: net yaw moment, rate | Left: net yaw moment, rate |
   |---|---|---|
@@ -90,12 +95,26 @@ Do after the H-60 HeliSim integration is complete.
   | And the mains' `latStiffY` 18 to 4 (flown 2026-12-11) | -35.3 kN.m, 3.4 deg/s | +13.9 kN.m, -1.4 deg/s |
 
   Left is also short of moment: the mixing unit's collective to yaw puts the tail rotor at 0.70-0.81
-  of its right travel at taxi collective. Next: Core's rigid body turns the aircraft in yaw on the
-  ground, from the rotors' yaw moment and the declared wheels' friction (computed, not applied);
-  Arma keeps the height, pitch, roll and contacts.
+  of its right travel at taxi collective. Built, to fly: Arma's wheels are gone from
+  `H60_base.hpp`. Core's wheels carry the aircraft and Core's rigid body has it on the ground as in
+  flight, the struts and grip forces of the frame; Arma has it only while it is held on its wheels
+  and for 1 s after a collision. `helisim_wheels.hpp` declares the mains braked and the tail wheel
+  castoring, locked by `tailWheelLock` (locked at rest); `castorTrail` 0.09 m, `muCastorLocked` 0.8
+  and `castorPinAngle` 5 deg are the AH-64D's, unsourced for the UH-60.
+  Not known until flown: whether the model's land contacts touching the ground fire
+  `EpeContactStart`, which would hand the aircraft to Arma every frame.
 - [ ] **Lift-off with the parking brake set.** Flown 2026-12-10: sitting 3.9 deg left side low, the
   collective 0 to 0.5 in 0.6 s, cyclic centred - with 87% of the weight off it rolled left at up to
   31 deg/s to -31 deg, drifting left 2.4 m/s, and settled back on the gear at -24 deg. The brake was
   set (lever at 286.01 s, the lift at 288.07 s). Not yet separated: the 2022 SFM brake blocks the
   handle lowers (`addons/uh60/model.cfg` `wheelbrakes_down`), the wheels' `maxHandBrakeTorque`, or
-  the slope and the fast collective.
+  the slope and the fast collective. Arma's wheels, and their `maxHandBrakeTorque`, are gone with
+  Core's wheels: fly it again.
+- [ ] **Gear animation angles.** The struts (`damper_*` in `addons/uh60/model.cfg`) read Core's
+  stroke, 0 fully extended to 1 at static; their angles are Arma's old damper travel over the same
+  stroke (0.51 rad mains, 0.27 rad tail), not checked. The tail wheel's swivel
+  (`wheel_rear_castor`, Core's `tailWheelCastor` in degrees) has its sign unchecked. Set both by eye.
+- [ ] **Rolling wheels.** The wheels do not turn: their spin read Arma's wheels, gone with Core's
+  wheels, and Core has no roll source. The `Wheel_*_source` sources and the `wheel_l`, `wheel_r` and
+  `wheel_rear` animations were deleted with them (2026-12-11); a Core roll source per wheel, from
+  the distance rolled, brings them back.

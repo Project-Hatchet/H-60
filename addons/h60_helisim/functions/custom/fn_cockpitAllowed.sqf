@@ -3,8 +3,9 @@ Function: hct_h60_helisim_fnc_cockpitAllowed
 
 Description:
     Hatchet's interactionCondition for a HeliSim control: whether it may move to the
-    target position. HeliSim's interlocks are Core's to answer (bmkhs_fnc_controlAllowed);
-    a refused control does not move. See docs/HATCHET.md.
+    target position. HeliSim's interlocks and seats are Core's to answer
+    (bmkhs_fnc_controlAllowed, bmkhs_fnc_controlCrewAllowed); a refused control does not
+    move. See docs/HATCHET.md.
 
 Parameters:
     _args    - Hatchet's arguments: the lever array [vehicle, animation, target,
@@ -26,6 +27,7 @@ private _index  = ("true" configClasses (_cfg >> "Positions")) findIf {toLower c
 if (_index < 0) exitWith {true};
 
 if !([_heli, _control, _index] call bmkhs_fnc_controlAllowed) exitWith {false};
+if !([_heli, _control, player] call bmkhs_fnc_controlCrewAllowed) exitWith {false};
 
 //A power lever cannot go to FLY while the other engine is starting
 if (_control in ["eng1PwrLvr", "eng2PwrLvr"] && {_index == 2}) exitWith {
