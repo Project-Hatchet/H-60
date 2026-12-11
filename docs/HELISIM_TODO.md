@@ -79,3 +79,23 @@ Do after the H-60 HeliSim integration is complete.
   well over 100 kN.m that no logged Core output accounts for. It is why the tail rotor needs
   several times a real 60's thrust (and the roll and right-pedal sink that come with it).
   Next step: the same `[YAWDAMP]` test in the AH-64D, to tell a common cause from an H-60 one.
+- [ ] **Pedal turns while taxiing.** On the ground Core's rigid body is off and Arma's physics turns
+  the aircraft, and its damping holds the yaw: the rate sits flat as the speed changes (3.3-3.6 deg/s
+  from 3.2 to 6.3 kt on right pedal), which a tyre would not do. Full keyboard pedal at taxi collective:
+
+  | Wheels (`H60_base.hpp`) | Right: net yaw moment, rate | Left: net yaw moment, rate |
+  |---|---|---|
+  | As Main had them (flown 2026-12-10) | -34.4 kN.m, 1.2 deg/s | +5.6 kN.m, none |
+  | Tail wheel `frictionVsSlipGraph` 0.1, a free castor (flown 2026-12-11) | -30.9 kN.m, 2.6 deg/s | +10.9 kN.m, none |
+  | And the mains' `latStiffY` 18 to 4 (flown 2026-12-11) | -35.3 kN.m, 3.4 deg/s | +13.9 kN.m, -1.4 deg/s |
+
+  Left is also short of moment: the mixing unit's collective to yaw puts the tail rotor at 0.70-0.81
+  of its right travel at taxi collective. Next: Core's rigid body turns the aircraft in yaw on the
+  ground, from the rotors' yaw moment and the declared wheels' friction (computed, not applied);
+  Arma keeps the height, pitch, roll and contacts.
+- [ ] **Lift-off with the parking brake set.** Flown 2026-12-10: sitting 3.9 deg left side low, the
+  collective 0 to 0.5 in 0.6 s, cyclic centred - with 87% of the weight off it rolled left at up to
+  31 deg/s to -31 deg, drifting left 2.4 m/s, and settled back on the gear at -24 deg. The brake was
+  set (lever at 286.01 s, the lift at 288.07 s). Not yet separated: the 2022 SFM brake blocks the
+  handle lowers (`addons/uh60/model.cfg` `wheelbrakes_down`), the wheels' `maxHandBrakeTorque`, or
+  the slope and the fast collective.

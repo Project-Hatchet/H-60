@@ -340,7 +340,7 @@ class hct_H60_base: Heli_Transport_01_base_F {
 
             longitudinalStiffnessPerUnitGravity	= 10000;
             latStiffX					= 2.5;
-            latStiffY					= 18.0;
+            latStiffY					= 4.0;     //Core's side friction holds the hull; low so the pedals turn it
             frictionVsSlipGraph[]=
             {
                 {0,1},
@@ -371,6 +371,13 @@ class hct_H60_base: Heli_Transport_01_base_F {
             maxDroop					= 0.05;
             maxBrakeTorque				= 8000;
             suspTravelDirection[]		= {0, -1.0, 0.0};
+            //Castors free: the AH-64D's muCastorFree, so Core's yaw turns it on the ground
+            frictionVsSlipGraph[]=
+            {
+                {0,0.1},
+                {0.5,0.1},
+                {1,0.1}
+            };
 
             #undef SUSPENSION_SPRUNG_MASS
             #define SUSPENSION_SPRUNG_MASS 400
