@@ -10,7 +10,7 @@ class CfgPatches
         author = "BradMick";
         weapons[] = {};
         requiredVersion = 2.10;
-        //HeliSim Core, and the H-60 - this pack modifies hct_H60_base, which lives in uh60_config,
+        //HeliSim Core, and the H-60 - this pack modifies hct_H60_base, which lives in h60_config,
         //and re-opens each variant for its seats (config\cfgVehicles.hpp), so it loads after them.
         requiredAddons[] = {"bmkhs_helisim", "hct_UH60", "hct_h60_config", "hct_h60_sounds", "hct_h60_mfd", "hct_uh60m", "hct_s70i", "hct_hh60", "hct_mh60m"};
         //The airframe this pack drives. Its preInit reads this to know what to schedule,

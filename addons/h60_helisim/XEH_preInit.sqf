@@ -1,16 +1,7 @@
-//HeliSim raises events; the aircraft decides what they mean. Hatchet animates the cockpit
-//(docs/HATCHET.md); audio and the cockpit displays are the H-60's own.
-#include "\bmkhs_helisim\functions\core\core.hpp"
-
-//This pack's airframe, from its own CfgPatches entry. Every installed pack schedules and
-//hears only its own aircraft, so two packs loaded together never touch each other's.
 hct_h60_helisim_baseClass = getText (configFile >> "CfgPatches" >> "hct_h60_helisim" >> "bmkhsBaseClass");
 
-//Every H-60 this machine knows of, filled by fn_setup (Init XEH) and compacted as they are
-//deleted. The frame handler walks this instead of filtering all `vehicles` every frame.
-hct_h60_helisim_aircraft = [];
-//Per-class config reads that never change in a mission (see fn_updateLimits)
-hct_h60_helisim_limitCache = createHashMap;
+//FMC input from a machine that doesn't own the aircraft. Control moves are Core's: bmkhs_fnc_controlCrewSet
+["hct_h60_helisim_fmcInput", {_this call hct_h60_helisim_fnc_fmcInput}] call CBA_fnc_addEventHandler;
 
 //FD panel knobs - {animation source, target units per phase, range, Core's value action, step}
 hct_h60_helisim_fdKnobs = createHashMapFromArray [
@@ -20,18 +11,10 @@ hct_h60_helisim_fdKnobs = createHashMapFromArray [
     ["ias",  ["FD_4_ROT", 100,  200,   "bmkhs_fdIasTarget", 10]],
     ["hdg",  ["FD_5_ROT", 36,   360,   "bmkhs_fdHdgTarget", 1]]
 ];
-//FD readout units - Core's targets are m, m/s and deg; the panel is ft, kt and deg
-hct_h60_helisim_fdUnits = createHashMapFromArray [
-    ["ralt", METERS_TO_FEET], ["alt", METERS_TO_FEET], ["altp", METERS_TO_FEET], ["ias", MPS_TO_KNOTS], ["hdg", 1]
-];
 //FD mode lights - the panel's texture selection for each mode
 hct_h60_helisim_fdLights = createHashMapFromArray [
     ["ralt", 3], ["altp", 4], ["alt", 5], ["ias", 6], ["hdg", 7], ["nav", "emmisive_fms"], ["hvr", "emmisive_hvr"]
 ];
-
-//Control moves and FMC input from a machine that doesn't own the aircraft
-["hct_h60_helisim_controlSet", {_this call bmkhs_fnc_controlSet}] call CBA_fnc_addEventHandler;
-["hct_h60_helisim_fmcInput", {_this call hct_h60_helisim_fnc_fmcInput}] call CBA_fnc_addEventHandler;
 
 //Engine and APU sound
 ["hct_h60_helisim_playEngineSound", {
@@ -57,10 +40,16 @@ hct_h60_helisim_fdLights = createHashMapFromArray [
         };
 
         case "controlMoved": {
-            //Hatchet animates the cockpit - nothing here moves a switch. See docs/HATCHET.md.
+            //Hatchet animates the cockpit on a click - see docs/HATCHET.md. The parking brake
+            //handle is moved from here, so Core's bind, a click and the other seat all leave it where Core has it.
             _data params ["_name", "_idx", "_prevIdx", "_value", "_posName"];
 
             switch (_name) do {
+                case "parkBrake": {
+                    //3 is the handle's animSpeed in the Hatchet interaction
+                    _heli animateSource ["Handle_wheelbrake", _value, 3];
+                    [_heli, true, ["OFF", "ON"] select (_value > 0.5)] call hct_h60_ground_fnc_wheelBrakes;
+                };
                 case "apuBtn": {
                     ["hct_h60_helisim_playAPUSound", [_heli, _value > 0]] call CBA_fnc_globalEvent;
                 };
@@ -71,14 +60,11 @@ hct_h60_helisim_fdLights = createHashMapFromArray [
 
 //Core runs every local H-60, crewed or not.
 hct_h60_helisim_frameHandler = addMissionEventHandler ["EachFrame", {
-    if (hct_h60_helisim_aircraft findIf {isNull _x} != -1) then {
-        hct_h60_helisim_aircraft = hct_h60_helisim_aircraft select {!isNull _x};
-    };
     {
-        if (local _x && {alive _x} && {_x getVariable ["bmkhs_initialised", false]}) then {
+        if (alive _x && {_x getVariable ["bmkhs_initialised", false]}) then {
             [_x] call hct_h60_helisim_fnc_perFrame;
         };
-    } forEach hct_h60_helisim_aircraft;
+    } forEach (vehicles select {local _x && {_x isKindOf hct_h60_helisim_baseClass}});
 
     //Cockpit displays for the player's own H-60, local or not
     private _heli = vehicle player;

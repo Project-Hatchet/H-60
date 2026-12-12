@@ -17,7 +17,6 @@ class CfgFunctions
             class cockpitInteract {R;};
             class cockpitBind     {R;};
             class cockpitAllowed  {R;};
-            class controlConfig   {R;};
             class leverSpeed      {R;};
             class fmcInput        {R;};
             class fdKnob          {R;};

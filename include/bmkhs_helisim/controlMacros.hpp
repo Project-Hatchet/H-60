@@ -15,7 +15,7 @@
 class bmkhs_ctrl_##cname##_##ptok {\
     displayName = vdisplayName;\
     tooltip     = vdisplayName;\
-    onActivate  = __EVAL(format["['%1', %2] call bmkhs_fnc_controlSet", #cname, pnum]);\
+    onActivate  = __EVAL(format["['%1', %2] call bmkhs_fnc_controlCrewSet", #cname, pnum]);\
 }
 //The separator carries the terminator, because the two views need DIFFERENT ones: a class
 //ends with ; and an array element with , - so the row itself can carry neither.

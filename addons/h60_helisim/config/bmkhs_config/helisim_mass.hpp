@@ -14,8 +14,11 @@
     fwdCgLimit          = 1.780;    //m, FS 341
     aftCgLimit          = 1.180;    //m, FS 364.5
     comCorrection[]     = {0.0, 0.0, 0.3};
-    //Casual mode center of mass
-    casualModeCom[]     = {0.0, 1.81, 1.77};
+
+    //Inertia tensor about the center of mass, model space: {pitch, roll, yaw}, then {xy, xz, yz}. The UH-60's
+    //published values at 16,000 lb (38,512 / 4,659 / 36,796 slug ft2, Ixz 1,882). Read with useCoreRigidBody.
+    inertia[]         = {52215, 6317, 49889}; //kg m2
+    inertiaProducts[] = {0, 0, 2552};         //kg m2
 
 /////////////////////////////////////////////////////////////////////////////////////////////
 // Indexed mass items ///////////////////////////////////////////////////////////////////////
@@ -125,7 +128,7 @@
             SEAT_TROOP(Seat10, 8, 0.35, 1.59,-0.49) \
             SEAT_TROOP(Seat11, 9, 0.16, 2.20,-0.49) \
         };
-    //Masses from uh60_config MASS_* defines. ERFS fuel is in helisim_fuel.hpp.
+    //Masses from h60_config MASS_* defines. ERFS fuel is in helisim_fuel.hpp.
     numEquipment = 27;
     class Equipment {
         //--- Stores support ---------------------------------------------------
@@ -329,7 +332,7 @@
         };
     };
 
-    //Pylon stations, one pylon each, at the jettison offsets (uh60_weapons fnc_jettisonAll).
+    //Pylon stations, one pylon each, at the jettison offsets (h60_weapons fnc_jettisonAll).
     //Pylons 3 and 4 are MLASS only.
     numStations = 4;
     class Stations {

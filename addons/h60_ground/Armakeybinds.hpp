@@ -1,13 +1,5 @@
 class CfgUserActions
 {
- class hct_ParkingBrake_Toggle {
-    displayName = "$STR_hct_h60_ground_ParkingBrake";
-		tooltip = "$STR_hct_h60_ground_TogglesTheParkingBrakeLeverWorksUnderSFMWhereThe";
-		onActivate = "[hct_vehicle] call hct_h60_ground_fnc_pbToggle;";		// _this is always true.
-		onDeactivate = "";		// _this is always false.
-		onAnalog = "";	// _this is the scalar analog value.
-		analogChangeThreshold = 0.1; // Minimum change required to trigger the onAnalog EH (default: 0.01).
- };
  class hct_LandingLight_Up {
     displayName = "$STR_hct_h60_ground_LandingLightUp";
 		tooltip = "$STR_hct_h60_ground_RotateTheLandingLightForward";
@@ -64,7 +56,6 @@ class UserActionGroups
 		name = "H-60 Cockpit"; // Display name of your category.
 		isAddon = 1;
 		group[] = {
-		"hct_ParkingBrake_Toggle",
     "hct_LandingLight_Up",
     "hct_LandingLight_Down",
     "hct_SearchLight_Up",

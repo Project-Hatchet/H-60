@@ -3,8 +3,9 @@ Function: hct_h60_helisim_fnc_cockpitAllowed
 
 Description:
     Hatchet's interactionCondition for a HeliSim control: whether it may move to the
-    target position. HeliSim's interlocks are Core's to answer (bmkhs_fnc_controlAllowed);
-    a refused control does not move. See docs/HATCHET.md.
+    target position. HeliSim's interlocks and seats are Core's to answer
+    (bmkhs_fnc_controlAllowed, bmkhs_fnc_controlCrewAllowed); a refused control does not
+    move. See docs/HATCHET.md.
 
 Parameters:
     _args    - Hatchet's arguments: the lever array [vehicle, animation, target,
@@ -20,15 +21,17 @@ params ["_args", "_control"];
 if !(_args isEqualType []) exitWith {true};
 _args params ["_heli", "", "", "_label"];
 
+private _cfg    = ("getText (_x >> 'variableName') == _control" configClasses (configOf _heli >> "BMKHS_HeliSim" >> "Controls")) param [0, configNull];
 private _wanted = toLower ((_label splitString " ") joinString "");
-private _index  = (([_heli, _control] call hct_h60_helisim_fnc_controlConfig) # 1) find _wanted;
+private _index  = ("true" configClasses (_cfg >> "Positions")) findIf {toLower configName _x == _wanted};
 if (_index < 0) exitWith {true};
 
 if !([_heli, _control, _index] call bmkhs_fnc_controlAllowed) exitWith {false};
+if !([_heli, _control, player] call bmkhs_fnc_controlCrewAllowed) exitWith {false};
 
 //A power lever cannot go to FLY while the other engine is starting
 if (_control in ["eng1PwrLvr", "eng2PwrLvr"] && {_index == 2}) exitWith {
-    ((_heli getVariable ["bmkhs_engState", ["OFF", "OFF"]]) # ([1, 0] select (_control == "eng2PwrLvr"))) != "STARTING"
+    ((_heli getVariable "bmkhs_engState") # ([1, 0] select (_control == "eng2PwrLvr"))) != "STARTING"
 };
 
 true

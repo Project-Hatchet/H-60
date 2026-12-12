@@ -5,6 +5,23 @@
             numElements    = 5;
             airfoil        = "NACA 0012";
             chordLinePos   = 0.25;
+            //Rotor downwash, {airspeed kt, fpm}: to 100 kt what the schedule lines up with (airspeed x tan of
+            //its incidence), above it 3.0 x the rotor's mean induced velocity, as the schedule shows at 100 kt
+            downwashTable[] =
+            {
+              {   0,     0}
+             ,{  30,  2549}
+             ,{  40,  3400}
+             ,{  50,  3770}
+             ,{57.5,  3709}
+             ,{  80,  2949}
+             ,{82.5,  2837}
+             ,{ 100,  1785}
+             ,{ 120,  1486}
+             ,{ 140,  1276}
+             ,{ 180,   992}
+            };
+            dynPressureRatio = 0.4;   //the tail's dynamic pressure over the free stream's (NASA TM 85890)
             panels[] =
             {
               {{ -2.090, -7.041, -0.084},{  2.090, -7.041, -0.084},{  2.090, -8.141, -0.084},{ -2.090, -8.141, -0.084}}
@@ -16,9 +33,11 @@
             numElements    = 5;
             airfoil        = "NACA 4412";
             chordLinePos   = 0.25;
+            downwashTable[]  = {};
+            dynPressureRatio = 1.0;
             panels[] =
             {
-              {{  0.031, -6.101, -0.400},{ -0.063, -7.898,  1.600},{ -0.110, -8.797,  1.600},{ -0.031, -7.299, -0.400}}
+              {{ -0.063, -7.898,  1.600},{  0.031, -6.101, -0.400},{ -0.031, -7.299, -0.400},{ -0.110, -8.797,  1.600}}
             };
         };
     };
