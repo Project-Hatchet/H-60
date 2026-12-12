@@ -28,14 +28,6 @@ on:
     types: [published]
   workflow_dispatch:
 
-# Queue runs, never cancel: a merged PR fires push + closed events almost
-# together, and with cancel-in-progress the closed-event run cancels the real
-# push run BEFORE its own job evaluates the label condition and skips - so
-# nothing regenerates. Runs take seconds and are idempotent; queueing is safe.
-concurrency:
-  group: devbuild-regenerate
-  cancel-in-progress: false
-
 permissions:
   contents: write
   pull-requests: write
@@ -47,6 +39,15 @@ env:
 jobs:
   regenerate:
     runs-on: ubuntu-latest
+    # Queue runs, never cancel - and queue at the JOB, not the workflow. A merged PR
+    # fires push + closed events almost together. A concurrency group holds only one
+    # waiting run, so at workflow level the closed-event run (whose job then skips on
+    # the label condition below) evicted the waiting push run and nothing regenerated.
+    # At job level a skipped job never joins the group. Runs are idempotent and always
+    # rebuild from the current Main, so the one waiting run is always enough.
+    concurrency:
+      group: devbuild-regenerate
+      cancel-in-progress: false
     # PR events only matter when the "Ready for Testing" label is involved:
     # the label being added/removed, or any update to a PR that carries it.
     if: >-
