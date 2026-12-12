@@ -15,6 +15,7 @@ class CfgPatches {
 };
 
 #include "CfgEventHandlers.hpp"
+#include "Armakeybinds.hpp"
 
 #include "uiConfig\baseClasses.hpp"
 #include "uiConfig\unitInfo.hpp"

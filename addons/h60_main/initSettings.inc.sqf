@@ -16,4 +16,4 @@
     [false],
     nil,
     {}
-] call CBA_Settings_fnc_init;
+] call CBA_fnc_addSetting;

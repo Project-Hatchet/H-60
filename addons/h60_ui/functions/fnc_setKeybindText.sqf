@@ -20,7 +20,10 @@ private _fnc_keyName = {
     (_bind # 5) call CBA_fnc_localizeKey
 };
 
-private _label = format [localize "STR_hct_h60_ui_PressForHelp", ["STR_hct_h60_main_Category", "hct_h60_c_help"] call _fnc_keyName];
+// Help Mode is a user action (Armakeybinds.hpp), so its key comes from the engine
+private _helpKey = actionKeysNames "hct_Help";
+if (_helpKey isEqualTo "") then {_helpKey = "-"};
+private _label = format [localize "STR_hct_h60_ui_PressForHelp", _helpKey];
 SETTEXT(4001119,_label);
 
 _label = format [localize "STR_hct_h60_ui_InteractionKey", ["Hatchet Interaction Framework", "hct_interaction"] call _fnc_keyName];

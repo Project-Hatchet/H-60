@@ -9,6 +9,7 @@ PREP(nextWeapon);
 PREP(handleKeyInputs);
 PREP(handleSlew);
 PREP(initVars);
+PREP(keyCopilotCamera);
 PREP(keyFLIRSlewToHMD);
 PREP(keyTdcWaypointSet);
 PREP(keyTdcSlewWaypoint);

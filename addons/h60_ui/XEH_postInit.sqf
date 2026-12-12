@@ -12,8 +12,6 @@ if !(hasInterface) exitWith {};
     [vehicle ACE_player, GVAR(helpEnabled)] call FUNC(showHelp);
 }, true] call CBA_fnc_addPlayerEventHandler;
 
-#include "initKeybinds.inc.sqf"
-
 call hct_h60_ui_fnc_toggleCursor;
 ["cameraView", hct_h60_ui_fnc_toggleCursor] call CBA_fnc_addPlayerEventHandler;
 ["featureCamera", hct_h60_ui_fnc_toggleCursor] call CBA_fnc_addPlayerEventHandler;

@@ -93,7 +93,7 @@ class CfgWeapons {
     class Burst: Burst {
       displayName = "$STR_hct_h60_weapons_APKWS";
     };
-    class Far_AI: Far_AI {displayName = "APKWS";};
-    class Medium_AI: Medium_AI {displayName = "APKWS";};
+    class Far_AI: Far_AI {displayName = "$STR_hct_h60_weapons_APKWS";};
+    class Medium_AI: Medium_AI {displayName = "$STR_hct_h60_weapons_APKWS";};
   };
 };

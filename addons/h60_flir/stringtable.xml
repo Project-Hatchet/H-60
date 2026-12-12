@@ -52,6 +52,9 @@
         <Key ID="STR_hct_h60_flir_CopilotCamera">
             <English>Copilot Camera</English>
         </Key>
+        <Key ID="STR_hct_h60_flir_CopilotCamera_Tooltip">
+            <English>Copilot: open or close the fullscreen FLIR camera.</English>
+        </Key>
         <Key ID="STR_hct_h60_flir_FLIRSlewAim">
             <English>FLIR Slew Aim</English>
         </Key>

@@ -1,3 +1,4 @@
+PREP(keyHelp);
 PREP(perFrame);
 PREP(setKeybindText);
 PREP(setup);

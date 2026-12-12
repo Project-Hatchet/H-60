@@ -65,21 +65,6 @@ addUserActionEventHandler ["hideMap", "Activate", {
   [true] call hct_h60_flir_fnc_scriptedCamera;
 }];
 
-[
-    "STR_hct_h60_main_Category","hct_h60_flir_copilotCamera","STR_hct_h60_flir_CopilotCamera", // Control + Right click
-    {
-      IS_EITHER_PILOT;
-      if (
-        hct_h60_flir_isVisibleMap ||
-        {!hct_h60_flir_controllable} ||
-        {!hct_h60_flir_playerIsCopilot} ||
-        {hct_h60_flir_featureCamera != ""}
-      ) exitWith {false};
-      hct_h60_flir_isInScriptedCamera = !hct_h60_flir_isInScriptedCamera;
-      [hct_h60_flir_isInScriptedCamera] call hct_h60_flir_fnc_scriptedCamera;
-      false
-    },{},
-    [241, [false, true, false]],false
-] call CBA_fnc_addKeybind;
+// FLIR Copilot Camera is a user action now (Armakeybinds.hpp, fnc_keyCopilotCamera).
 
 // FLIR Stabilize (Ctrl+T) and FLIR Camera Mode (T) use the base-game keybinds; the CBA keybinds they replaced are gone.

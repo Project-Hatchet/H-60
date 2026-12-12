@@ -11,6 +11,9 @@
         <Key ID="STR_hct_h60_ui_FMS">
             <English>FMS</English>
         </Key>
+        <Key ID="STR_hct_h60_ui_HelpMode_Tooltip">
+            <English>Show or hide the cockpit help labels.</English>
+        </Key>
         <Key ID="STR_hct_h60_ui_InteractionKey">
             <English>Interaction: %1</English>
         </Key>
