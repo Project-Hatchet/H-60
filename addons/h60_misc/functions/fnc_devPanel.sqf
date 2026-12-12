@@ -117,14 +117,9 @@ _left append [
 
 // ── Right: HeliSim's CBA settings ────────────────────────────────────────────
 //(BradMick's HeliSim > Flight model / Controls / Keyboard / Testing), read from their
-//globals. The list values are Core's own constants (core.hpp).
-private _realism = switch (missionNamespace getVariable ["bmkhs_helisimRealismSetting", -1]) do {
-    case 0:  {"Casual"};
-    case 2:  {"Realistic"};
-    default  {"?"};
-};
+//globals. The list values are Core's own constants (core.hpp). Core 1.6 has no realism setting.
 private _rotor = ["Simple", "BET"] param [missionNamespace getVariable ["bmkhs_rotorModel", 0], "?"];
-private _env   = ["Standard Day", "Europe Summer", "Europe Winter", "Middle East", "C. Asia Summer", "C. Asia Winter", "Asia"]
+private _env   = ["Standard Day", "Europe Summer", "Europe Winter", "Middle East Summer", "Middle East Winter", "C. Asia Summer", "C. Asia Winter", "Asia Summer", "Asia Winter"]
     param [missionNamespace getVariable ["bmkhs_helisimEnvironment", 0], "?"];
 
 private _right = [
@@ -133,20 +128,18 @@ private _right = [
         getText (configFile >> "CfgPatches" >> "bmkhs_helisim" >> "versionStr"),
         getText (configFile >> "CfgPatches" >> "bmkhs_helisim" >> "hash")],
     "",
-    format ["Realism %1  rotor %2", _realism, _rotor],
+    format ["Rotor %1", _rotor],
     format ["Env %1", _env],
     "",
     "<t color='#a0c0ff'>Controls</t>",
     format ["Ctr trim: cyclic %1  pedal %2", ["bmkhs_cyclicCenterTrimMode"] call _set, ["bmkhs_pedalCenterTrimMode"] call _set],
     format ["Springless: cyclic %1  pedals %2", ["bmkhs_springlessCyclic"] call _set, ["bmkhs_springlessPedals"] call _set],
-    format ["Mouse joystick %1  sens %2", ["bmkhs_mouseAsJoystick"] call _set,
-        (missionNamespace getVariable ["bmkhs_mouseSense", 0]) toFixed 1],
+    format ["Mouse sens %1", (missionNamespace getVariable ["bmkhs_mouseSense", 0]) toFixed 1],
     "",
     "<t color='#a0c0ff'>Keyboard</t>",
     format ["Sticky: pitch %1  roll %2  yaw %3", ["bmkhs_keyboardStickyPitch"] call _set,
-        ["bmkhs_keyboardStickyRoll"] call _set, ["bmkhs_keyboardStickyYaw"] call _set],
-    format ["Auto: pedal %1  pitch %2  roll %3", ["bmkhs_autoPedal"] call _set,
-        ["bmkhs_autoPitch"] call _set, ["bmkhs_autoRoll"] call _set],
+        ["bmkhs_keyboardStickyRoll"] call _set, ["bmkhs_keyboardGamepadStickyYaw"] call _set],
+    format ["Auto: pedal %1  taxi %2", ["bmkhs_autoPedal"] call _set, ["bmkhs_autoTaxi"] call _set],
     "",
     "<t color='#a0c0ff'>Testing</t>",
     format ["Wind off %1  VRS warn %2", ["bmkhs_windDisabled"] call _set, ["bmkhs_vrsWarning"] call _set],
