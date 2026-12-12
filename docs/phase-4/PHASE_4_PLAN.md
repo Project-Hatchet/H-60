@@ -1,6 +1,6 @@
 # H-60 Phase 4 — Convention Unification
 
-**Prepared:** 2026-12-12 · **Status:** in progress. WP1 (CI rule) and WP2 (tidy, #673) are merged; #672 is merged; WP0 baseline taken at Main `1cd27c3` (`docs/phase-4/proof/`); WP3's name check is in `tools/validate_tree.py` (`core-names`). Open: WP3's no-default conversion, WP4, WP5, WP6.
+**Prepared:** 2026-12-12 · **Status:** in progress. WP1 (CI rule) and WP2 (tidy, #673) are merged; #672 is merged; WP0 baseline taken at Main `1cd27c3` (`docs/phase-4/proof/`); WP3's name check is in `tools/validate_tree.py` (`core-names`). Open: WP4, WP5, WP6. The no-default conversion is ruled convert-when-touched (R7).
 **Prerequisites met:** Phase 3 is delivered. HEMTT builds the pack, CI runs on Linux, changelog entries are per-PR fragments, SCons is retired, and `hemtt check --pedantic` reports zero warnings.
 **Release:** Phase 4 is not tied to a version. Work packages may ship in 0.8.0 or later; section 7 says which, and why.
 **Reader copy:** none yet; render a plain-English PDF beside this file when the phase ships.
@@ -136,6 +136,7 @@ Reasoning for the last row: 0.8.0 already asks testers to verify a new flight mo
 - `h60_helisim` keeps Core's pack template as the one exception to the function-style rule.
 - R2. Keybind house rule: every pack keybind lives in the engine's controls menu (`CfgUserActions`). The last two CBA keybinds move in WP2 (Riverman, 2026-12-12).
 - R3. The developer panel and the automatic start keep their direct `bmkhs_*` reads (Riverman, 2026-12-12). Moot since R5: every part of the pack reads Core directly.
+- R7. The 68 reads outside `h60_helisim` that still carry a default are not converted in bulk. Each is brought to Core's reading rule when its file is next touched; rule 6 in `docs/ARCHITECTURE.md` now states Core's rule so no new defaults are added (Riverman, 2026-12-12). This closes WP3: the audit found no gameplay read of a name Core lacks, the five dead names in the developer panel were fixed in #674, and the `core-names` check holds the line.
 - R5. No pack-side reader. Core's published variables are its interface, and the pack reads them by Core's rule (Brad via Riverman, 2026-12-12).
 
 **Open, for Riverman**

@@ -84,8 +84,17 @@ for the airframes.
    first: load order also orders the Hatchet `modules` and `interaction` lists, and the
    first matching interaction point wins.
 6. **Locality.** Broadcast (`setVariable [.., .., true]`, `animateSource` where local)
-   only on change, and only from the aircraft's owner. Read HeliSim Core's `bmkhs_*`
-   variables with a default.
+   only on change, and only from the aircraft's owner.
+   **Reading HeliSim Core.** Core's published `bmkhs_*` names are its interface (Core
+   `docs/AIRCRAFT_GUIDE.md`, "Reference - what Core publishes"). Read them plainly, with no
+   default: `_heli getVariable "bmkhs_x"`. Core seeds every value it publishes when the
+   aircraft initialises, so a missing one is a Core bug and a default would hide it. A
+   default is right in two cases only: a value the reference marks *only if declared*, and
+   code that can run before the aircraft is initialised (better: guard it on
+   `bmkhs_initialised`). Do not read names on Core's "internal - do not read" list. CI
+   checks every name against `tools/core_names.txt` (the `core-names` check).
+   Older code outside `h60_helisim` still reads with defaults; remove them when you touch
+   the file, not in bulk.
 7. Inherited rules from upstream: `playerPosition = 1` stays on the vanilla
    `CargoTurret`, `GVAR(lockSeats)` stays in ace_viv, and `MASS_*` lives in
    `h60_config/script_mass.hpp`.
