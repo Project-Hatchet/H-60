@@ -66,7 +66,7 @@ Reuse what Phases 1 to 3 built: `tools/config_dump` in game (the authority), `to
 One PR, no behaviour change, proved by an identical config dump:
 
 - The three `CBA_Settings_fnc_init` calls (`h60_ace_viv` 2, `h60_main` 1) move to `CBA_fnc_addSetting`. Setting names do not change, so nobody's settings reset.
-- The two remaining CBA keybinds (`h60_flir` fullscreen camera, `h60_ui` Help) move to `CfgUserActions`, subject to ruling R2. Players rebind two keys; the fragment says so.
+- The two remaining CBA keybinds (`h60_flir` fullscreen camera, `h60_ui` Help) move to `CfgUserActions` (ruling R2). Players rebind two keys; the fragment says so.
 - The three hardcoded `displayName`s (`h60_config`, `h60_helisim`, `h60_weapons`) get stringtable keys.
 - Tab indentation in the 70 affected SQF files is **not** part of this PR: it would touch a fifth of the tree for no gain. Convert when touched.
 
@@ -131,11 +131,11 @@ Reasoning for the last row: 0.8.0 already asks testers to verify a new flight mo
 - R1. Phase 4 is not tied to 0.8.0; work packages ship when proved (Riverman, 2026-12-12).
 - The `vtx` to `hct` rename stands, with its one-time breaks announced in the 0.8.0 notes (2026-11-15, 2026-11-18).
 - `h60_helisim` keeps Core's pack template as the one exception to the function-style rule.
+- R2. Keybind house rule: every pack keybind lives in the engine's controls menu (`CfgUserActions`). The last two CBA keybinds move in WP2 (Riverman, 2026-12-12).
+- R3. The developer panel and the automatic start are exempt from the Core reader and keep their direct `bmkhs_*` reads (Riverman, 2026-12-12).
 
 **Open, for Riverman**
 
-- R2. Keybind house rule. The code has settled on the engine's controls menu (`CfgUserActions`) for everything. Confirm, so WP2 can move the last two CBA keybinds and the rule can be written into `ARCHITECTURE.md`.
-- R3. Whether the developer tools are exempt from the Core reader (proposed: yes).
 - R4. Whether WP5 targets 0.8.0 or 0.8.1, once a Stable date exists.
 
 **Open, for Brad**
