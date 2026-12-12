@@ -2,7 +2,10 @@
 // Wheels ///////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////
 //Core runs the wheels; friction is the AH-64D's
-//Memory LOD axles, stroke from Arma's old maxCompression / maxDroop
+//The axles follow the model: the Memory LOD axle (wheel_*_center) swung about its strut's pivot
+//(wheel_1_1_damper_axis, wheel_2_1_damper_axis) to model.cfg's damper angles. extended[] at the
+//extended angle, mains 0.31 and tail 0.07 rad down; position[] at static, both 0.2 rad up.
+//A change to those angles changes these.
 
     class Wheels {
         brakeControl  = "parkBrake";
@@ -16,24 +19,24 @@
 
         class Wheel01 {
             name       = "right main";
-            position[] = { 1.333,  2.802, -1.411};
-            extended[] = { 1.333,  2.802, -1.761};
+            position[] = { 1.333,  2.762, -1.407};
+            extended[] = { 1.333,  2.922, -1.776};
             radius     = 0.310;
             braked     = 1;
             compressionSource = "wheel_dumper_r";
         };
         class Wheel02 {
             name       = "left main";
-            position[] = {-1.355,  2.802, -1.411};
-            extended[] = {-1.355,  2.802, -1.761};
+            position[] = {-1.355,  2.762, -1.407};
+            extended[] = {-1.355,  2.922, -1.776};
             radius     = 0.310;
             braked     = 1;
             compressionSource = "wheel_dumper_l";
         };
         class Wheel03 {
             name       = "tail";
-            position[] = {-0.004, -5.861, -1.449};
-            extended[] = {-0.004, -5.861, -1.699};
+            position[] = {-0.004, -5.963, -1.473};
+            extended[] = {-0.004, -5.817, -1.705};
             radius     = 0.222;
             castors    = 1;
             lockControl       = "tailWheelLock";
