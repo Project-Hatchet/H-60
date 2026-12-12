@@ -336,12 +336,15 @@
 #define AUTOPEDAL_FEEL               0.01    //pedal per deg/s of yaw left - foot settles where the yaw stops
 #define AUTOPEDAL_FOOT_ARRIVED        0.01    //foot this close to the pedal it eases to is on it
 #define AUTOPEDAL_HDG_SETTLE_DPS      2.0     //deg/s - under it the yaw has stopped
-//Auto-pedal on the wheels (TAXI, by the squat switch): the heading held under NTT_SPD, the nose on the
-//direction of travel above it; the feet rest at neutral below TAXI_SPD with the collective down. The pilot's
-//pedal is scaled by weight on wheels - TAXI_AUTHORITY at static load, full as the squat strut unloads.
+//Auto-pedal on the wheels (TAXI, by the squat switch), on the air's loops: the heading held under NTT_SPD,
+//the nose on the direction of travel above it. A held pedal asks one steady rate, no tap; held through lift-off
+//it blends into the air's by AUTOTAXI_BLEND_FT. FOOT_GAIN goes by weight on wheels, the value at static load to
+//the air's as the squat strut unloads: the pedal turns the UH-60 107 deg/s2 per pedal in the hover, 37 on its
+//wheels, with no yaw damping there (2026-12-11 flight logs).
 //The heading held is the one a released turn stops on: the foot on the pedal it eases to AND the yaw
 //stopped, where the hover takes either.
-#define AUTOPEDAL_TAXI_AUTHORITY      0.5     //pilot pedal fraction at static load
+#define AUTOPEDAL_TAXI_RATE           20.0    //deg/s a held pedal asks for on the wheels
+#define AUTOPEDAL_TAXI_FOOT_GAIN      3.0     //the foot's loops, ease and pace at static load, times the air's
 #define AUTOPEDAL_TAXI_SPD            1.0     //m/s ground speed - below it the aircraft is stopped
 #define AUTOPEDAL_TAXI_STOP_TIME      2.0     //s after release - a turn still going is held where it is
 
@@ -371,13 +374,14 @@
 #define RATECMD_TRIM_TIME             0.5     //s settled before the stick's position becomes the trim
 
 //AUTO TAXI, the keyboard's pitch on the wheels. Under the takeoff torque a pitch key is a taxi speed the
-//cyclic holds; over it the forward key holds the level-flight attitude. Gains are the pack's pidAutoTaxi[].
+//cyclic holds; over it the forward key holds the pack's autoTaxiPitchFloor on the rate command's pitch loop.
+//Gains are the pack's pidAutoTaxi[].
 #define AUTOTAXI_SPD                  3.087   //m/s - 6 kt, forward or backward
 #define AUTOTAXI_TQ_TAKEOFF           0.40    //highest engine torque at which the aircraft is taking off
 #define AUTOTAXI_TQ_TAXI              0.35    //and back under which it is taxiing again
 #define AUTOTAXI_CYCLIC_MAX           0.30    //most cyclic the taxi speed is held with
-#define AUTOTAXI_HAND_TIME            0.25    //s - the hand moves the cyclic over this
-#define AUTOTAXI_BLEND_FT             50.0    //ft AGL - by here a rolling takeoff's forward key is all rate command
+#define AUTOTAXI_HAND_TIME            0.25    //s - the hand moves the cyclic over this, but for the takeoff hold's loop
+#define AUTOTAXI_BLEND_FT             50.0    //ft AGL - by here a rolling takeoff's forward key, and a pedal held through lift-off, is all the air's rate
 
 //Force-vector debug drawing. This was previously #ifdef __A3_DEBUG__, which is dead
 //code under HEMTT - that macro is hardcoded to 0 in a lookup the #ifdef existence

@@ -3,7 +3,7 @@
 /////////////////////////////////////////////////////////////////////////////////////////////
     inputLagValue     = 0.95;
     //Auto taxi pitch floor
-    autoTaxiPitchFloor = -3.0;    //deg
+    autoTaxiPitchFloor = -1.5;    //deg - shallow for the DAP's refuel probe, which meets the ground nose low
 
 /////////////////////////////////////////////////////////////////////////////////////////////
 // Control Mixing ///////////////////////////////////////////////////////////////////////////
@@ -168,9 +168,6 @@
     pidAutoPedalHdg[]   = {0.04399, 0.008797, 0.04399, 1.00};
     pidAutoPedalNtt[]   = {0.06598, 0.03519, 0.04399, 1.00};   //kp half the AH-64D's - hitched into NTT
     pidAutoPedalAero[]  = {2.639, 8.797, 0.03299, 0.50};
-    pidAutoPedalTaxi[]  = {0.04399, 0.008797, 0.008797, 1.00};
-    //Heading hold on the wheels under 10 kt: pedal per deg of heading error
-    pidAutoPedalTaxiHdg[] = {0.2199, 0.132, 0.04399, 1.00};
     //Auto taxi: cyclic per kt of taxi speed error
     pidAutoTaxi[]       = {0.05222, 0.01045, 0.0000, 0.15};
     //Its roll, rolling on the wheels: cyclic per deg/s of roll rate, the limit the most cyclic
