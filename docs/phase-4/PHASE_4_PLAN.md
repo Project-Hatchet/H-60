@@ -16,7 +16,7 @@ Finish making the pack one codebase with one way of doing each thing, so that Ph
 | Today (Main `be8d27b`) | After Phase 4 |
 |---|---|
 | The common base's cockpit config names 69 functions that belong to other addons, while `h60_config` requires only the asset PBO | Each system addon adds its own switches to the base class. `h60_config` names no function outside itself and `h60_main` |
-| 158 direct reads of HeliSim Core's `bmkhs_*` names in 16 files outside `h60_helisim` (126 distinct variables, 14 functions) | Every read outside `h60_helisim` goes through one pack-side reader. A Core rename touches one file |
+| 158 direct reads of HeliSim Core's `bmkhs_*` names in 16 files outside `h60_helisim`, some with defaults and some without, checked against nothing | The same reads, each one a name listed in Core's published reference, read the way Core's guide says. CI flags a name Core does not publish |
 | 27 `remoteExec`/`remoteExecCall` sites in six addons; servers with a strict remoteExec whitelist break the hoist, FLIR, FMS and MFD | CBA events throughout. No `remoteExec` left in the pack |
 | Zero HEMTT warnings, held by convention | Zero HEMTT warnings, held by CI: a new warning fails the build |
 | Two settings APIs (3 calls on the old one), 2 CBA keybinds beside the engine's controls menu, 3 hardcoded display names | One of each |
@@ -31,7 +31,7 @@ Recorded here so nobody plans it twice. Each row was measured on Main `be8d27b`.
 | 4.1 One function style | **Done.** 19 addons on CBA `PREP`. `h60_sounds` converted. `h60_helisim` is the one deliberate exception: it follows HeliSim Core's pack template (`CfgFunctions`, `fn_*.sqf`) so a HeliSim author reads it like any other pack |
 | 4.2 One settings idiom | **Nearly done.** Six `initSettings.inc.sqf` files, JVMF's setting moved. Tail in WP2 |
 | 4.4 Truthful `requiredAddons` | **Edges done** (the dependency-truth commit of #668; `h60_aar` renamed and gated). The base-to-leaf inversion is not: WP4 |
-| 4.5 Core boundary | **Not started.** WP3 |
+| 4.5 Core boundary | **Already exists on Core's side** (Brad, 2026-12-12): the published variables are Core's documented interface, listed in "Reference - what Core publishes" in Core's `docs/AIRCRAFT_GUIDE.md`. No pack-side reader is needed. What is left is an audit: WP3 |
 | 4.6 Localization | **Mostly done.** 20 of 28 addons have a stringtable, 291 English keys. Tail in WP2 |
 | 4.7 Keybind convention | **Decided in the code:** `CfgUserActions` everywhere. Tail in WP2; the ruling is recorded in section 8 |
 | Branding (`vtx` to `hct`) | **Done** by ruling of 2026-11-15: every identifier is `hct_*`, categories read "Hatchet H-60" |
@@ -42,7 +42,8 @@ Recorded here so nobody plans it twice. Each row was measured on Main `be8d27b`.
 - **The inversion is concentrated.** 62 of the 69 leaf references sit in one file, `h60_config/config/cfgVehiclesParts/cfgHctCockpit.hpp`. The rest: `cfgHct.hpp` (5), `edenAttributes.hpp` (2). By owner: `h60_helisim` 56, `h60_misc` 11, `h60_weapons` 1, `h60_ground` 1.
 - **The pattern already exists in the tree.** #668 moved the door-gun seat interaction out of the base into `h60_doorguns` as a re-open of the base class, proved with a config compare showing zero value changes.
 - **Core reads cluster too.** Outside `h60_helisim`: developer tools 59 (`fnc_devPanel` 36, `fnc_quickstart` 23), `h60_cas` 30, the cockpit config 12, `h60_fms` 8, `h60_sounds` 4, and single reads in `h60_hoist`, `h60_flir`, `h60_misc`. The 15 in `h60_ground`'s taxi scripts are deleted by #672.
-- **#672 undid part of #668 in the HeliSim glue.** It kept its own version of each file when it merged Main: defaults dropped from the `bmkhs_engState` and `leverTravelTime` reads, the null guard gone from `fn_setup`, the per-frame aircraft registry and the per-class caches removed. Listed in that PR's description.
+- **Core's contract for reading its state** (Core `docs/AIRCRAFT_GUIDE.md`, "Things that will catch you"): Core seeds every declared variable when the aircraft initialises, so a pack reads `_heli getVariable "bmkhs_x"` **with no default**; a declared variable that is nil is a Core bug and a default would hide it. Values marked *only if declared* may be nil on an aircraft that does not declare them. This is the opposite of rule 6 in our `docs/ARCHITECTURE.md` ("read `bmkhs_*` with a default"), which #668 applied across the pack.
+- **#672 follows Core's rule, not ours.** When it merged Main it kept its own HeliSim glue files, so the defaults #668 added there are gone again. Under Core's contract that is correct, not a regression. What it also dropped is ours to weigh: the null guard in `fn_setup` and the per-frame aircraft registry with its per-class caches, which are performance and robustness items, not part of the contract.
 - **`remoteExec` by addon:** `h60_hoist` 12, `h60_mfd` 5, `h60_flir` 3, `h60_fms` 3, `h60_misc` 3, `h60_cas` 1.
 - **`hemtt check` cannot fail on warnings by itself.** It exits non-zero on errors only. The CI rule has to read its output.
 - **Lint exceptions in force** (`.hemtt/lints.toml`): unused external classes are allowed because forward declarations pin class order; padded macro arguments are suppressed per config file. Both stay.
@@ -70,14 +71,16 @@ One PR, no behaviour change, proved by an identical config dump:
 - The three hardcoded `displayName`s (`h60_config`, `h60_helisim`, `h60_weapons`) get stringtable keys.
 - Tab indentation in the 70 affected SQF files is **not** part of this PR: it would touch a fifth of the tree for no gain. Convert when touched.
 
-### WP3 — One reader in front of HeliSim Core
+### WP3 — Read Core the way Core says
 
-- New `h60_helisim` functions that the rest of the pack calls instead of reading `bmkhs_*` directly: a typed getter with a default for each value the pack uses (bus state, engine state, torque, Nr, fuel, velocity), plus thin wrappers for the 14 Core functions called from outside the pack.
-- Every consumer outside `h60_helisim` switches to them: `h60_cas`, `h60_fms`, `h60_sounds`, `h60_hoist`, `h60_flir`, `h60_misc`, and the cockpit config's condition strings.
-- The developer panel and the automatic start are developer tools that exist to show Core's raw state. They keep their direct reads and are listed as the exemption, so the validator can check everything else.
-- Restores what #672 dropped: defaults on the engine-state and lever-time reads, the null guard in setup, and the aircraft registry with its caches, behind the reader where they belong.
-- A validator check then fails any `bmkhs_` name outside `h60_helisim` and the two exempt files.
-- **After #672 merges.** It edits the same files.
+Core already provides the boundary this item asked for, so there is no reader to write. One audit PR instead:
+
+- Every `bmkhs_*` name the pack reads is checked against Core's published reference. A name that is not listed is either a pack mistake or something to raise with Brad.
+- The pack adopts Core's reading rule: no default on a variable Core always seeds; a default only where the reference marks the value *only if declared*, and on reads that can run before the aircraft is initialised (guard those with `bmkhs_initialised` rather than a default). Rule 6 in `docs/ARCHITECTURE.md` is rewritten to say this (ruling R5).
+- A `validate_tree.py` check lists every `bmkhs_*` name read in the tree and fails on one that is not in a checked-in list taken from Core's reference at the vendored commit. The list is refreshed whenever `include/bmkhs_helisim` is, so a Core rename shows up in CI on the PR that updates the headers, not in a tester's game.
+- The developer panel and the automatic start are covered by the same check; they need no exemption now that nothing is being wrapped.
+- Offered to Brad, his call: restoring the aircraft registry, the cached config reads and the `fn_setup` null guard that #672 dropped. They cost nothing against Core's contract.
+- **After #672 merges.**
 
 ### WP4 — Break the base-to-leaf inversion
 
@@ -99,7 +102,7 @@ The one work package that changes behaviour on purpose.
 ### WP6 — Plan and document refresh
 
 - `docs/IMPROVEMENT_PLAN.md`: Phase 4 rewritten to match section 3 of this file; the status table and the Phase 3 entry updated; the frozen-names language replaced by the 2026-11-15 ruling.
-- `docs/ARCHITECTURE.md`: the Core reader and the "systems add their own switches" rule added to the layering rules.
+- `docs/ARCHITECTURE.md`: rule 6 rewritten to Core's reading rule (WP3), and the "systems add their own switches" rule added to the layering rules.
 - Docs only. Admin push. Can go first.
 
 ## 6. Out of scope
@@ -118,7 +121,7 @@ Branches cut from Main with `--no-track`, one PR each, a changelog fragment on e
 | 1 | WP6 plan refresh, WP1 CI rule | Now | Yes. No effect on the mod |
 | 2 | WP2 small tidy | Now. No overlap with #672 | Yes. Proved neutral; two rebinds announced |
 | 3 | WP0 baseline dump | The day #672 merges | n/a |
-| 4 | WP3 Core reader | After #672 | Yes, recommended: it restores the guards #672 dropped |
+| 4 | WP3 Core read audit | After #672 | Yes. Small, and it turns the next Core rename into a CI failure |
 | 5 | WP4 inversion | After WP3 | Yes if the proof is clean; otherwise 0.8.1 |
 | 6 | WP5 CBA events | After WP4 | Only if the Stable date leaves room for a full multiplayer wave. Otherwise it leads 0.8.1 |
 
@@ -132,7 +135,8 @@ Reasoning for the last row: 0.8.0 already asks testers to verify a new flight mo
 - The `vtx` to `hct` rename stands, with its one-time breaks announced in the 0.8.0 notes (2026-11-15, 2026-11-18).
 - `h60_helisim` keeps Core's pack template as the one exception to the function-style rule.
 - R2. Keybind house rule: every pack keybind lives in the engine's controls menu (`CfgUserActions`). The last two CBA keybinds move in WP2 (Riverman, 2026-12-12).
-- R3. The developer panel and the automatic start are exempt from the Core reader and keep their direct `bmkhs_*` reads (Riverman, 2026-12-12).
+- R3. The developer panel and the automatic start keep their direct `bmkhs_*` reads (Riverman, 2026-12-12). Moot since R5: every part of the pack reads Core directly.
+- R5. No pack-side reader. Core's published variables are its interface, and the pack reads them by Core's rule (Brad via Riverman, 2026-12-12).
 
 **Open, for Riverman**
 
@@ -140,7 +144,7 @@ Reasoning for the last row: 0.8.0 already asks testers to verify a new flight mo
 
 **Open, for Brad**
 
-- R5. Agreement on the reader's shape before WP3 starts, since it sits in his pack. If Core would rather publish a stable accessor itself, the pack-side reader becomes a thin pass-through.
+- R6. Whether he wants the registry, caches and null guard back in the HeliSim glue (WP3, last bullet).
 
 ## 9. Verification and acceptance
 
@@ -148,7 +152,7 @@ Reasoning for the last row: 0.8.0 already asks testers to verify a new flight mo
 |---|---|
 | WP1 | A scratch PR with a deliberate warning fails the `hemtt` job; removed, it passes |
 | WP2 | Config dump identical except the three display names now resolving through keys; existing settings keep their values after the update |
-| WP3 | Config dump identical; validator reports no `bmkhs_` name outside the pack and the exempt files; the 23-step automatic start completes; caution panel, FMS fuel pages and APU sound behave as before in one single-player pass |
+| WP3 | Config dump identical; validator reports no `bmkhs_` name missing from Core's reference; no script error in the log from a cold spawn through the 23-step automatic start; caution panel, FMS fuel pages and APU sound behave as before in one single-player pass |
 | WP4 | Resolved interaction list identical in content and order for every variant, offline and in game; `h60_config` contains no leaf function name; one cockpit pass per variant |
 | WP5 | Dedicated server, two clients plus one joining in progress: hoist from pilot and crew chief with a player pilot and with an AI pilot; FLIR lock seen by both pilots; FMS waypoint and JVMF send; MFD page sync. Repeated with a strict `CfgRemoteExec` whitelist in the mission |
 | All | `hemtt check --pedantic` at zero warnings, `validate_tree.py` passing |
@@ -168,7 +172,7 @@ Reasoning for the last row: 0.8.0 already asks testers to verify a new flight mo
 | Risk | Mitigation |
 |---|---|
 | WP4 reorders the interaction list and a switch stops responding | The proof compares order, not just content; one cockpit pass per variant |
-| WP3 collides with Brad's next Core update | R5 before starting; land it right after #672, not during it |
+| Removing a default exposes a variable Core does not seed | That is the point of Core's rule: it surfaces as a script error in the WP3 pass and goes to Brad as a Core bug, before testers see it |
 | WP5 breaks the hoist in multiplayer | Hoist goes first as its own PR with its own wave; the old path is one revert away |
 | The warning gate blocks a contributor on a lint they cannot fix | Per-file suppression with a comment is allowed in review; the gate is on new warnings only because the tree is at zero |
 | Phase 4 work delays 0.8.0 | Section 7: only proved-neutral work rides the release, and anything unproved waits for 0.8.1 |
@@ -176,6 +180,6 @@ Reasoning for the last row: 0.8.0 already asks testers to verify a new flight mo
 ## 12. What this phase hands to Phase 5
 
 - A base class that names no system function, so the AFCS panel, the caution registry and the weapons split each add their switches from their own addon.
-- One place to change when Core changes, which the AFCS and flight director work will lean on heavily.
+- A CI check that names every Core variable the pack depends on, so the AFCS and flight director work finds out about a Core rename from a failed build.
 - A network layer on CBA events, which the FMS revamp and any new crew-shared system inherit.
 - A build that fails on the first new warning.
