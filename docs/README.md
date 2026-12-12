@@ -9,6 +9,7 @@
 | `phase-1/` | Base-class consolidation (**complete**, Stable 0.7.10): `PHASE_1_PLAN.md` (work packages, branch & PR strategy, do-NOT list, open items) and its rendered PDF reader copy. |
 | `phase-2/` | Delete first (**complete**): `PHASE_2_PLAN.md`, the as-built record — re-audit numbers, the four PRs and their proofs, deferred items, the byte-identical verification method — and `H60_Phase_2_Plain_English.pdf`, the non-technical summary. |
 | `phase-3/` | Build system (**delivered**: HEMTT builds the pack, CI, devbuild and Stable releases run on it, SCons is retired): `PHASE_3_PLAN.md` — the HEMTT migration as staged work packages with their status, the PBO-naming table, rulings; `proof/` holds the equivalence and scouting reports. |
+| `phase-4/` | Convention unification (**planned**, 2026-12-12): `PHASE_4_PLAN.md` - what the H-60 overhaul (#668) already delivered, and the remaining work packages: CI holding zero warnings, a small tidy, one reader in front of HeliSim Core, breaking the base-to-leaf inversion, and `remoteExec` to CBA events. Not tied to a version. |
 | `RELEASE.md` | How the pack is built (HEMTT), versioned, pushed to the Dev branch and released to Stable, and how a build-system change is proven. |
 | `HATCHET.md` | HeliSim controls through Hatchet: the one path a cockpit switch takes from a click or keybind to HeliSim and back (Brad's integration note). |
 | `HELISIM_TODO.md` | Open HeliSim items — Core features the H-60 waits on, framework follow-ups, H-60 tuning (flight director, control mixing, ground handling, MH-60S seats). |

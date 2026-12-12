@@ -15,7 +15,7 @@
 | HeliSim (unplanned, arrived 2026-10) | **In dev test** — PR #632, Core 1.2.1 | Dev builds 0.8.0.1 / 0.8.0.2; ships as Stable **0.8** (minor bump). Replaces `uh60_engine`, `uh60_fd`, `uh60_sfmplus` and the vanilla flight model. See §HeliSim |
 | 2 — Delete first | **In progress** — 4 PRs open | #637 case fixes, #638 dead files, #639 comment cleanup, #640 textures — all against the HeliSim branch, not Main. As-built record: `docs/phase-2/PHASE_2_PLAN.md`; plain-English summary: `docs/phase-2/H60_Phase_2_Plain_English.pdf` |
 | 3 — HEMTT + CI | Not started | The devbuild pipeline (push_dev, bot, version stamping) is standing infrastructure it must absorb |
-| 4 — Conventions | Not started; **4.5 struck** (sfmplus gone), 4.1/4.2 shrink | — |
+| 4 — Conventions | **Planned** (2026-12-12); largely delivered early by #668 | `docs/phase-4/PHASE_4_PLAN.md` |
 | 5 — Systems | **5.1 superseded by HeliSim Core**; 5.3 largely superseded; 5.4 half-shipped (hoist operator role #627/#630); 5.5 slot plan revised | — |
 | 6 — Process & docs | Not started | — |
 
@@ -201,6 +201,8 @@ Model directly on AH-64D (the only reference with visible build infra). An aband
 ---
 
 ## Phase 4 — Convention unification
+
+> **Detailed plan:** `docs/phase-4/PHASE_4_PLAN.md` (2026-12-12). Most of this section was delivered early by the H-60 overhaul (#668): function style, settings idiom, dependency edges, localization coverage, the keybind convention and the `vtx` to `hct` branding. The detailed plan records what is done and carries the remaining work packages; the text below is the original 2026-10 wording and is refreshed by that plan's WP6.
 
 The audit found 3 function-registration styles, 4 CBA-settings idioms, 2,188 hardcoded `vtx_*` names vs 102 macro uses, and load-bearing-but-undeclared dependencies everywhere. Unify on the conventions `ace_viv` (the in-repo exemplar) already follows. CI from Phase 3 enforces each rule as it lands.
 
