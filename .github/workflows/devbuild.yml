@@ -69,6 +69,11 @@ jobs:
           git config user.name "devbuild bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
+          # Main's own copy of the fragment renderer, taken BEFORE any pull request is merged
+          # in. This job holds a write token, so nothing a PR brings may be executed: the
+          # merged tree is only ever read as data (see DEVBUILD.md section below).
+          cp tools/changelog.py "$RUNNER_TEMP/changelog_base.py"
+
           base_sha=$(git rev-parse --short HEAD)
           included=""
           skipped=""
@@ -183,10 +188,10 @@ jobs:
             # The player-facing changes in this build: every changelog fragment
             # pending at this tip (merged to Main since the last Stable + the
             # labeled PRs' own). push_dev.py --note-from-fragments renders the same.
-            if [ -n "$(python3 tools/changelog.py render)" ]; then
+            if [ -n "$(H60_ROOT="$PWD" python3 -B "$RUNNER_TEMP/changelog_base.py" render)" ]; then
               echo "## Changes since the last Stable (changelog fragments)"
               echo
-              python3 tools/changelog.py render
+              H60_ROOT="$PWD" python3 -B "$RUNNER_TEMP/changelog_base.py" render
               echo
             fi
             if [ -n "$skipped" ]; then

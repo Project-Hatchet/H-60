@@ -27,7 +27,9 @@ import re
 import subprocess
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# H60_ROOT lets a copy of this script kept OUTSIDE the tree work on a tree: the devbuild
+# bot runs Main's copy against the merged branch, so no pull request's code is executed.
+ROOT = os.environ.get("H60_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FRAGMENT_DIR = "changelog"
 CHANGELOG = "CHANGELOG-DEV.md"
 IGNORE_LABEL = "Release Notes: Ignore"
