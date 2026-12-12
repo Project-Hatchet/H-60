@@ -72,6 +72,14 @@ class CfgUserActions
 		onAnalog = "";	// _this is the scalar analog value.
 		analogChangeThreshold = 0.1; // Minimum change required to trigger the onAnalog EH (default: 0.01).
 	};
+	class hct_Flir_CopilotCamera {
+		displayName = "$STR_hct_h60_flir_CopilotCamera";
+		tooltip = "$STR_hct_h60_flir_CopilotCamera_Tooltip";
+		onActivate = "call hct_h60_flir_fnc_keyCopilotCamera";		// _this is always true.
+		onDeactivate = "";		// _this is always false.
+		onAnalog = "";	// _this is the scalar analog value.
+		analogChangeThreshold = 0.1; // Minimum change required to trigger the onAnalog EH (default: 0.01).
+	};
 };
 class CfgDefaultKeysPresets {};
 class UserActionGroups
@@ -88,7 +96,8 @@ class UserActionGroups
 		"hct_Flir_SlewLeft",
 		"hct_Flir_SlewRight",
 		"hct_Flir_TdcWaypointSet",
-		"hct_Flir_TdcSlewWaypoint"
+		"hct_Flir_TdcSlewWaypoint",
+		"hct_Flir_CopilotCamera"
 		}; // List of all actions inside this category.
 	};
 };

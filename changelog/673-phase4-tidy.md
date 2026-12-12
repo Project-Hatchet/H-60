@@ -1,0 +1,1 @@
+- The last two H-60 keybinds moved from Controls > Configure Addons to the game's own controls menu, where every other H-60 keybind already is: "Help Mode" (Controls > H-60 Interface, default Ctrl+H) and "FLIR Copilot Camera" (Controls > H-60 FLIR, no default). **Bind them again** - bindings made under Configure Addons do not carry over
