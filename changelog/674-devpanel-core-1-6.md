@@ -1,0 +1,1 @@
+- Developer panel matches HeliSim Core 1.6: the removed Realism, Mouse Joystick, Auto Pitch and Auto Roll lines are gone, Sticky Yaw reads its new setting, Auto Taxi is shown, and the Environment line names all nine presets
