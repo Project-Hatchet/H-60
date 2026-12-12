@@ -10,6 +10,11 @@ with nothing but `hemtt build` - no submodule, no junction, no setup step. HEMTT
 The procedure is in HeliSim Core's `docs/AIRCRAFT_GUIDE.md` under
 "Building your mod against Core's headers".
 
+**After copying new headers in**, refresh the list of Core names CI checks the pack against,
+from the same Core commit, and commit it with the headers:
+
+    python tools/core_names.py refresh <path to HeliSim Core checkout>
+
 | Header | Included by |
 |---|---|
 | `fmOverride.hpp` | `addons/h60_helisim/config/cfgVehicles.hpp` - the flight model override block |

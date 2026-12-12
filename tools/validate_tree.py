@@ -23,6 +23,11 @@ Checks
                    strings), no ';' after #include
   changelog-fragments
                    every changelog/*.md fragment is bullets only (tools/changelog.py)
+  core-names       every bmkhs_* name used in addons/ exists in HeliSim Core: it is in
+                   tools/core_names.txt (generated from Core by tools/core_names.py) or
+                   is built from a control, component or tank h60_helisim declares.
+                   Core's "internal - do not read" names fail too, except in the
+                   developer tools
   orphan-headers   REPORT ONLY: .hpp/.inc.sqf files nothing includes
 """
 
@@ -277,6 +282,110 @@ def check_variant_layering():
     return fails
 
 
+CORE_NAMES_FILE = os.path.join(ROOT, "tools", "core_names.txt")
+CORE_TOKEN_RE = re.compile(r"bmkhs_[A-Za-z0-9_]+")
+INCLUDE_LINE_RE = re.compile(r'^\s*#include\s+"[^"]*"', re.M)
+# Placeholders in Core's reference that stand for a name the aircraft's own config gives.
+# Each maps to the config keys whose values supply the name.
+CORE_CONFIG_PLACEHOLDERS = {
+    "auxtank": ("variablename",), "control": ("variablename",), "name": ("variablename",),
+    "tank": ("variablename",), "variablename": ("variablename",), "comp": ("variablename",),
+    "store": ("variablename",), "statename": ("statename",), "flowingvar": ("flowingvar",),
+    "group": ("group",),
+}
+# Developer tools show Core's debug texts on purpose (Phase 4 ruling R3).
+CORE_INTERNAL_ALLOWED = {"addons/h60_misc/functions/fnc_devPanel.sqf", "addons/h60_misc/functions/fnc_quickstart.sqf"}
+# Not variables: Core's CfgPatches class and PBO prefix.
+CORE_LITERALS = {"bmkhs_helisim"}
+
+
+def core_pattern(name, pack_values):
+    """Regex for one line of core_names.txt; <placeholders> become alternatives. None when
+    the aircraft declares nothing for a config-named placeholder (the name cannot exist),
+    or when the pattern is too open to check anything."""
+    out = []
+    for part in re.split(r"(<[^>]+>|\[n\])", name):
+        if part == "[n]":
+            out.append(r"\d*")
+        elif part.startswith("<"):
+            keys = CORE_CONFIG_PLACEHOLDERS.get(part[1:-1].lower())
+            if keys:
+                values = set().union(*(pack_values.get(k, set()) for k in keys))
+                if not values:
+                    return None
+                out.append("(?:" + "|".join(sorted(map(re.escape, values), key=len, reverse=True)) + ")")
+            elif "".join(out) == "bmkhs_":
+                return None  # an open placeholder right after the prefix would match every name
+            else:
+                out.append("[A-Za-z0-9]+")
+        else:
+            out.append(re.escape(part))
+    return "".join(out)
+
+
+def check_core_names():
+    if not os.path.isfile(CORE_NAMES_FILE):
+        return ["tools/core_names.txt is missing - run tools/core_names.py refresh <HeliSim Core checkout>"]
+    pack_dir = os.path.join(ADDONS, "h60_helisim")
+    pack_values = {}
+    for dp, dn, fn in os.walk(pack_dir):
+        for f in fn:
+            if f.lower().endswith((".hpp", ".cpp")):
+                text = strip_comments(read(os.path.join(dp, f)).decode("utf-8", "replace"))
+                for key, value in re.findall(r'\b(variableName|stateName|flowingVar|group)\s*=\s*"(\w+)"', text):
+                    pack_values.setdefault(key.lower(), set()).add(value)
+    pack_names = pack_values.get("variablename", set()) | pack_values.get("statename", set())
+    exact = {"published": set(), "internal": set()}
+    patterns = {"published": [], "internal": []}
+    stems = set()  # the fixed start of every pattern, for names built with format or ##
+    for line in read(CORE_NAMES_FILE).decode("utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        kind, name = line.split(None, 1)
+        kind = "internal" if kind == "internal" else "published"
+        if "<" in name or "[" in name:
+            pattern = core_pattern(name.strip(), pack_values)
+            if pattern:
+                patterns[kind].append(pattern)
+                stems.add(re.split(r"[<\[]", name.strip())[0])
+        else:
+            exact[kind].add(name.strip())
+    regex = {k: re.compile("(?:" + "|".join(v) + r")\Z") if v else None for k, v in patterns.items()}
+
+    def known(kind, token):
+        return token in exact[kind] or bool(regex[kind] and regex[kind].match(token))
+
+    all_exact = sorted(exact["published"] | exact["internal"])
+    fails = []
+    for path in source_files():
+        if not path.lower().endswith((".sqf", ".hpp", ".cpp")):
+            continue
+        rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
+        text = strip_comments(read(path).decode("utf-8", "replace"))
+        text = INCLUDE_LINE_RE.sub("", text)  # file paths are not names
+        seen = set()
+        for m in CORE_TOKEN_RE.finditer(text):
+            token = m.group(0)
+            if token in seen or token in CORE_LITERALS:
+                continue
+            seen.add(token)
+            if text[m.end():m.end() + 1] in ("%", "#") or token.endswith("_"):
+                # A name built with format or ##: only its start can be checked.
+                if not (any(n.startswith(token) for n in all_exact)
+                        or any(len(st) > len("bmkhs_") and (st.startswith(token) or token.startswith(st)) for st in stems)
+                        or any(("bmkhs_" + n).startswith(token) or token.startswith("bmkhs_" + n) for n in pack_names)):
+                    fails.append(f"{rel}: no HeliSim Core name starts with {token}")
+                continue
+            if known("published", token):
+                continue
+            if known("internal", token):
+                if rel not in CORE_INTERNAL_ALLOWED:
+                    fails.append(f"{rel}: {token} is on Core's 'internal - do not read' list")
+                continue
+            fails.append(f"{rel}: {token} is not a HeliSim Core name (tools/core_names.txt)")
+    return fails
+
+
 def report_own_function_calls(source):
     """Convert-when-touched (Phase 4): in the given files, list calls an addon makes to its
     own functions by their full name where FUNC(name) would do. Report only."""
@@ -313,6 +422,7 @@ CHECKS = [
     ("addon-layout", check_addon_layout),
     ("hemtt-portable", check_hemtt_portable),
     ("variant-layering", check_variant_layering),
+    ("core-names", check_core_names),
     ("changelog-fragments", changelog_fragments.lint_errors),
 ]
 

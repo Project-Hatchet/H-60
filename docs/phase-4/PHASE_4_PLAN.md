@@ -1,6 +1,6 @@
 # H-60 Phase 4 — Convention Unification
 
-**Prepared:** 2026-12-12 · **Status:** planned, not started. Main is `be8d27b`. Brad's HeliSim Core 1.6 pack update (#672) is open and under test on the Dev branch as 0.8.0.56.
+**Prepared:** 2026-12-12 · **Status:** in progress. WP1 (CI rule) and WP2 (tidy, #673) are merged; #672 is merged; WP0 baseline taken at Main `1cd27c3` (`docs/phase-4/proof/`); WP3's name check is in `tools/validate_tree.py` (`core-names`). Open: WP3's no-default conversion, WP4, WP5, WP6.
 **Prerequisites met:** Phase 3 is delivered. HEMTT builds the pack, CI runs on Linux, changelog entries are per-PR fragments, SCons is retired, and `hemtt check --pedantic` reports zero warnings.
 **Release:** Phase 4 is not tied to a version. Work packages may ship in 0.8.0 or later; section 7 says which, and why.
 **Reader copy:** none yet; render a plain-English PDF beside this file when the phase ships.
