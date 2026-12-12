@@ -68,7 +68,7 @@ One PR, no behaviour change, proved by an identical config dump:
 
 - The three `CBA_Settings_fnc_init` calls (`h60_ace_viv` 2, `h60_main` 1) move to `CBA_fnc_addSetting`. Setting names do not change, so nobody's settings reset.
 - The two remaining CBA keybinds (`h60_flir` fullscreen camera, `h60_ui` Help) move to `CfgUserActions` (ruling R2). Players rebind two keys; the fragment says so.
-- The three hardcoded `displayName`s (`h60_config`, `h60_helisim`, `h60_weapons`) get stringtable keys.
+- Hardcoded `displayName`s: the two in `h60_weapons` (APKWS AI fire modes) get the existing stringtable key. The count of three in section 2 was by file, not by name: `h60_config`'s are commented out, and `h60_helisim`'s 42 are the control position names in `helisim_controls.hpp`, which #672 edits. Those move to keys after #672 merges, with WP3.
 - Tab indentation in the 70 affected SQF files is **not** part of this PR: it would touch a fifth of the tree for no gain. Convert when touched.
 
 ### WP3 — Read Core the way Core says

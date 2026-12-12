@@ -277,6 +277,34 @@ def check_variant_layering():
     return fails
 
 
+def report_own_function_calls(source):
+    """Convert-when-touched (Phase 4): in the given files, list calls an addon makes to its
+    own functions by their full name where FUNC(name) would do. Report only."""
+    src = sys.stdin if source == "-" else open(source, encoding="utf-8")
+    with src:
+        files = [l.strip().replace("\\", "/") for l in src if l.strip()]
+    total = 0
+    for rel in files:
+        parts = rel.split("/")
+        path = os.path.join(ROOT, *parts)
+        if len(parts) < 3 or parts[0] != "addons" or not rel.lower().endswith(".sqf") or not os.path.isfile(path):
+            continue
+        comp_file = os.path.join(ADDONS, parts[1], "script_component.hpp")
+        if not os.path.isfile(comp_file):
+            continue
+        m = re.search(r"#define\s+COMPONENT\s+(\w+)", read(comp_file).decode("utf-8", "replace"))
+        if not m:
+            continue
+        own = re.compile(r"\bhct_" + re.escape(m.group(1)) + r"_fnc_(\w+)")
+        text = read(path).decode("utf-8", "replace")
+        names = sorted(set(own.findall(text)))
+        if names:
+            total += len(names)
+            print(f"info {rel}: FUNC() candidates - " + ", ".join(names))
+    print(f"info own-function-calls: {total} longhand name(s) in {len(files)} changed file(s); report only")
+    return 0
+
+
 CHECKS = [
     ("include-case", check_include_case),
     ("empty-files", check_empty_files),
@@ -294,7 +322,12 @@ def main():
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--only", help="comma-separated check names")
     ap.add_argument("--no-report", action="store_true", help="skip the report-only sections")
+    ap.add_argument("--own-function-calls", metavar="FILE",
+                    help="report only: longhand calls to an addon's own functions (FUNC() candidates) in the "
+                         "files listed in FILE, or - for stdin; runs no other check and never fails")
     args = ap.parse_args()
+    if args.own_function_calls:
+        return report_own_function_calls(args.own_function_calls)
     if args.list:
         for name, _ in CHECKS:
             print(name)

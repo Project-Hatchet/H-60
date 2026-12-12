@@ -49,9 +49,17 @@ jobs:
           # quoted: the label's ": " otherwise starts a YAML mapping and the whole workflow fails to load
           ALLOW: "${{ contains(github.event.pull_request.labels.*.name, 'Release Notes: Ignore') && '--allow' || '' }}"
         run: gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" --name-only | python tools/changelog.py check --changed-files - $ALLOW
+      # Report only (Phase 4 WP1): longhand calls to an addon's own functions in the files
+      # this PR changes. The rule is convert-when-touched; this lists what was touched.
+      - name: Macro discipline (report)
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" --name-only | python tools/validate_tree.py --own-function-calls -
   # The build. Needs no Arma 3 Tools and no secrets, so it also runs for PRs
   # from forks. Models are pre-binarized (ODOL) and HEMTT rapifies configs
-  # itself, hence --no-bin. `hemtt check --pedantic` fails on errors only.
+  # itself, hence --no-bin. The Check step fails on errors and on any warning.
   hemtt:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -66,8 +74,16 @@ jobs:
           # the action downloads HEMTT through the GitHub API; authenticated
           # requests avoid the shared unauthenticated rate limit
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # The tree is at zero warnings (Phase 3). HEMTT exits non-zero on errors only, so a
+      # new warning is caught here by reading its output (Phase 4 WP1).
       - name: Check
-        run: hemtt check --pedantic
+        shell: bash
+        run: |
+          hemtt check --pedantic 2>&1 | tee hemtt-check.log
+          if grep -q 'warning\[' hemtt-check.log; then
+            echo "::error::hemtt check reported warnings - the tree is kept at zero. Fix them, or suppress with a comment saying why."
+            exit 1
+          fi
       - name: Build
         run: hemtt build --no-bin
       - name: Name the mod folder
