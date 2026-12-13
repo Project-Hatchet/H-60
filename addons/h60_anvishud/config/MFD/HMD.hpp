@@ -105,7 +105,7 @@ class Bones {
 	{
 		type="linear";
 	    source="user";
-	    sourceIndex=101;
+	    sourceIndex=USERMFDV_RADALT;
 		min=0;
 		max=50;
 		sourceScale=1;
@@ -116,7 +116,7 @@ class Bones {
 	{
 		type="linear";
 	    source="user";
-		sourceIndex=12;
+		sourceIndex=USERMFDV_FDRALT;
 		min=0;
 		max=50;
 		sourceScale=1/3.28;
@@ -126,7 +126,7 @@ class Bones {
 	class tfr_elevate_c {
 		type="linear";
 		source="user";
-		sourceIndex=37;
+		sourceIndex=USERMFDV_VELOCITYX;
 		sourceScale=1;
 		min=-1;
 		max=1;
@@ -139,7 +139,7 @@ class Bones {
 	class PFD_HOVER_VEL_X {
 		type="linear";
 		source="user";
-		sourceIndex=37;
+		sourceIndex=USERMFDV_VELOCITYX;
 		sourceScale=0.51444563338;
 		min=-1;
 		max=1;
@@ -148,7 +148,7 @@ class Bones {
 	};
 	class PFD_HOVER_VEL_Y: PFD_HOVER_VEL_X {
 		source="user";
-		sourceIndex=38;
+		sourceIndex=USERMFDV_VELOCITYY;
 		minPos[]={0,	-(HSI_HVR_10KTS*4)};
 		maxPos[]={0,	(HSI_HVR_10KTS*4)};
 	};
@@ -167,7 +167,7 @@ class Bones {
 	{
 		type="linear";
 		source="user";
-		sourceIndex=106;
+		sourceIndex=USERMFDV_BALL;
 		sourceScale=1;
 		min=-0.15;
 		max=0.15;
@@ -199,7 +199,7 @@ class Bones {
 	class DVE_WP_DIR {
 		type="rotational";
 		source="user";
-		sourceIndex=0;
+		sourceIndex=USERMFDV_WAYPOINTDIRECTION;
 		sourceScale = 1;
 		center[] = {0.5,0.5};
 		min = "0";
@@ -211,7 +211,7 @@ class Bones {
 	class DVE_WP_DIST {
 		type="linear";
 		source="user";
-		sourceIndex=1;
+		sourceIndex=USERMFDV_WAYPOINTDISTANCE;
 		sourceScale=1;
 		min=0;
 		max=100;

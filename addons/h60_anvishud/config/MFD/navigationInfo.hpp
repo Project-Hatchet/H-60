@@ -3,7 +3,7 @@ class nav_wp_valid {
     TEXT_HMD_R_SCALE(WP_NAME,0.94,0.85,TEXT_SIZE_SMALL)
         source="userText";
         sourceScale=1;
-        sourceIndex=7;
+        sourceIndex=USERMFDT_WPNAME;
     }; // WP_NAME
 
     class IMPERIAL {
@@ -36,7 +36,7 @@ class nav_wp_valid {
     };
     TEXT_HMD_R_SCALE(WP_DIR,0.94,0.85+SMALL_LINEHEIGHT,TEXT_SIZE_SMALL)
         source="user";
-        sourceIndex=0;
+        sourceIndex=USERMFDV_WAYPOINTDIRECTION;
         sourceScale=1;
     }; // WP_DIR
     TEXT_HMD_R_SCALE(WP_DIR_DEG,0.96,0.85+SMALL_LINEHEIGHT,TEXT_SIZE_SMALL)
@@ -47,7 +47,7 @@ class nav_wp_valid {
 
     TEXT_HMD_R_SCALE(WP_TOF,0.94,0.85+(SMALL_LINEHEIGHT*2),TEXT_SIZE_SMALL)
         source="usertext";
-        sourceIndex=8;
+        sourceIndex=USERMFDT_WPTOF;
         sourceScale=1;
     }; // WP_DIR
 };

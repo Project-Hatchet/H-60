@@ -81,7 +81,7 @@ class DVE_DCLT {
 					right[] = {"DVE_WP_DIST",1,"DVE_WP_VEH_DIR",1,"DVE_WP_DIR", 1,{0.06*0.8, 0.03 + 0.003*0.8}, 1};
 					down[] = {"DVE_WP_DIST",1,"DVE_WP_VEH_DIR",1,"DVE_WP_DIR", 1,{0.002*0.8,0.03 + 0.05*0.8}, 1};
 					source = "user";
-					sourceIndex = 1;
+					sourceIndex = USERMFDV_WAYPOINTDISTANCE;
 					sourceScale = 1;
 					text = "VS";
 				};
@@ -96,7 +96,7 @@ class DVE_DCLT {
 					right[] = {"DVE_WP_DIST",1,"DVE_WP_VEH_DIR",1,"DVE_WP_DIR", 1,{0.06*0.8, 0.03 + 0.003*0.8}, 1};
 					down[] = {"DVE_WP_DIST",1,"DVE_WP_VEH_DIR",1,"DVE_WP_DIR", 1,{0.002*0.8,0.03 + 0.05*0.8}, 1};
 					source = "user";
-					sourceIndex = 1;
+					sourceIndex = USERMFDV_WAYPOINTDISTANCE;
 					sourceScale = 3.28;
 					text = "VS";
 				};

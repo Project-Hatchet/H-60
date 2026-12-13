@@ -26,7 +26,7 @@ TEXT_FMS_L(L32,FMS_MARGIN_L,FMS_Y32)
 }; // L22
 TEXT_FMS_L(L4,FMS_MARGIN_L,FMS_Y4)
 	source="userText";
-	sourceIndex=20;
+	sourceIndex=USERMFDT_FMS1;
 	sourceScale=1;
 }; // L4
 

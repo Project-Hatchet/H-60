@@ -3,7 +3,7 @@
 class TrimBallX {
 	type="linear";
 	source="user";
-	sourceIndex=106;
+	sourceIndex=USERMFDV_BALL;
 	sourceScale=1;
 	min=-0.15;
 	max=0.15;

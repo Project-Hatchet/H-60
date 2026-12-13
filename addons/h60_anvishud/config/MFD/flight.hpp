@@ -16,7 +16,7 @@ class torqueWrapper {
 			}; // TORQUE_LBL
 			TEXT_HMD_L(TORQUE1_VAL,0.065,0.81-SMALL_LINEHEIGHT)
 				source = "user";
-				sourceIndex = 22;
+				sourceIndex = USERMFDV_ENG1TQ;
 				sourceScale = 1;
 				text = "";
 			}; // TORQUE_VAL
@@ -28,7 +28,7 @@ class torqueWrapper {
 			}; // TORQUE_LBL
 			TEXT_HMD_L(TORQUE2_VAL,0.065,0.81)
 				source = "user";
-				sourceIndex = 48;
+				sourceIndex = USERMFDV_ENG2TQ;
 				sourceScale = 1;
 				text = "";
 			}; // TORQUE_VAL
@@ -99,7 +99,7 @@ class torqueWrapper {
 		condition = COND_METRIC;
 		TEXT_HMD_R(KTS_VAL,0.085,0.41)
 			source="user";
-			sourceIndex=102;
+			sourceIndex=USERMFDV_IAS;
 			sourceScale = 3.6;
 			text = "";
 		}; // TORQUE_VAL
@@ -112,7 +112,7 @@ class torqueWrapper {
 
 		TEXT_HMD_R(MSL_ALT_VAL,0.94,0.41)
 			source="user";
-			sourceIndex=100;
+			sourceIndex=USERMFDV_BARALT;
 			sourceScale = 1;
 			text = "";
 		}; // TORQUE_VAL
@@ -127,7 +127,7 @@ class torqueWrapper {
 		condition = COND_IMPERIAL;
 		TEXT_HMD_R(KTS_VAL,0.085,0.41)
 			source="user";
-			sourceIndex=102;
+			sourceIndex=USERMFDV_IAS;
 			sourceScale = 1.94384;
 			text = "";
 		}; // TORQUE_VAL
@@ -140,7 +140,7 @@ class torqueWrapper {
 
 		TEXT_HMD_R(MSL_ALT_VAL,0.94,0.41)
 			source="user";
-			sourceIndex=100;
+			sourceIndex=USERMFDV_BARALT;
 			sourceScale = 3.28;
 			text = "";
 		}; // TORQUE_VAL

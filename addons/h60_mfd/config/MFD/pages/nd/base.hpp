@@ -33,7 +33,7 @@ class overlayWrapper {
 		class coveringText {
 			TEXT_MID_MID_SRC(RALT_TXT,0.87,0.12)
 				source="user";
-				sourceIndex=101;
+				sourceIndex=USERMFDV_RADALT;
 				sourceScale = 3.2808399;
 				sourceLength = 4;
 			};
@@ -42,7 +42,7 @@ class overlayWrapper {
 				alpha=0.9;
 				TEXT_DEFAULT_PFD(FDRALT_TXT,0.899,0.353)
 					source="user";
-					sourceIndex=12;
+					sourceIndex=USERMFDV_FDRALT;
 					sourceScale = 1;
 				};
 				class FD_RALTRotation1Cond {
@@ -241,14 +241,14 @@ class HSI_WAYPOINTDIRECTION {
 TEXT_LEFT_SMALL(GS_TXT,0.08,0.05+0.015,"GS")
 TEXT_MID_MID_SRC(GS_VAL,0.08+0.035,0.05)
 	source="user";
-	sourceIndex=103;
+	sourceIndex=USERMFDV_GS;
 	sourceScale = 1.94384;
 	sourceLength = 3;
 };
 TEXT_MID_MID_SRC(WIND_VAL,0.1,0.1)
 	source="userText";
 	sourceScale=1;
-	sourceIndex=9;
+	sourceIndex=USERMFDT_WIND;
 };
 class windArm {
 	type="line";
@@ -280,11 +280,11 @@ TEXT_MID_MID(NAV_FMS_LABEL,MOVE_X+0.72,MOVE_Y+0.72,"FMS1")
 TEXT_LEFT_MID_SRC(NAV_FMS_WP_LABEL,MOVE_X+0.685,MOVE_Y+0.76)
 	source="userText";
 	sourceScale=1;
-	sourceIndex=7;
+	sourceIndex=USERMFDT_WPNAME;
 };
 TEXT_LEFT_MID_SRC(NAV_FMS_WP_DIR,MOVE_X+0.75,MOVE_Y+0.80)
 	source="user";
-	sourceIndex=0;
+	sourceIndex=USERMFDV_WAYPOINTDIRECTION;
 	sourceScale=1;
 };
 TEXT_MID_MID_SRC(NAV_FMS_WP_DIST,MOVE_X+0.705,MOVE_Y+0.833)
@@ -296,7 +296,7 @@ TEXT_MID_MID_SRC(NAV_FMS_WP_DIST,MOVE_X+0.705,MOVE_Y+0.833)
 TEXT_LEFT_MID_SRC(NAV_FMS_WP_TOF,MOVE_X+0.75,MOVE_Y+0.87)
 	source="userText";
 	sourceScale=1;
-	sourceIndex=8;
+	sourceIndex=USERMFDT_WPTOF;
 };
 class upArrow {
 	type        = "polygon";
@@ -369,7 +369,7 @@ class AIRCRAFT_CENTERED {
 			class LOC_TEXT {
 				type="text";
 				source="userText";
-				sourceIndex=39;
+				sourceIndex=USERMFDT_JVMF9;
 				scale=1;
 				sourceScale=1;
 				align = "center";
@@ -449,7 +449,7 @@ class AIRCRAFT_CENTERED {
 				right[] = {"ND_WP_DIST",1,"ND_WP_VEH_DIR",1,"ND_WP_DIR", 1,{0.06*0.8, 0.03 + 0.003*0.8}, 1};
 				down[] = {"ND_WP_DIST",1,"ND_WP_VEH_DIR",1,"ND_WP_DIR", 1,{0.002*0.8,0.03 + 0.05*0.8}, 1};
 				source = "user";
-				sourceIndex = 1;
+				sourceIndex = USERMFDV_WAYPOINTDISTANCE;
 				sourceScale = 3.28;
 				text = "";
 			};

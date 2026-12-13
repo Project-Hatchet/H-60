@@ -12,7 +12,7 @@ class EICAS_RPM { //Good
     type        ="linear";
     source      = "user";
     //source="rpm";
-    sourceIndex = 17;
+    sourceIndex = USERMFDV_ROTORRPM;
     min         = 0;
     max         = 130;
     sourceScale = 1;
@@ -24,7 +24,7 @@ class EICAS_RPM { //Good
 class NG1 { //Good
     type        ="linear";
     source      = "user";
-    sourceIndex = 19;
+    sourceIndex = USERMFDV_ENG1NG;
     min         = 0;
     max         = 120;
     sourceScale = 1;
@@ -34,7 +34,7 @@ class NG1 { //Good
 class EICAS_RPM1 { //Good
     type        ="linear";
     source      = "user";
-    sourceIndex = 20;
+    sourceIndex = USERMFDV_ENG1NP;
     min         = 0;
     max         = 130;
     sourceScale = 1;
@@ -44,7 +44,7 @@ class EICAS_RPM1 { //Good
 class TGT1 { //Good
     type        ="linear";
     source      = "user";
-    sourceIndex = 21;
+    sourceIndex = USERMFDV_ENG1TGT;
     min         = 0;
     max         = 1023;
     sourceScale = 1;
@@ -54,7 +54,7 @@ class TGT1 { //Good
 class Q1 {
     type        = "linear";
     source      = "user";
-    sourceIndex = 22;
+    sourceIndex = USERMFDV_ENG1TQ;
     min         = 0;
     max         = 120;
     sourceScale = 1;
@@ -64,16 +64,16 @@ class Q1 {
 
 //Engine 2
 class NG2: NG1{ //Good
-    sourceIndex = 45;
+    sourceIndex = USERMFDV_ENG2NG;
 };
 class EICAS_RPM2: EICAS_RPM1 { //Good      
-    sourceIndex = 46;
+    sourceIndex = USERMFDV_ENG2NP;
 };
 class TGT2: TGT1 { //Good
-    sourceIndex = 47;
+    sourceIndex = USERMFDV_ENG2TGT;
 };
 class Q2: Q1 {
-    sourceIndex = 48;    
+    sourceIndex = USERMFDV_ENG2TQ;    
 };
 
 //Miscellaneous

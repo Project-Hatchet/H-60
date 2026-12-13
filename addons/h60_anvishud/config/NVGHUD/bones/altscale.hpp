@@ -2,7 +2,7 @@ class AGLScaleBar
 {
 	type="linear";
 	source="user";
-	sourceIndex=101;
+	sourceIndex=USERMFDV_RADALT;
 	min=0;
 	max=200;
 	sourceScale=3.2808399;
