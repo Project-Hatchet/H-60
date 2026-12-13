@@ -208,13 +208,6 @@ class hasInternalAux {
 TEXT_MID_SMALL_SRC(FUEL_VALUE_L,0.459,0.78) source="user"; sourceIndex = USERMFDV_FUEL1; sourceScale = 1;};
 TEXT_MID_SMALL_SRC(FUEL_VALUE_R,0.545,0.78) source="user"; sourceIndex = USERMFDV_FUEL2; sourceScale = 1;};
 //checklist?
-TEXT_RIGHT_SMALL_SRC(CAS1,0.043,0.745 - 0.05-0.006) source="userText"; sourceIndex = USERMFDT_CAS1; sourceScale = 1;};
-TEXT_RIGHT_SMALL_SRC(CAS2,0.043,0.775 - 0.05-0.005) source="userText"; sourceIndex = USERMFDT_CAS2; sourceScale = 1;};
-TEXT_RIGHT_SMALL_SRC(CAS3,0.043,0.805 - 0.05-0.004) source="userText"; sourceIndex = USERMFDT_CAS3; sourceScale = 1;};
-TEXT_RIGHT_SMALL_SRC(CAS4,0.043,0.835 - 0.05-0.003)    source="userText"; sourceIndex = USERMFDT_CAS4; sourceScale = 1;};
-TEXT_RIGHT_SMALL_SRC(CAS5,0.043,0.865 - 0.05-0.002)    source="userText"; sourceIndex = USERMFDT_CAS5; sourceScale = 1;};
-TEXT_RIGHT_SMALL_SRC(CAS6,0.043,0.895 - 0.05-0.001)    source="userText"; sourceIndex = USERMFDT_CAS6; sourceScale = 1;};
-TEXT_RIGHT_SMALL_SRC(CAS7,0.043,0.925 - 0.05) source="userText"; sourceIndex = USERMFDT_CAS7; sourceScale = 1;};
 
 class SHOW_CCFS_CONDITION {
 	condition = SHOW_CCFS;

@@ -10,3 +10,6 @@ PREP(updateCautionPanel);
 PREP(updateCautions);
 PREP(setMasterCaution);
 PREP(updateOverlayList);
+PREP(testBoxes);
+PREP(drawBoxes);
+PREP(pageBox);

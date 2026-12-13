@@ -2,14 +2,18 @@
 /*
  * hct_h60_cas_fnc_setMasterCaution
  *
+ * Lights the MASTER CAUTION capsules, or puts them out and acknowledges the cautions.
+ *
+ * Arguments:
+ * 0: The helicopter <OBJECT>
+ * 1: true lights the capsules; false acknowledges every caution that has been up for two
+ *    seconds, and puts the capsules out if that was all of them <BOOL>
+ * 2: With 1 false: forget every caution instead, so those still active come back as new <BOOL>
  */
 
-params ["_vehicle", ["_on", true], ["_reset", false]];
+#define ACK_AFTER_SEC 2
 
-//Every EICAS caution line - L20 and L21 sit below the L00-R25 run, and the right station's
-//hang box sits inside it
-private _lines = [USERMFDV_L20, USERMFDV_L21];
-for "_i" from USERMFDV_L00 to USERMFDV_R25 do { if (_i != USERMFDV_STNHANGR) then {_lines pushBack _i} };
+params ["_vehicle", ["_on", true], ["_reset", false]];
 
 // if we're enabling it then do this
 if (_on) exitWith {
@@ -18,17 +22,24 @@ if (_on) exitWith {
 
 // otherwise we're clearing it
 
-_vehicle animate ["CautionMasterCaution",0];
-hct_h60_cas_cautionsUnacked = 0;
-[_vehicle,false] call hct_h60_cas_fnc_updateOverlayList;
-if (_reset) exitWith {
+// Each caution is [state, sequence, text, box, time] - fnc_updateCautions. State 2 is
+// unacknowledged, 1 acknowledged, 0 not active
+private _cautions = values (_vehicle getVariable ["hct_h60_cas_cautions", createHashMap]);
+private _tooNew = 0;
+if (_reset) then {
 	hct_h60_cas_cautionsLog = [];
+	{ _x set [0, 0] } forEach _cautions;
+} else {
+	// A caution is acknowledged only once it has been up for two seconds (TM 2-79 c). A
+	// newer one stays as it is, with the capsules lit, until the next press
 	{
-    _vehicle setUserMFDValue [_x, 0];
-	} forEach _lines;
+		if ((_x # 0) == 2) then {
+			if ((CBA_missionTime - (_x # 4)) >= ACK_AFTER_SEC) then { _x set [0, 1] } else { _tooNew = _tooNew + 1 };
+		};
+	} forEach _cautions;
 };
-{
-  if ((getUserMFDValue _vehicle select _x) == 2) then {
-    _vehicle setUserMFDValue [_x, 1];
-	};
-} forEach _lines;
+
+_vehicle animate ["CautionMasterCaution", parseNumber (_tooNew > 0)];
+hct_h60_cas_cautionsUnacked = _tooNew;
+[_vehicle,false] call hct_h60_cas_fnc_updateOverlayList;
+[_vehicle] call hct_h60_cas_fnc_drawBoxes;

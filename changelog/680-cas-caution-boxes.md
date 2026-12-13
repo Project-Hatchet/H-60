@@ -1,0 +1,11 @@
+- The EICAS cautions and advisories are now drawn in the manual's seven boxes: upper left and right (3 lines), middle left and right (6), lower centre (2), lower left for the advisories and lower right for the overflow (6 each); the two lower boxes always show their border
+- Cautions no longer have a fixed line each: every box lists its active cautions from the top, newest first, with no gaps
+- Each caution has a box: generators and hydraulic pumps upper left and right by side, engine 1, PRI SERVO 1 FAIL and the tail rotor cautions middle left, engine 2, PRI SERVO 2 FAIL, the main transmission cautions and APU FAIL middle right, FUEL 1 LOW and FUEL 2 LOW lower centre, STBY INST NOT ARMD, STAB MANUAL MODE and CMWS FAIL lower right
+- When a box is full its oldest cautions move to the lower right box
+- The advisories moved from their old list into the lower left box, newest first
+- The two lower boxes have pages of six lines: with more than one page a box shows its paging arrows and PAGE n OF N, and the two bezel keys beside it (L5/L6 for the advisories, R5/R6 for the cautions) turn the page; the PAGE label beside the advisory box no longer shows all the time
+- MASTER CAUTION now acknowledges only cautions that have been showing for two seconds, as in the manual; a newer one stays black on yellow with the capsules lit until the next press
+- The EICAS TEST key fills every caution and advisory box while held
+- MAIN XMSN PRES now reads MAIN XMSN PRESS and the PARKING BRAKE advisory reads PARKING BRAKE ON, as in the manual
+- STAB FAIL is now STAB MANUAL MODE, as in the manual; lighter stabilator damage shows the new STAB DEGRADED advisory first
+- Remove the FLIR FAIL, MFD BUS ERR and EGI FAIL cautions, which the aircraft does not have; a damaged FLIR or MFD still shows on the display itself

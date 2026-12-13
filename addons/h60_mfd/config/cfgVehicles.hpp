@@ -65,6 +65,8 @@ class CfgVehicles {
                     #define MFD_18 B_MFD3_18
 
                     #define MFD_19 B_MFD3_19
+                    // L6 has no point in the model: its place, from L5 and the R5 to R6 step
+                    #define MFD_19_POS {0.1375,5.1090,-0.4503}
                     #define MFD_20 B_MFD3_20
                     #define MFD_21 B_MFD3_21
                     #define MFD_22 B_MFD3_22
@@ -96,6 +98,7 @@ class CfgVehicles {
                     #undef MFD_18
 
                     #undef MFD_19
+                    #undef MFD_19_POS
                     #undef MFD_20
                     #undef MFD_21
                     #undef MFD_22
@@ -127,6 +130,8 @@ class CfgVehicles {
                     #define MFD_18 B_MFD4_18
 
                     #define MFD_19 B_MFD4_19
+                    // L6 has no point in the model: its place, from L5 and the R5 to R6 step
+                    #define MFD_19_POS {0.4394,5.1026,-0.4652}
                     #define MFD_20 B_MFD4_20
                     #define MFD_21 B_MFD4_21
                     #define MFD_22 B_MFD4_22
@@ -167,6 +172,7 @@ class CfgVehicles {
                     #undef MFD_18
 
                     #undef MFD_19
+                    #undef MFD_19_POS
                     #undef MFD_20
                     #undef MFD_21
                     #undef MFD_22
@@ -198,6 +204,8 @@ class CfgVehicles {
                     #define MFD_18 B_MFD1_18
 
                     #define MFD_19 B_MFD1_19
+                    // L6 has no point in the model: its place, from L5 and the R5 to R6 step
+                    #define MFD_19_POS {-0.7307,5.1026,-0.4652}
                     #define MFD_20 B_MFD1_20
                     #define MFD_21 B_MFD1_21
                     #define MFD_22 B_MFD1_22
@@ -229,6 +237,7 @@ class CfgVehicles {
                     #undef MFD_18
 
                     #undef MFD_19
+                    #undef MFD_19_POS
                     #undef MFD_20
                     #undef MFD_21
                     #undef MFD_22
@@ -260,6 +269,8 @@ class CfgVehicles {
                     #define MFD_18 B_MFD2_18
 
                     #define MFD_19 B_MFD2_19
+                    // L6 has no point in the model: its place, from L5 and the R5 to R6 step
+                    #define MFD_19_POS {-0.4275,5.1090,-0.4503}
                     #define MFD_20 B_MFD2_20
                     #define MFD_21 B_MFD2_21
                     #define MFD_22 B_MFD2_22

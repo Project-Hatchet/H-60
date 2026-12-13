@@ -8,6 +8,18 @@
         clickSound="hct_Switch_Sound_2";
 #endif
 
+// The bottom key of the left side, L6: the model has no point for it, so it is placed by
+// its coordinates, MFD_19_POS of each screen (cfgVehicles.hpp)
+#ifndef MFD_BTN_L6
+#define MFD_BTN_L6(LABEL) \
+    class MFD_19 { \
+        positionType="coordinates"; \
+        position[] = MFD_19_POS; \
+        label=LABEL; \
+        radius=0.025; \
+        clickSound="hct_Switch_Sound_2";
+#endif
+
 #ifndef MAINPAGE
 #define MAINPAGE(INDEX,VAL) QUOTE((((getUserMFDValue _this) select INDEX) > (VAL - 0.01)) && (((getUserMFDValue _this) select INDEX) < (VAL + 0.99)))
 #endif
@@ -62,9 +74,22 @@ class eicas {
         };
     };
     MFD_BTN(MFD_3,QUOTE(Test))
-        //buttonDown ="for ""_i"" from 16 to 39 do {[_this select 0, _i, 2] call hct_h60_mfd_fnc_setPylonValue;};hct_h60_mfd_eicas_testing = true;";
-        buttonDown ="for ""_i"" from 66 to 89 do {(_this select 0) setUserMFDValue [_i, 2]};hct_h60_mfd_eicas_testing = true;";
-        buttonUp   ="[_this select 0, false, true] call hct_h60_cas_fnc_setMasterCaution;hct_h60_mfd_eicas_testing = false;";
+        // Fills every caution / advisory box while held. On release the cautions are forgotten,
+        // so those still active come back as new
+        buttonDown ="hct_h60_mfd_eicas_testing = true;[_this select 0, 2] call hct_h60_cas_fnc_testBoxes;";
+        buttonUp   ="[_this select 0, 0] call hct_h60_cas_fnc_testBoxes;[_this select 0, false, true] call hct_h60_cas_fnc_setMasterCaution;hct_h60_mfd_eicas_testing = false;";
+    };
+    // The paging keys of the two lower boxes, L5/L6 and R5/R6: there only while the box has
+    // more than one page
+    class pageAdvisories {
+        condition = USERVAL_GT(USERMFDV_BOXLLPAGING,0);
+        MFD_BTN(MFD_20,QUOTE(Page Up)) buttonUp="[hct_vehicle,'LL',-1] call hct_h60_cas_fnc_pageBox;"; };
+        MFD_BTN_L6(QUOTE(Page Down)) buttonUp="[hct_vehicle,'LL',1] call hct_h60_cas_fnc_pageBox;"; };
+    };
+    class pageCautions {
+        condition = USERVAL_GT(USERMFDV_BOXLRPAGING,0);
+        MFD_BTN(MFD_11,QUOTE(Page Up)) buttonUp="[hct_vehicle,'LR',-1] call hct_h60_cas_fnc_pageBox;"; };
+        MFD_BTN(MFD_12,QUOTE(Page Down)) buttonUp="[hct_vehicle,'LR',1] call hct_h60_cas_fnc_pageBox;"; };
     };
 };
 
