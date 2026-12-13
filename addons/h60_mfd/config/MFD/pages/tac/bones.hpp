@@ -56,7 +56,7 @@ class TAC_HeadingRotationHeli {
 class TAC_SELF_DIR {
     type="linear";
 	source="user";
-	sourceIndex=27;
+	sourceIndex=USERMFDV_TACSHIPX;
 	sourceScale=1;
 	min=-30;
 	max= 30;
@@ -66,7 +66,7 @@ class TAC_SELF_DIR {
 class TAC_SELF_DIST {
     type="linear";
 	source="user";
-	sourceIndex=28;
+	sourceIndex=USERMFDV_TACSHIPY;
 	sourceScale=1;
 	min=-30;
 	max= 30;
@@ -76,7 +76,7 @@ class TAC_SELF_DIST {
 class TAC_WP1_Dir {
     type="linear";
 	source="user";
-	sourceIndex=2;
+	sourceIndex=USERMFDV_WAYPOINT1X;
 	sourceScale=1;
 	min=-30;
 	max= 30;
@@ -86,7 +86,7 @@ class TAC_WP1_Dir {
 class TAC_WP1_DIST {
     type="linear";
 	source="user";
-	sourceIndex=3;
+	sourceIndex=USERMFDV_WAYPOINT1Y;
 	sourceScale=1;
 	min=-30;
 	max= 30;
@@ -96,91 +96,91 @@ class TAC_WP1_DIST {
 
 class TAC_WP2_Dir: TAC_WP1_Dir {
 	source="user";
-	sourceIndex=4;
+	sourceIndex=USERMFDV_WAYPOINT2X;
 };
 class TAC_WP2_DIST: TAC_WP1_DIST {
 	source="user";
-	sourceIndex=5;
+	sourceIndex=USERMFDV_WAYPOINT2Y;
 };
 
 class TAC_WP3_Dir: TAC_WP1_Dir {
 	source="user";
-	sourceIndex=6;
+	sourceIndex=USERMFDV_WAYPOINT3X;
 };
 class TAC_WP3_DIST: TAC_WP1_DIST {
 	source="user";
-	sourceIndex=7;
+	sourceIndex=USERMFDV_WAYPOINT3Y;
 };
 
 class TAC_WP4_Dir: TAC_WP1_Dir {
 	source="user";
-	sourceIndex=8;
+	sourceIndex=USERMFDV_WAYPOINT4X;
 };
 class TAC_WP4_DIST: TAC_WP1_DIST {
 	source="user";
-	sourceIndex=9;
+	sourceIndex=USERMFDV_WAYPOINT4Y;
 };
 
 class TAC_WP5_Dir: TAC_WP1_Dir {
 	source="user";
-	sourceIndex=33;
+	sourceIndex=USERMFDV_WAYPOINT5X;
 };
 class TAC_WP5_DIST: TAC_WP1_DIST {
 	source="user";
-	sourceIndex=34;
+	sourceIndex=USERMFDV_WAYPOINT5Y;
 };
 
 class TAC_WP6_Dir: TAC_WP1_Dir {
 	source="user";
-	sourceIndex=35;
+	sourceIndex=USERMFDV_WAYPOINT6X;
 };
 class TAC_WP6_DIST: TAC_WP1_DIST {
 	source="user";
-	sourceIndex=36;
+	sourceIndex=USERMFDV_WAYPOINT6Y;
 };
 class TAC_TGP_Dir: TAC_WP1_Dir {
 	source="user";
-	sourceIndex=10;
+	sourceIndex=USERMFDV_TACFLIRX;
 };
 class TAC_TGP_DIST: TAC_WP1_DIST {
 	source="user";
-	sourceIndex=11;
+	sourceIndex=USERMFDV_TACFLIRY;
 };
 class TAC_JVMF_Dir: TAC_WP1_Dir {
 	source="user";
-	sourceIndex=43;
+	sourceIndex=USERMFDV_JVMF1;
 };
 class TAC_JVMF_DIST: TAC_WP1_DIST {
 	source="user";
-	sourceIndex=44;
+	sourceIndex=USERMFDV_JVMF2;
 };
 class BFT_CENTER
 {
     type	= "fixed";
     pos[]	= {0.5,0.5};
 };
-class TAC_PCAS_IPBP_Dir: TAC_WP1_Dir {	sourceIndex=37; };
-class TAC_PCAS_IPBP_Dist: TAC_WP1_DIST {	sourceIndex=38; };
-class TAC_PCAS_TGT_Dir: TAC_WP1_Dir {	sourceIndex=39; };
-class TAC_PCAS_TGT_Dist: TAC_WP1_DIST {	sourceIndex=40; };
-class TAC_PCAS_INGR_Dir: TAC_WP1_Dir {	sourceIndex=41; };
-class TAC_PCAS_INGR_Dist: TAC_WP1_DIST {	sourceIndex=42; };
+class TAC_PCAS_IPBP_Dir: TAC_WP1_Dir {	sourceIndex=USERMFDV_VELOCITYX; };
+class TAC_PCAS_IPBP_Dist: TAC_WP1_DIST {	sourceIndex=USERMFDV_VELOCITYY; };
+class TAC_PCAS_TGT_Dir: TAC_WP1_Dir {	sourceIndex=USERMFDV_MFDSOI; };
+class TAC_PCAS_TGT_Dist: TAC_WP1_DIST {	sourceIndex=USERMFDV_MFDTACZOOM; };
+class TAC_PCAS_INGR_Dir: TAC_WP1_Dir {	sourceIndex=USERMFDV_FDIAS; };
+class TAC_PCAS_INGR_Dist: TAC_WP1_DIST {	sourceIndex=USERMFDV_FDHDG; };
 
 class TAC_PCAS_INGR_DirRel: TAC_WP1_Dir {
     center[] = {0,0};
-    sourceIndex=41;
+    sourceIndex=USERMFDV_FDIAS;
 };
 
 class TAC_PCAS_FAH1_Dir: TAC_WP1_Dir {
     center[] = {0,0};
-    sourceIndex=43;
+    sourceIndex=USERMFDV_JVMF1;
 };
 class TAC_PCAS_FAH2_Dir: TAC_WP1_Dir {
     center[] = {0,0};
-    sourceIndex=44;
+    sourceIndex=USERMFDV_JVMF2;
 };
 
-class TAC_PCAS_EGR_Dir: TAC_WP1_Dir {	sourceIndex=45; };
+class TAC_PCAS_EGR_Dir: TAC_WP1_Dir {	sourceIndex=USERMFDV_ENG2NG; };
 
 class TAC_PCAS_FIXED_LINE
 {
@@ -196,7 +196,7 @@ class TAC_PCAS_OFFCENTER
 class TAC_CURSOR_X {
     type="linear";
 	source="user";
-	sourceIndex=29;
+	sourceIndex=USERMFDV_TACCURSORX;
 	sourceScale=1;
 	min=0;
 	max=1;
@@ -206,7 +206,7 @@ class TAC_CURSOR_X {
 class TAC_CURSOR_Y {
     type="linear";
 	source="user";
-	sourceIndex=30;
+	sourceIndex=USERMFDV_TACCURSORY;
 	sourceScale=1;
 	min=0;
 	max=1;

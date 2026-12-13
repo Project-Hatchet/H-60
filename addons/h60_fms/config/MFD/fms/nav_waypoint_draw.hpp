@@ -20,7 +20,7 @@ class PGUP
 
 TEXT_FMS_R(C1,FMS_MARGIN_R+0.03,FMS_Y12-0.01)
 	source="userText";
-	sourceIndex=21;
+	sourceIndex=USERMFDT_FMS2;
 	sourceScale=1;
 }; // L1
 
@@ -85,7 +85,7 @@ TEXT_FMS_L(L5,FMS_MARGIN_L,FMS_Y5)
 
 TEXT_FMS_L(WAYPOINT_NAME,FMS_MARGIN_L,FMS_Y1)
 	source = "userText";
-  sourceIndex=7;
+  sourceIndex=USERMFDT_WPNAME;
   sourceScale=1;
 	text = "";
 }; // HEADER_TEXT
@@ -95,13 +95,13 @@ TEXT_FMS_L(WAYPOINT_TOF,FMS_MARGIN_L,FMS_Y12)
 }; // WAYPOINT_TOF
 TEXT_FMS_L(WAYPOINT_TOF_TEXT,(FMS_MARGIN_L+0.2),FMS_Y12)
 	source = "userText";
-  sourceIndex=8;
+  sourceIndex=USERMFDT_WPTOF;
   sourceScale=1;
 	text = "";
 }; // WAYPOINT_TOF
 TEXT_FMS_L(WAYPOINT_POS,FMS_MARGIN_L,FMS_Y2)
 	source="userText";
-	sourceIndex=20;
+	sourceIndex=USERMFDT_FMS1;
 	sourceScale=1;
 }; // HEADER_TEXT
 TEXT_FMS_L(WAYPOINT_DIR_LABEL,FMS_MARGIN_L,FMS_Y22)
@@ -110,7 +110,7 @@ TEXT_FMS_L(WAYPOINT_DIR_LABEL,FMS_MARGIN_L,FMS_Y22)
 }; // WAYPOINT_DIR_LABEL
 TEXT_FMS_L(WAYPOINT_DIR,FMS_MARGIN_L+0.14,FMS_Y22)
 	source="user";
-	sourceIndex=0;
+	sourceIndex=USERMFDV_WAYPOINTDIRECTION;
 	sourceScale=1;
 }; // WAYPOINT_DIR
 TEXT_FMS_L(WAYPOINT_DIRDIST,FMS_MARGIN_L+0.25,FMS_Y22)

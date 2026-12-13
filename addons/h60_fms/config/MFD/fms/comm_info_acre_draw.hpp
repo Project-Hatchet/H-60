@@ -1,6 +1,6 @@
 TEXT_FMS_C(HEADER_TEXT,0.5,FMS_YHEAD)
   source = "userText";
-  sourceIndex = 20;
+  sourceIndex = USERMFDT_FMS1;
   sourceScale = 1;
 }; // HEADER_TEXT
 
@@ -10,7 +10,7 @@ TEXT_FMS_R(PRESET_SEL,FMS_MARGIN_R - 0.02, FMS_Y1-FMS_HALF_LINE)
 }; //PRESET_SEL
 TEXT_FMS_C(PRESET_SEL_VAL,FMS_MARGIN_R - 0.17, FMS_Y1+FMS_HALF_LINE+0.012)
   source = "userText";
-  sourceIndex = 22;
+  sourceIndex = USERMFDT_FMS3;
   sourceScale = 1;
 }; //PRESET_VAL
 class PRESET_box {
@@ -71,7 +71,7 @@ class PGUP_OPT
 }; // PGUP
 TEXT_FMS_L(OPT_ROCKER,FMS_MARGIN_L,FMS_Y4-(0.068))
   source = "UserText";
-  sourceIndex = 23;
+  sourceIndex = USERMFDT_FMS4;
   sourceScale = 1;
 }; // Radio2_Line1
 class PGDOWN_OPT
@@ -94,7 +94,7 @@ TEXT_FMS_R(TUNE_Text,FMS_MARGIN_R,FMS_Y3-FMS_HALF_LINE)
 }; // TUNE_Text
 TEXT_FMS_C(FREQ_Value,FMS_MARGIN_R - 0.19, FMS_Y3+FMS_HALF_LINE+0.012)
   source = "userText";
-  sourceIndex = 24;
+  sourceIndex = USERMFDT_FMS5;
   sourceScale = 1;
 }; //FREQ_Value
 class FREQ_box {
@@ -115,7 +115,7 @@ TEXT_FMS_R(MODE_Text,FMS_MARGIN_R,0.755)
 }; // MODE_Text
 TEXT_FMS_C(RADIO_STATUS,FMS_MARGIN_R - 0.17, FMS_Y5 + 0.012)
   source = "userText";
-  sourceIndex = 21;
+  sourceIndex = USERMFDT_FMS2;
   sourceScale = 1;
 }; //Status_Value
 class MODE_box {

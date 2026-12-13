@@ -5,18 +5,18 @@ TEXT_FMS_C(HEADER_TEXT,0.5,FMS_YHEAD)
 
 TEXT_FMS_C(LOC_NAME,0.5,FMS_Y1)
 	source="userText";
-	sourceIndex=20;
+	sourceIndex=USERMFDT_FMS1;
 	sourceScale=1;
 }; // L1
 TEXT_FMS_C(LOC_POSITION,0.5,FMS_Y12)
 	source = "userText";
-  sourceIndex=21;
+  sourceIndex=USERMFDT_FMS2;
   sourceScale=1;
 	text = "";
 }; // HEADER_TEXT
 TEXT_FMS_C(LOC_BRG_DIST,0.5,FMS_Y2)
 	source = "userText";
-  sourceIndex=22;
+  sourceIndex=USERMFDT_FMS3;
   sourceScale=1;
 	text = "";
 }; // HEADER_TEXT

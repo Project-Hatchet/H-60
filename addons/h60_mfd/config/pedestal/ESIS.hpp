@@ -151,7 +151,7 @@ class HCT_ESIS_Misc
                     type = "scale";
                     scale = 2;
                     source="user";
-                    sourceIndex=102;
+                    sourceIndex=USERMFDV_IAS;
                     sourceScale=1.94384;
                     sourcelength=1;
                     align = "left";
@@ -353,7 +353,7 @@ class HCT_ESIS_Misc
                 class Value_Speed{
                     type="text";
                     source="user";
-                    sourceIndex=102;
+                    sourceIndex=USERMFDV_IAS;
                     scale=1;
                     sourceScale=1.94384;
                     align = "left";
@@ -364,7 +364,7 @@ class HCT_ESIS_Misc
                 class Value_Alt{
                     type="text";
                     source="user";
-                    sourceIndex=100;
+                    sourceIndex=USERMFDV_BARALT;
                     scale=1;
                     sourceScale=3.28084;
                     align = "left";

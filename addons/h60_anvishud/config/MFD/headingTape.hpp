@@ -81,7 +81,7 @@ class HEADINGTAPE_DCLT {
         class altitude_caret_label {
             type="text";
             source="user";
-            sourceIndex=101;
+            sourceIndex=USERMFDV_RADALT;
             scale=1.5;
             sourceScale=1;
             align = "left";
@@ -96,7 +96,7 @@ class HEADINGTAPE_DCLT {
         class altitude_caret_label {
             type="text";
             source="user";
-            sourceIndex=101;
+            sourceIndex=USERMFDV_RADALT;
             scale=1.5;
             sourceScale=3.28084;
             align = "left";

@@ -20,7 +20,7 @@ class ND_HeadingRotation {
 class ND_WaypointDirection {
 	type="rotational";
 	source="user";
-	sourceIndex=0;
+	sourceIndex=USERMFDV_WAYPOINTDIRECTION;
 	sourceScale = 1;
 	center[] = {0,0};
 	min = "0";
@@ -32,7 +32,7 @@ class ND_WaypointDirection {
 
 class ND_FD_hdgRotation : ND_HeadingRotation {
 	source="user";
-	sourceIndex=42;
+	sourceIndex=USERMFDV_FDHDG;
 	center[] = {0,0};
 	aspectRatio = 1;
 };
@@ -40,7 +40,7 @@ class ND_FD_hdgRotation : ND_HeadingRotation {
 class ND_RALTRotation1 : ND_HeadingRotation {
 	center[] = {0.87,0.15};
 	source="user";
-	sourceIndex=101;
+	sourceIndex=USERMFDV_RADALT;
 	sourceScale = 3.2808399;
 	min = "0";
 	max = "100";
@@ -49,7 +49,7 @@ class ND_RALTRotation1 : ND_HeadingRotation {
 };
 class ND_RALTRotation2 : ND_RALTRotation1 {
 	source="user";
-	sourceIndex=101;
+	sourceIndex=USERMFDV_RADALT;
 	min = "100";
 	max = "400";
 	minAngle = 0;
@@ -57,7 +57,7 @@ class ND_RALTRotation2 : ND_RALTRotation1 {
 };
 class ND_RALTRotation3 : ND_RALTRotation2 {
 	source="user";
-	sourceIndex=101;
+	sourceIndex=USERMFDV_RADALT;
 	min = "400";
 	max = "1000";
 	minAngle = 90;
@@ -65,19 +65,19 @@ class ND_RALTRotation3 : ND_RALTRotation2 {
 };
 class FD_ND_RALTRotation1 : ND_RALTRotation1 {
 	source="user";
-	sourceIndex=12;
+	sourceIndex=USERMFDV_FDRALT;
 	sourceScale = 1;
 	min = "0";
 	max = "100";
 };
 class FD_ND_RALTRotation2 : ND_RALTRotation2 {
 	source="user";
-	sourceIndex=12;
+	sourceIndex=USERMFDV_FDRALT;
 	sourceScale = 1;
 };
 class FD_ND_RALTRotation3 : ND_RALTRotation3 {
 	source="user";
-	sourceIndex=12;
+	sourceIndex=USERMFDV_FDRALT;
 	sourceScale = 1;
 };
 
@@ -92,7 +92,7 @@ class ND_RotationWind : ND_HeadingRotationWind {
 	minAngle = 360;
 	maxAngle = 0;
 	source="user";
-	sourceIndex=104;
+	sourceIndex=USERMFDV_WINDDIR;
 	aspectRatio = 1;
 };
 class ND_WPRotateOffset {
@@ -109,7 +109,7 @@ class ND_WPRotateOffset {
 class ND_WP1_Dir {
     type="linear";
 	source="user";
-	sourceIndex=2;
+	sourceIndex=USERMFDV_WAYPOINT1X;
 	sourceScale=1;
 	min=-30;
 	max= 30;
@@ -119,7 +119,7 @@ class ND_WP1_Dir {
 class ND_WP1_DIST {
     type="linear";
 	source="user";
-	sourceIndex=3;
+	sourceIndex=USERMFDV_WAYPOINT1Y;
 	sourceScale=1;
 	min=-30;
 	max= 30;
@@ -129,63 +129,63 @@ class ND_WP1_DIST {
 
 class ND_WP2_Dir: ND_WP1_Dir {
 	source="user";
-	sourceIndex=4;
+	sourceIndex=USERMFDV_WAYPOINT2X;
 };
 class ND_WP2_DIST: ND_WP1_DIST {
 	source="user";
-	sourceIndex=5;
+	sourceIndex=USERMFDV_WAYPOINT2Y;
 };
 
 class ND_WP3_Dir: ND_WP1_Dir {
 	source="user";
-	sourceIndex=6;
+	sourceIndex=USERMFDV_WAYPOINT3X;
 };
 class ND_WP3_DIST: ND_WP1_DIST {
 	source="user";
-	sourceIndex=7;
+	sourceIndex=USERMFDV_WAYPOINT3Y;
 };
 
 class ND_WP4_Dir: ND_WP1_Dir {
 	source="user";
-	sourceIndex=8;
+	sourceIndex=USERMFDV_WAYPOINT4X;
 };
 class ND_WP4_DIST: ND_WP1_DIST {
 	source="user";
-	sourceIndex=9;
+	sourceIndex=USERMFDV_WAYPOINT4Y;
 };
 
 class ND_WP5_Dir: ND_WP1_Dir {
 	source="user";
-	sourceIndex=33;
+	sourceIndex=USERMFDV_WAYPOINT5X;
 };
 class ND_WP5_DIST: ND_WP1_DIST {
 	source="user";
-	sourceIndex=34;
+	sourceIndex=USERMFDV_WAYPOINT5Y;
 };
 
 class ND_WP6_Dir: ND_WP1_Dir {
 	source="user";
-	sourceIndex=35;
+	sourceIndex=USERMFDV_WAYPOINT6X;
 };
 class ND_WP6_DIST: ND_WP1_DIST {
 	source="user";
-	sourceIndex=36;
+	sourceIndex=USERMFDV_WAYPOINT6Y;
 };
 class ND_TGP_Dir: ND_WP1_Dir {
 	source="user";
-	sourceIndex=10;
+	sourceIndex=USERMFDV_TACFLIRX;
 };
 class ND_TGP_DIST: ND_WP1_DIST {
 	source="user";
-	sourceIndex=11;
+	sourceIndex=USERMFDV_TACFLIRY;
 };
 class ND_JVMF_Dir: ND_WP1_Dir {
 	source="user";
-	sourceIndex=43;
+	sourceIndex=USERMFDV_JVMF1;
 };
 class ND_JVMF_DIST: ND_WP1_DIST {
 	source="user";
-	sourceIndex=44;
+	sourceIndex=USERMFDV_JVMF2;
 };
 
 class ND_WP_VEH_DIR {
@@ -203,7 +203,7 @@ class ND_WP_VEH_DIR {
 class ND_WP_DIR {
 	type="rotational";
 	source="user";
-	sourceIndex=0;
+	sourceIndex=USERMFDV_WAYPOINTDIRECTION;
 	sourceScale = 1;
 	center[] = {0.4,0.5};
 	min = "0";
@@ -215,7 +215,7 @@ class ND_WP_DIR {
 class ND_WP_DIST {
 	type="linear";
 	source="user";
-	sourceIndex=1;
+	sourceIndex=USERMFDV_WAYPOINTDISTANCE;
 	sourceScale=1;
 	min=0;
 	max=100;
@@ -228,7 +228,7 @@ class ND_WP_DIST {
 class ND_HOVER_VEL_X {
 	type="linear";
 	source="user";
-	sourceIndex=37;
+	sourceIndex=USERMFDV_VELOCITYX;
 	sourceScale=0.51444563338;
 	min=-1;
 	max=1;
@@ -237,7 +237,7 @@ class ND_HOVER_VEL_X {
 };
 class ND_HOVER_VEL_Y: ND_HOVER_VEL_X {
 	source="user";
-	sourceIndex=38;
+	sourceIndex=USERMFDV_VELOCITYY;
 	minPos[]={0,	-(HSI_HVR_10KTS*4)};
 	maxPos[]={0,	(HSI_HVR_10KTS*4)};
 };

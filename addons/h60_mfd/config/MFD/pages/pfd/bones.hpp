@@ -13,7 +13,7 @@ class HeadingRotation {
 class WaypointDirection {
 	type="rotational";
 	source="user";
-	sourceIndex=0;
+	sourceIndex=USERMFDV_WAYPOINTDIRECTION;
 	sourceScale = 1;
 	center[] = {0,0};
 	min = "0";
@@ -33,12 +33,12 @@ class RotationWind : HeadingRotationWind {
 	minAngle = 360;
 	maxAngle = 0;
 	source="user";
-	sourceIndex=104;
+	sourceIndex=USERMFDV_WINDDIR;
 	aspectRatio = 1;
 };
 class speedRotation : HeadingRotation {
 	source="user";
-	sourceIndex=102;
+	sourceIndex=USERMFDV_IAS;
 	center[] = {0.1735,0.2865};
 	min = "0";
 	max = "102.889";
@@ -47,7 +47,7 @@ class speedRotation : HeadingRotation {
 };
 class FD_speedRotation : speedRotation {
 	source="user";
-	sourceIndex=41;
+	sourceIndex=USERMFDV_FDIAS;
 	center[] = {0.1735,0.287};
 	min = "0";
 	max = "200";
@@ -55,7 +55,7 @@ class FD_speedRotation : speedRotation {
 class BALTRotation : HeadingRotation {
 	center[] = {0.8155,0.278};
 	source="user";
-	sourceIndex=100;
+	sourceIndex=USERMFDV_BARALT;
 	sourceScale = 3.2808399;
 	min = "0";
 	max = "30000";
@@ -64,7 +64,7 @@ class BALTRotation : HeadingRotation {
 };
 class FD_ALTRotation : BALTRotation {
 	source="user";
-	sourceIndex=14;
+	sourceIndex=USERMFDV_FDALT;
 	sourceScale = 1;
 	center[] = {0.8158,0.285};
 	min = "0";
@@ -75,7 +75,7 @@ class FD_ALTRotation : BALTRotation {
 class RALTRotation1 : HeadingRotation {
 	center[] = {0.8710,0.6255};
 	source="user";
-	sourceIndex=101;
+	sourceIndex=USERMFDV_RADALT;
 	sourceScale = 3.2808399;
 	min = "0";
 	max = "100";
@@ -84,7 +84,7 @@ class RALTRotation1 : HeadingRotation {
 };
 class RALTRotation2 : RALTRotation1 {
 	source="user";
-	sourceIndex=101;
+	sourceIndex=USERMFDV_RADALT;
 	min = "100";
 	max = "400";
 	minAngle = 0;
@@ -92,7 +92,7 @@ class RALTRotation2 : RALTRotation1 {
 };
 class RALTRotation3 : RALTRotation2 {
 	source="user";
-	sourceIndex=101;
+	sourceIndex=USERMFDV_RADALT;
 	min = "400";
 	max = "1000";
 	minAngle = 90;
@@ -100,19 +100,19 @@ class RALTRotation3 : RALTRotation2 {
 };
 class FD_RALTRotation1 : RALTRotation1 {
 	source="user";
-	sourceIndex=12;
+	sourceIndex=USERMFDV_FDRALT;
 	sourceScale = 1;
 	min = "0";
 	max = "100";
 };
 class FD_RALTRotation2 : RALTRotation2 {
 	source="user";
-	sourceIndex=12;
+	sourceIndex=USERMFDV_FDRALT;
 	sourceScale = 1;
 };
 class FD_RALTRotation3 : RALTRotation3 {
 	source="user";
-	sourceIndex=12;
+	sourceIndex=USERMFDV_FDRALT;
 	sourceScale = 1;
 };
 class VSI_R
@@ -220,7 +220,7 @@ PITCH_LEVEL(P90,90)
 class PFD_Q1 {
 	type="linear";
 	source="user";
-	sourceIndex=22;
+	sourceIndex=USERMFDV_ENG1TQ;
 	sourceScale=1;
 	min=0;
 	max=120;
@@ -230,7 +230,7 @@ class PFD_Q1 {
 class PFD_Q2 {
 	type="linear";
 	source="user";
-	sourceIndex=48;
+	sourceIndex=USERMFDV_ENG2TQ;
 	sourceScale=1;
 	min=0;
 	max=120;
@@ -242,7 +242,7 @@ class PFD_RPM {
     type="linear";
 	source="user";
 	//source="rpm";
-	sourceIndex=17;
+	sourceIndex=USERMFDV_ROTORRPM;
 	sourceScale=1;
 	min=0;
 	max=120;
@@ -250,10 +250,10 @@ class PFD_RPM {
 	maxPos[]={0,BARBOTTOM};
 };
 class PFD_NP1: PFD_RPM {
-	sourceIndex=20;
+	sourceIndex=USERMFDV_ENG1NP;
 };
 class PFD_NP2: PFD_RPM {
-	sourceIndex=46;
+	sourceIndex=USERMFDV_ENG2NP;
 };
 
 class PFD_HSI_CENTER {
@@ -267,7 +267,7 @@ class PFD_HSI_CENTER {
 class PFD_HOVER_VEL_X {
 	type="linear";
 	source="user";
-	sourceIndex=37;
+	sourceIndex=USERMFDV_VELOCITYX;
 	sourceScale=0.51444563338;
 	min=-1;
 	max=1;
@@ -276,7 +276,7 @@ class PFD_HOVER_VEL_X {
 };
 class PFD_HOVER_VEL_Y: PFD_HOVER_VEL_X {
 	source="user";
-	sourceIndex=38;
+	sourceIndex=USERMFDV_VELOCITYY;
 	minPos[]={0,	-0.155};
 	maxPos[]={0,	0.155};
 };
@@ -296,7 +296,7 @@ class PFD_WP_VEH_DIR {
 class PFD_WP_DIR {
 	type="rotational";
 	source="user";
-	sourceIndex=0;
+	sourceIndex=USERMFDV_WAYPOINTDIRECTION;
 	sourceScale = 1;
 	center[] = {0.502,0.788};
 	min = "0";
@@ -308,7 +308,7 @@ class PFD_WP_DIR {
 class PFD_WP_DIST {
 	type="linear";
 	source="user";
-	sourceIndex=1;
+	sourceIndex=USERMFDV_WAYPOINTDISTANCE;
 	sourceScale=1;
 	min=0;
 	max=100;
@@ -335,7 +335,7 @@ class ARC_HeadingRotation {
 class PFD_ARC_WP1_Dir {
 	type="rotational";
 	source="user";
-	sourceIndex=2;
+	sourceIndex=USERMFDV_WAYPOINT1X;
 	sourceScale = 1;
 	center[] = {0.502,0.994-0.05};
 	min = "-360";
@@ -347,7 +347,7 @@ class PFD_ARC_WP1_Dir {
 class PFD_ARC_WP1_DIST {
     type="linear";
 	source="user";
-	sourceIndex=3;
+	sourceIndex=USERMFDV_WAYPOINT1Y;
 	sourceScale=1;
 	min=0;
 	max=1;
@@ -357,45 +357,45 @@ class PFD_ARC_WP1_DIST {
 
 class PFD_ARC_WP2_Dir: PFD_ARC_WP1_Dir {
 	source="user";
-	sourceIndex=4;
+	sourceIndex=USERMFDV_WAYPOINT2X;
 };
 class PFD_ARC_WP2_DIST: PFD_ARC_WP1_DIST {
 	source="user";
-	sourceIndex=5;
+	sourceIndex=USERMFDV_WAYPOINT2Y;
 };
 
 class PFD_ARC_WP3_Dir: PFD_ARC_WP1_Dir {
 	source="user";
-	sourceIndex=6;
+	sourceIndex=USERMFDV_WAYPOINT3X;
 };
 class PFD_ARC_WP3_DIST: PFD_ARC_WP1_DIST {
 	source="user";
-	sourceIndex=7;
+	sourceIndex=USERMFDV_WAYPOINT3Y;
 };
 
 class PFD_ARC_WP4_Dir: PFD_ARC_WP1_Dir {
 	source="user";
-	sourceIndex=8;
+	sourceIndex=USERMFDV_WAYPOINT4X;
 };
 class PFD_ARC_WP4_DIST: PFD_ARC_WP1_DIST {
 	source="user";
-	sourceIndex=9;
+	sourceIndex=USERMFDV_WAYPOINT4Y;
 };
 
 class PFD_ARC_WP5_Dir: PFD_ARC_WP1_Dir {
 	source="user";
-	sourceIndex=33;
+	sourceIndex=USERMFDV_WAYPOINT5X;
 };
 class PFD_ARC_WP5_DIST: PFD_ARC_WP1_DIST {
 	source="user";
-	sourceIndex=34;
+	sourceIndex=USERMFDV_WAYPOINT5Y;
 };
 
 class PFD_ARC_WP6_Dir: PFD_ARC_WP1_Dir {
 	source="user";
-	sourceIndex=35;
+	sourceIndex=USERMFDV_WAYPOINT6X;
 };
 class PFD_ARC_WP6_DIST: PFD_ARC_WP1_DIST {
 	source="user";
-	sourceIndex=36;
+	sourceIndex=USERMFDV_WAYPOINT6Y;
 };

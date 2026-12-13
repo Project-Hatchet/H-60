@@ -86,7 +86,7 @@ class overlayWrapper {
 			}; // RALTRotation3Cond
 			TEXT_MID_MID_SRC(RALT_TXT,0.87,0.59)
 				source="user";
-				sourceIndex=101;
+				sourceIndex=USERMFDV_RADALT;
 				sourceScale = 3.2808399;
 				sourceLength = 4;
 			};
@@ -95,7 +95,7 @@ class overlayWrapper {
 				alpha=0.9;
 				TEXT_MID_MID_SRC(FDRALT_TXT,0.899,0.827)
 					source="user";
-					sourceIndex=12;
+					sourceIndex=USERMFDV_FDRALT;
 					sourceScale = 1;
 				};
 				class FD_RALTRotation1Cond {
@@ -211,7 +211,7 @@ class overlayWrapper {
 TEXT_LEFT_SMALL(STB,0.08,0.05,"STB")
 TEXT_MID_MID_SRC(STB_NUM,0.06,0.08)
 	source="userText";
-	sourceIndex = 11;
+	sourceIndex = USERMFDT_STABANGLE;
 	sourceScale = 1;
 };
 
@@ -225,7 +225,7 @@ TEXT_MID_MID_SRC(HDG_TXT,0.5,0.51)
 
 TEXT_MID_SMALL_SRC(BALT_TXT,0.812,0.262)
 	source="user";
-	sourceIndex=100;
+	sourceIndex=USERMFDV_BARALT;
 	sourceScale = 3.2808399;
 	sourceLength = 4;
 };
@@ -248,7 +248,7 @@ class FlightDirector{
 	alpha=0.9;
 	TEXT_DEFAULT_PFD(FDALT_TXT,0.825,0.0476)
 		source="user";
-		sourceIndex=14;
+		sourceIndex=USERMFDV_FDALT;
 		sourceScale = 1;
 	};
 	class FD_AltArm1 {
@@ -299,7 +299,7 @@ class FlightDirector{
 
 TEXT_MID_SMALL_SRC(IAS_VAL,0.1715,0.258)
 	source="user";
-	sourceIndex=102;
+	sourceIndex=USERMFDV_IAS;
 	sourceScale = 1.94384;
 	sourceLength = 3;
 };
@@ -307,14 +307,14 @@ TEXT_MID_SMALL_SRC(IAS_VAL,0.1715,0.258)
 TEXT_LEFT_SMALL(GS_TXT,0.24,0.465,"GS")
 TEXT_MID_MID_SRC(GS_VAL,0.275,0.45)
 	source="user";
-	sourceIndex=103;
+	sourceIndex=USERMFDV_GS;
 	sourceScale = 1.94384;
 	sourceLength = 3;
 };
 TEXT_MID_MID_SRC(WIND_VAL,0.27,0.485)
 	source="userText";
 	sourceScale=1;
-	sourceIndex=9;
+	sourceIndex=USERMFDT_WIND;
 };
 class windArm {
 	type="line";
@@ -340,11 +340,11 @@ TEXT_MID_MID(NAV_FMS_LABEL,0.72,0.72,"FMS1")
 TEXT_LEFT_MID_SRC(NAV_FMS_WP_LABEL,0.685,0.76)
 	source="userText";
 	sourceScale=1;
-	sourceIndex=7;
+	sourceIndex=USERMFDT_WPNAME;
 };
 TEXT_LEFT_MID_SRC(NAV_FMS_WP_DIR,0.75,0.80)
 	source="user";
-	sourceIndex=0;
+	sourceIndex=USERMFDV_WAYPOINTDIRECTION;
 	sourceScale=1;
 };
 TEXT_MID_MID_SRC(NAV_FMS_WP_DIST,0.705,0.833)
@@ -356,7 +356,7 @@ TEXT_MID_MID_SRC(NAV_FMS_WP_DIST,0.705,0.833)
 TEXT_LEFT_MID_SRC(NAV_FMS_WP_TOF,0.75,0.87)
 	source="userText";
 	sourceScale=1;
-	sourceIndex=8;
+	sourceIndex=USERMFDT_WPTOF;
 };
 
 #ifndef FUEL_BAR_WIDTH
@@ -744,17 +744,17 @@ class powerPodTexWrap {
 	color[] = common_green;
 	TEXT_MID_MID_SRC(PFD_Q1_V,0.078,0.56)
 		source="user";
-		sourceIndex = 22;
+		sourceIndex = USERMFDV_ENG1TQ;
 		sourceScale = 1;
 	};
 	TEXT_MID_MID_SRC(PFD_RPM_V,0.136,0.47)
 		source="user";
-		sourceIndex = 17;
+		sourceIndex = USERMFDV_ROTORRPM;
 		sourceScale = 1;
 	};
 	TEXT_MID_MID_SRC(PFD_Q2_V,0.195,0.56)
 		source="user";
-		sourceIndex = 48;
+		sourceIndex = USERMFDV_ENG2TQ;
 		sourceScale = 1;
 	};
 };

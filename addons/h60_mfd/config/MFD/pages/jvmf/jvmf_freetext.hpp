@@ -33,8 +33,8 @@ class jvmf_border {
         };
     }; // message_box
 };
-TEXT_LEFT_SCALED_USERTEXT(fromText,0.58,0.2-(FREETEXT_LINE_SCALING*1),30,0.04)
-TEXT_LEFT_SCALED_USERTEXT(replyLabel,0.58,0.2+(FREETEXT_LINE_SCALING*16),41,0.04)
+TEXT_LEFT_SCALED_USERTEXT(fromText,0.58,0.2-(FREETEXT_LINE_SCALING*1),USERMFDT_JVMFHEAD,0.04)
+TEXT_LEFT_SCALED_USERTEXT(replyLabel,0.58,0.2+(FREETEXT_LINE_SCALING*16),USERMFDT_JVMFREPLY,0.04)
 class top_border {
 	color[] = common_green;
     class receive_queue {

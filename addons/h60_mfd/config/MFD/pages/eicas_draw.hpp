@@ -50,24 +50,24 @@ class overlayWrapper {
 //EICAS_LABEL_VAL(AFM_RPM1,0.105,"",20)
 //	sourceScale=1;
 //};
-EICAS_LABEL_VAL(NG1,0.19,"",19)
+EICAS_LABEL_VAL(NG1,0.19,"",USERMFDV_ENG1NG)
 	sourceScale = 1;
 };
-EICAS_LABEL_VAL(TGT1,0.27,"",21)
+EICAS_LABEL_VAL(TGT1,0.27,"",USERMFDV_ENG1TGT)
 	sourceScale = 1;
 };
-EICAS_LABEL_VAL(Q1,0.35,"",22)
+EICAS_LABEL_VAL(Q1,0.35,"",USERMFDV_ENG1TQ)
 	sourceScale = 1;
 };
 
 //static right
-EICAS_LABEL_VAL(Q2,0.65,"",48)
+EICAS_LABEL_VAL(Q2,0.65,"",USERMFDV_ENG2TQ)
 	sourceScale = 1;
 };
-EICAS_LABEL_VAL(TGT2,0.72,"",47)
+EICAS_LABEL_VAL(TGT2,0.72,"",USERMFDV_ENG2TGT)
 	sourceScale = 1;
 };
-EICAS_LABEL_VAL(NG2,0.81,"",45)
+EICAS_LABEL_VAL(NG2,0.81,"",USERMFDV_ENG2NG)
 	sourceScale = 1;
 };
 //EICAS_LABEL_VAL(AFM_RPM2,0.89,"",46)
@@ -81,21 +81,21 @@ TEXT_MID_SMALL(NP1,0.42,LABELHEIGHT,"")
 TEXT_MID_MID_SRC(NP1_V,0.42,VALUEHEIGHT)
 	sourceScale = 1;
 	source = "user";
-	sourceIndex = 20;
+	sourceIndex = USERMFDV_ENG1NP;
 };
 
 TEXT_MID_SMALL(RPM,(0.5),LABELHEIGHT,"")
 TEXT_MID_MID_SRC(RPM_V,(0.5),VALUEHEIGHT)
 	sourceScale = 1;
 	source = "user";
-	sourceIndex = 17;
+	sourceIndex = USERMFDV_ROTORRPM;
 };
 
 TEXT_MID_SMALL(NP2,0.59,LABELHEIGHT,"")
 TEXT_MID_MID_SRC(NP2_V,0.58,VALUEHEIGHT)
 	sourceScale = 1;
 	source = "user";
-	sourceIndex = 46;
+	sourceIndex = USERMFDV_ENG2NP;
 };
 
 
@@ -208,13 +208,13 @@ class hasInternalAux {
 TEXT_MID_SMALL_SRC(FUEL_VALUE_L,0.459,0.78) source="user"; sourceIndex = USERMFDV_FUEL1; sourceScale = 1;};
 TEXT_MID_SMALL_SRC(FUEL_VALUE_R,0.545,0.78) source="user"; sourceIndex = USERMFDV_FUEL2; sourceScale = 1;};
 //checklist?
-TEXT_RIGHT_SMALL_SRC(CAS1,0.043,0.745 - 0.05-0.006) source="userText"; sourceIndex = 0; sourceScale = 1;};
-TEXT_RIGHT_SMALL_SRC(CAS2,0.043,0.775 - 0.05-0.005) source="userText"; sourceIndex = 1; sourceScale = 1;};
-TEXT_RIGHT_SMALL_SRC(CAS3,0.043,0.805 - 0.05-0.004) source="userText"; sourceIndex = 2; sourceScale = 1;};
-TEXT_RIGHT_SMALL_SRC(CAS4,0.043,0.835 - 0.05-0.003)    source="userText"; sourceIndex = 3; sourceScale = 1;};
-TEXT_RIGHT_SMALL_SRC(CAS5,0.043,0.865 - 0.05-0.002)    source="userText"; sourceIndex = 4; sourceScale = 1;};
-TEXT_RIGHT_SMALL_SRC(CAS6,0.043,0.895 - 0.05-0.001)    source="userText"; sourceIndex = 5; sourceScale = 1;};
-TEXT_RIGHT_SMALL_SRC(CAS7,0.043,0.925 - 0.05) source="userText"; sourceIndex = 6; sourceScale = 1;};
+TEXT_RIGHT_SMALL_SRC(CAS1,0.043,0.745 - 0.05-0.006) source="userText"; sourceIndex = USERMFDT_CAS1; sourceScale = 1;};
+TEXT_RIGHT_SMALL_SRC(CAS2,0.043,0.775 - 0.05-0.005) source="userText"; sourceIndex = USERMFDT_CAS2; sourceScale = 1;};
+TEXT_RIGHT_SMALL_SRC(CAS3,0.043,0.805 - 0.05-0.004) source="userText"; sourceIndex = USERMFDT_CAS3; sourceScale = 1;};
+TEXT_RIGHT_SMALL_SRC(CAS4,0.043,0.835 - 0.05-0.003)    source="userText"; sourceIndex = USERMFDT_CAS4; sourceScale = 1;};
+TEXT_RIGHT_SMALL_SRC(CAS5,0.043,0.865 - 0.05-0.002)    source="userText"; sourceIndex = USERMFDT_CAS5; sourceScale = 1;};
+TEXT_RIGHT_SMALL_SRC(CAS6,0.043,0.895 - 0.05-0.001)    source="userText"; sourceIndex = USERMFDT_CAS6; sourceScale = 1;};
+TEXT_RIGHT_SMALL_SRC(CAS7,0.043,0.925 - 0.05) source="userText"; sourceIndex = USERMFDT_CAS7; sourceScale = 1;};
 
 class SHOW_CCFS_CONDITION {
 	condition = SHOW_CCFS;

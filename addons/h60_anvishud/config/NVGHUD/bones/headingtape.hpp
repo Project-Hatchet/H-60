@@ -5,7 +5,7 @@ class WaypointDirectionBase
 {
 	type="linear";
 	source="user";
-	sourceIndex=0;
+	sourceIndex=USERMFDV_WAYPOINTDIRECTION;
 	min=0;
 	max=360;
 	sourceScale=1;
@@ -28,7 +28,7 @@ class WaypointDirectionBaseInv
 {
 	type="linear";
 	source="user";
-	sourceIndex=0;
+	sourceIndex=USERMFDV_WAYPOINTDIRECTION;
 	min=0;
 	max=360;
 	sourceScale=1;

@@ -19,7 +19,7 @@ class PGUP
 
 TEXT_FMS_R(C1,FMS_MARGIN_R,FMS_Y12)
 	source="userText";
-	sourceIndex=20;
+	sourceIndex=USERMFDT_FMS1;
 	sourceScale=1;
 }; // L1
 
@@ -39,25 +39,25 @@ class PGDOWN
 
 TEXT_FMS_L(LOC1,FMS_MARGIN_L,FMS_Y1)
 	source = "userText";
-	sourceIndex=21;
+	sourceIndex=USERMFDT_FMS2;
 	sourceScale=1;
 }; // LOC1
 
 TEXT_FMS_L(LOC2,FMS_MARGIN_L,FMS_Y2)
 	source = "userText";
-	sourceIndex=22;
+	sourceIndex=USERMFDT_FMS3;
 	sourceScale=1;
 }; // LOC2
 
 TEXT_FMS_L(LOC3,FMS_MARGIN_L,FMS_Y3)
 	source = "userText";
-	sourceIndex=23;
+	sourceIndex=USERMFDT_FMS4;
 	sourceScale=1;
 }; // LOC3
 
 TEXT_FMS_L(LOC4,FMS_MARGIN_L,FMS_Y4)
 	source = "userText";
-	sourceIndex=24;
+	sourceIndex=USERMFDT_FMS5;
 	sourceScale=1;
 }; // LOC4
 

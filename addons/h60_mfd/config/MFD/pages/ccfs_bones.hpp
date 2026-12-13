@@ -2,7 +2,7 @@ class LEFT_POS
 {
 	type="linear";
 	source="user";
-	sourceIndex=2;
+	sourceIndex=USERMFDV_CCFS_PADDLE0;
 	sourceScale=1;
 	min=0;
 	max=1;
@@ -11,19 +11,19 @@ class LEFT_POS
 };
 class RIGHT_POS: LEFT_POS
 {
-	sourceIndex=3;
+	sourceIndex=USERMFDV_CCFS_PADDLE1;
 	minPos[]={1-0.03,0};
 	maxPos[]={1-0.03,1};
 };
 class BALL_X: LEFT_POS
 {
-	sourceIndex=4;
+	sourceIndex=USERMFDV_CCFS_BALLX;
 	minPos[]={0,0};
 	maxPos[]={1,0};
 };
 class BALL_Y: LEFT_POS
 {
-	sourceIndex=5;
+	sourceIndex=USERMFDV_CCFS_BALLY;
 	minPos[]={0,0};
 	maxPos[]={0,1};
 };

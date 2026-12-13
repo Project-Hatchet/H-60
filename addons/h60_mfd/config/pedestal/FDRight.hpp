@@ -101,31 +101,31 @@ class HCT_FDRight
 //values
 		TEXT_FD(RALT_Value,0.27,0.20)
 			source = "user";
-			sourceIndex=12;
+			sourceIndex=USERMFDV_FDRALT;
 			sourceScale=1;
 		};
 
 		TEXT_FD(ALTP_Value,0.373,0.20)
 			source = "user";
-			sourceIndex=13;
+			sourceIndex=USERMFDV_FDALTP;
 			sourceScale=1;
 		};
 
 		TEXT_FD(ALT_Value,0.475,0.20)
 			source = "user";
-			sourceIndex=14;
+			sourceIndex=USERMFDV_FDALT;
 			sourceScale=1;
 		};
 
 		TEXT_FD(IAS_Value,0.582,0.20)
 			source = "user";
-			sourceIndex=41;
+			sourceIndex=USERMFDV_FDIAS;
 			sourceScale=1;
 		};
 
 		TEXT_FD(HDG_Value,0.687,0.20)
 			source = "user";
-			sourceIndex=42;
+			sourceIndex=USERMFDV_FDHDG;
 			sourceScale=1;
 		};
 

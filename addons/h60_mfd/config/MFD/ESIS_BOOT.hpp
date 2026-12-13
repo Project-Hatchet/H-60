@@ -93,7 +93,7 @@ class Draw {
 			TEXT_MID_SCALED(ALIGN_PROG,0.45,0.6,"ALIGNMENT IN PROGRESS",0.1)
 			TEXT_MID_SCALED_SRC(ALIGN_PROG_NUM,0.5,0.7,0.1)
 				source = "user";
-				sourceIndex = 49;
+				sourceIndex = USERMFDV_ESIS;
 				sourceScale = 1;
 				text = "";
 			};
