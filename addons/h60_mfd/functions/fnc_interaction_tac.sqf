@@ -16,7 +16,7 @@ switch (_action) do {
         _vehicle setVariable ["MAP_Zoom", _newZoom, true];
         _vehicle setVariable ["MAP_ZoomMult", _newZoom, true];
         _vehicle animateSource ["MAP1_Scale", 1/_newZoom, 1];
-        _vehicle setUserMFDValue [40, worldSize / _newZoom / 2];
+        _vehicle setUserMFDValue [USERMFDV_MFDTACZOOM, worldSize / _newZoom / 2];
         //[_vehicle, 6, _newZoom] call hct_h60_mfd_fnc_setPylonValue;
         _vehicle setUserMFDValue [USERMFDV_TAC_ZOOM, _newZoom];
     };

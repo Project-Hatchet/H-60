@@ -1,9 +1,10 @@
+#include "\z\vtx\addons\uh60_mfd\script_component.hpp"
 /*
  * hct_h60_mfd_fnc_ivhms
  */
 params ["_vehicle"];
 hct_h60_mfd_allowText = false;
-{_vehicle setUserMFDValue [_x, 6]} forEach [23, 24, 25, 26];
+{_vehicle setUserMFDValue [_x, 6]} forEach [USERMFDV_MFD1PAGE, USERMFDV_MFD2PAGE, USERMFDV_MFD3PAGE, USERMFDV_MFD4PAGE];
 [_vehicle, ["startup", "b_batt1"], "ON"] call hct_interaction_fnc_scriptedInteract;
 
 

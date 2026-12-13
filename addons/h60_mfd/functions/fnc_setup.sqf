@@ -1,3 +1,4 @@
+#include "\z\vtx\addons\uh60_mfd\script_component.hpp"
 /*
  * hct_h60_mfd_fnc_setup
  *
@@ -6,10 +7,10 @@
  * params (array)[(object) vehicle]
  */
 params ["_vehicle"];
-_vehicle setUserMFDValue [23,1];
-_vehicle setUserMFDValue [24,0];
-_vehicle setUserMFDValue [25,0];
-_vehicle setUserMFDValue [26,1];
+_vehicle setUserMFDValue [USERMFDV_MFD1PAGE,1];
+_vehicle setUserMFDValue [USERMFDV_MFD2PAGE,0];
+_vehicle setUserMFDValue [USERMFDV_MFD3PAGE,0];
+_vehicle setUserMFDValue [USERMFDV_MFD4PAGE,1];
 
 
 // Keep the zoom the aircraft already has: every crew member boarding used to
@@ -22,7 +23,7 @@ if (_zoom < 0) then {
     _vehicle setVariable ["MAP_ZoomMult", 1, true];
 };
 _vehicle animateSource ["MAP1_Scale", 1/_zoom, 1];
-_vehicle setUserMFDValue [40, worldSize / _zoom / 2];
+_vehicle setUserMFDValue [USERMFDV_MFDTACZOOM, worldSize / _zoom / 2];
 
 hct_h60_mfd_tac_mapPos = [0,0,0];
 hct_h60_mfd_tac_cursorPos = [0.5,0.5];
@@ -37,7 +38,7 @@ hct_h60_tac_hookedObject = nil;
     if (isNil {_vehicle getVariable _var}) then {
         _vehicle setVariable [_var, "topo", true];
     };
-} forEach [23, 24, 25, 26];
+} forEach [USERMFDV_MFD1PAGE, USERMFDV_MFD2PAGE, USERMFDV_MFD3PAGE, USERMFDV_MFD4PAGE];
 
 hct_h60_mfd_mfsc_focussedMFD = 25;
 if (player != driver _vehicle) then {

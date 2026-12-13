@@ -1,3 +1,4 @@
+#include "\z\vtx\addons\uh60_mfd\script_component.hpp"
 /*
  * Author: Ampersand
  * Checks if any MFD is on the FLIR page

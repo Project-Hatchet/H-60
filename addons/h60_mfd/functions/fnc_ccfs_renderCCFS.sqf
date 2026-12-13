@@ -1,3 +1,4 @@
+#include "\z\vtx\addons\uh60_mfd\script_component.hpp"
 /*
  * hct_h60_mfd_fnc_ccfs_renderCCFS
  *
@@ -55,8 +56,8 @@ if (hct_h60_ccfs_gameState != "MENU") exitWith { // in game
 	_vehicle setUserMFDText [49, _text];
 
 	// paddles
-	_vehicle setUserMFDValue [2, hct_h60_ccfs_paddlePositions # 0];
-	_vehicle setUserMFDValue [3, hct_h60_ccfs_paddlePositions # 1];
-	_vehicle setUserMFDValue [4, hct_h60_ccfs_ballPos # 0];
-	_vehicle setUserMFDValue [5, hct_h60_ccfs_ballPos # 1];
+	_vehicle setUserMFDValue [USERMFDV_CCFS_PADDLE0, hct_h60_ccfs_paddlePositions # 0];
+	_vehicle setUserMFDValue [USERMFDV_CCFS_PADDLE1, hct_h60_ccfs_paddlePositions # 1];
+	_vehicle setUserMFDValue [USERMFDV_CCFS_BALLX, hct_h60_ccfs_ballPos # 0];
+	_vehicle setUserMFDValue [USERMFDV_CCFS_BALLY, hct_h60_ccfs_ballPos # 1];
 };

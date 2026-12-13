@@ -1,3 +1,4 @@
+#include "\z\vtx\addons\uh60_fms\script_component.hpp"
 /*
  * hct_h60_fms_fnc_perFrame
  *
