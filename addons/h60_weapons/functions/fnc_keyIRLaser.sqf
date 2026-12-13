@@ -19,6 +19,8 @@
 
 params [["_state", -1]];
 
+IS_IN_H60;
+
 if (isNil "hct_vehicle" || {isNull hct_vehicle} || {LACKS_TRAIT(hct_vehicle,"irLaser")}) exitWith {};
 
 switch (hct_vehicle unitTurret hct_player) do {
