@@ -31,6 +31,8 @@ hct_h60_cas_cautionsLog pushBack _text;
 
 _casList pushBack [_text, _clearCondition, _autoClear];
 _vehicle setVariable ["hct_cas_list", _casList];
+// The newest advisories are on the first page of their box
+(_vehicle getVariable ["hct_h60_cas_pages", [0, 0]]) set [0, 0];
 
 if (_vehicle == vehicle player) then {
     [_vehicle] call hct_h60_cas_fnc_updateCautionsList;

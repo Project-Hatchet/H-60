@@ -124,34 +124,23 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 #define USERMFDV_HMD_B 60
 // 11)  //HMD Brighhtness
 #define USERMFDV_HMD_A 61
-#define USERMFDV_L20 62 // Overlay	 ENG 1 OIL PRESS
-#define USERMFDV_L21 63 // Overlay	 ENG 2 OIL PRESS
+// Free: 62, 63, 65, 75-81, 83-85, 88, 89 (the fixed caution lines the boxes replaced)
 #define USERMFDV_STNHANGL 64 // Left station hang, 1 / 0 - the red cross on the FLIR weapons page
-#define USERMFDV_65 65 //15
-#define USERMFDV_L00 66 // Overlay	 GEN 1 FAIL
-#define USERMFDV_L01 67 // Overlay	 HYD PUMP 1 FAIL
-#define USERMFDV_L02 68 // Overlay	 FUEL 1 LOW
-#define USERMFDV_L10 69 // Overlay	 CHIP ENG 1
-#define USERMFDV_L11 70 // Overlay	 CHIP MAIN MDL SUMP
-#define USERMFDV_L12 71 // Overlay	 MAIN XMSN PRES
-#define USERMFDV_L13 72 // Overlay	 PRI SERVO 1 FAIL
-#define USERMFDV_L14 73 // Overlay	 T/R SERVO 1 FAIL
-#define USERMFDV_L15 74 // Overlay	 ENG 1 STARTER ON
-#define USERMFDV_R00 75 // Overlay	 GEN 2 FAIL
-#define USERMFDV_R01 76 // Overlay	 HYD PUMP 2 FAIL
-#define USERMFDV_R02 77 // Overlay	 FUEL 2 LOW
-#define USERMFDV_R10 78 // Overlay	 CHIP ENG 2
-#define USERMFDV_R11 79 // Overlay	 PRI SERVO 2 FAIL
-#define USERMFDV_R12 80 // Overlay	 T/R QUAD FAIL
-#define USERMFDV_R13 81 // Overlay	 APU FAIL
+// The EICAS caution / advisory boxes (h60_mfd pages\cautions\boxes_*.hpp, written by
+// h60_cas fnc_drawBoxes). One value for each caution box: how many of its lines, from the
+// top, are unacknowledged
+#define USERMFDV_BOXUL 66 // upper left
+#define USERMFDV_BOXUR 67 // upper right
+#define USERMFDV_BOXML 68 // middle left
+#define USERMFDV_BOXMR 69 // middle right
+#define USERMFDV_BOXLC 70 // lower centre
+#define USERMFDV_BOXLR 71 // lower right, the overflow box
+#define USERMFDV_BOXLLPAGING 72 // lower left (advisories) has more than one page: paging arrows, 1 / 0
+#define USERMFDV_BOXLRPAGING 73 // lower right: the same
+#define USERMFDV_CASFLAG 74 // CAS flag under the lower right box, 1 / 0
 #define USERMFDV_STNHANGR 82 // Right station hang, 1 / 0 - the red cross on the FLIR weapons page
-#define USERMFDV_R15 83 // Overlay	 ENG 2 STARTER ON
-#define USERMFDV_R20 84 // Overlay	 STBY INST NOT ARMD
-#define USERMFDV_R21 85 // Overlay	 STAB FAIL
-#define USERMFDV_R22 86 // Overlay	 CMWS FAIL
-#define USERMFDV_R23 87 // Overlay	 FLIR FAIL
-#define USERMFDV_R24 88 // Overlay	 MFD BUS ERR
-#define USERMFDV_R25 89 // Overlay	 EGI FAIL
+#define USERMFDV_CMWSFAIL 86 // CMWS failed, 1 / 0 - the ASE symbols on the TAC and FLIR pages
+#define USERMFDV_FLIRFAIL 87 // FLIR failed, 1 / 0 - read by the FLIR pages
 #define USERMFDV_HELLFIRE_BOX 90 // HF engagement box
 #define USERMFDV_HELLFIRE_TRA 91 // HF Trajectory
 #define USERMFDV_PRI_CH 92 // PRI CHAN
@@ -178,14 +167,7 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 // Several boxes are used by more than one page. That is safe only because those pages are
 // never drawn at the same time on one screen, and fnc_switchPage blanks boxes 0-19 when the
 // IVHMS page is left. A share is written as a second name that points at the first.
-// Free: 12, 25-29, 43, 44, and everything from 50 up.
-#define USERMFDT_CAS1 0 // EICAS caution list, top line
-#define USERMFDT_CAS2 1
-#define USERMFDT_CAS3 2
-#define USERMFDT_CAS4 3
-#define USERMFDT_CAS5 4
-#define USERMFDT_CAS6 5
-#define USERMFDT_CAS7 6 // EICAS caution list, bottom line (the newest)
+// Free: 0, 12, 25-29, 43, 44, and everything from 84 up.
 #define USERMFDT_WPNAME 7 // Selected waypoint name - FMS, ND, PFD, HMD
 #define USERMFDT_WPTOF 8 // Selected waypoint time of flight - FMS, ND, PFD, HMD
 #define USERMFDT_WIND 9 // Wind speed, kt - ND, PFD (written by h60_helisim fn_updateCockpit)
@@ -220,13 +202,48 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 #define USERMFDT_HOOK3 47
 #define USERMFDT_HOOK4 48
 #define USERMFDT_CCFS 49 // CCFS game announcement / room number
-// Shared: the IVHMS page (fnc_ivhms) borrows these while it is up
-#define USERMFDT_IVHMS_FRAMEWORK USERMFDT_CAS2
-#define USERMFDT_IVHMS_AIRCRAFT USERMFDT_CAS3
-#define USERMFDT_IVHMS_VEHICLE USERMFDT_CAS4
-#define USERMFDT_IVHMS_DATE USERMFDT_CAS5
-#define USERMFDT_IVHMS_MODULES1 USERMFDT_CAS6
-#define USERMFDT_IVHMS_MODULES2 USERMFDT_CAS7
+// The EICAS caution / advisory boxes, one text for each line, top line first
+#define USERMFDT_BOXUL1 50 // upper left
+#define USERMFDT_BOXUL2 51
+#define USERMFDT_BOXUL3 52
+#define USERMFDT_BOXUR1 53 // upper right
+#define USERMFDT_BOXUR2 54
+#define USERMFDT_BOXUR3 55
+#define USERMFDT_BOXML1 56 // middle left
+#define USERMFDT_BOXML2 57
+#define USERMFDT_BOXML3 58
+#define USERMFDT_BOXML4 59
+#define USERMFDT_BOXML5 60
+#define USERMFDT_BOXML6 61
+#define USERMFDT_BOXMR1 62 // middle right
+#define USERMFDT_BOXMR2 63
+#define USERMFDT_BOXMR3 64
+#define USERMFDT_BOXMR4 65
+#define USERMFDT_BOXMR5 66
+#define USERMFDT_BOXMR6 67
+#define USERMFDT_BOXLC1 68 // lower centre
+#define USERMFDT_BOXLC2 69
+#define USERMFDT_BOXLL1 70 // lower left, the advisories
+#define USERMFDT_BOXLL2 71
+#define USERMFDT_BOXLL3 72
+#define USERMFDT_BOXLL4 73
+#define USERMFDT_BOXLL5 74
+#define USERMFDT_BOXLL6 75
+#define USERMFDT_BOXLR1 76 // lower right, the overflow box
+#define USERMFDT_BOXLR2 77
+#define USERMFDT_BOXLR3 78
+#define USERMFDT_BOXLR4 79
+#define USERMFDT_BOXLR5 80
+#define USERMFDT_BOXLR6 81
+#define USERMFDT_BOXLLPAGE 82 // "PAGE n OF N" under the lower left box
+#define USERMFDT_BOXLRPAGE 83 // "PAGE n OF N" under the lower right box
+// The IVHMS page (fnc_ivhms): 1-6 are its own, the rest it borrows while it is up
+#define USERMFDT_IVHMS_FRAMEWORK 1
+#define USERMFDT_IVHMS_AIRCRAFT 2
+#define USERMFDT_IVHMS_VEHICLE 3
+#define USERMFDT_IVHMS_DATE 4
+#define USERMFDT_IVHMS_MODULES1 5
+#define USERMFDT_IVHMS_MODULES2 6
 #define USERMFDT_IVHMS_MODULES3 USERMFDT_WPNAME
 #define USERMFDT_IVHMS_CONFIG USERMFDT_WIND
 #define USERMFDT_IVHMS_ACELABEL 13 // written by fnc_ivhms, no page draws it

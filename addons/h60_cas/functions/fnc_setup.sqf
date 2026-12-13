@@ -23,12 +23,15 @@ _vehicle setVariable ["hct_h60_cas_hitEH", _vehicle addEventHandler ["Hit", hct_
 hct_h60_cas_cautionsLog = [];
 hct_h60_cas_cautionsUnacked = 0;
 hct_h60_cas_firstAdvisory = 0;
+_vehicle setVariable ["hct_h60_cas_cautions", createHashMap];
+_vehicle setVariable ["hct_h60_cas_pages", [0, 0]];
+hct_h60_cas_boxTest = false;
 
-[_vehicle] call hct_h60_cas_fnc_updateCautionsList;
 SET_DEFAULT("hct_cas_rotorIgnored",false);
 
 for "_i" from USERMFDV_CAS to (USERMFDV_HELLFIRE_BOX - 1) do {
   _vehicle setUserMFDValue [_i, 0];
 };
+[_vehicle] call hct_h60_cas_fnc_drawBoxes;
 
 true

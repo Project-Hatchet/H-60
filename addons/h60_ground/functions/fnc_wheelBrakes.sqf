@@ -17,7 +17,7 @@ if (count _this > 2) then {
 };
 
 if (_isEnabled) then {
-    [(_this # 0),"PARKING BRAKE",{},false,false] call hct_h60_cas_fnc_registerCautionAdvisory;
+    [(_this # 0),"PARKING BRAKE ON",{},false,false] call hct_h60_cas_fnc_registerCautionAdvisory;
 } else {
-    [(_this # 0), "PARKING BRAKE"] call hct_h60_cas_fnc_removeCautionAdvisory;
+    [(_this # 0), "PARKING BRAKE ON"] call hct_h60_cas_fnc_removeCautionAdvisory;
 };
