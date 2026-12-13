@@ -64,6 +64,12 @@
         <Key ID="STR_hct_h60_misc_FuelProbe">
             <English>Fuel Probe</English>
         </Key>
+        <Key ID="STR_hct_h60_misc_HandPumpAccumulator">
+            <English>Hand Pump APU Accumulator</English>
+        </Key>
+        <Key ID="STR_hct_h60_misc_HandPumpingAccumulator">
+            <English>Pumping APU accumulator...</English>
+        </Key>
         <Key ID="STR_hct_h60_misc_InstallSkis">
             <English>Install Skis</English>
         </Key>

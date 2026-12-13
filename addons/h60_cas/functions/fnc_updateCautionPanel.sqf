@@ -48,7 +48,7 @@ private _apuFail = ([_vehicle, "apu"] call bmkhs_fnc_damageGet) > 0.85
     || {(_vehicle getVariable ["bmkhs_apuBtnOn", false]) && {!(_vehicle getVariable ["bmkhs_apuFuelAvail", false])
         || {!(_vehicle getVariable ["bmkhs_accHydPsiStartOk", true])}}};
 [_vehicle, "APUFail", parseNumber _apuFail] call _animateIfChanged;
-[_vehicle, "ACCLow", parseNumber ((_vehicle getVariable ["bmkhs_accHydPsi", 0]) < 2600)] call _animateIfChanged;
+[_vehicle, "ACCLow", parseNumber (_vehicle getVariable ["hct_h60_helisim_accRecharge", false])] call _animateIfChanged;
 
 // Tones - airborne, battery bus powered
 if (_vehicle != vehicle player) exitWith {};

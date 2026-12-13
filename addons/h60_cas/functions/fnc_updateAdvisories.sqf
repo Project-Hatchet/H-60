@@ -25,9 +25,10 @@ if ((_vehicle getVariable ["bmkhs_apuGen", 0]) >= 1) then {
     [_vehicle, "APU GEN ON", {((_this # 0) getVariable ["bmkhs_apuGen", 0]) >= 1}, false, true] call hct_h60_cas_fnc_registerCautionAdvisory;
 };
 
-// The APU accumulator's pressure switch, the ACC LOW lamp's own (updateCautionPanel), and the backup pump's
-if ((_vehicle getVariable ["bmkhs_accHydPsi", 3000]) < 2600) then {
-    [_vehicle, "APU ACCUM LOW", {((_this # 0) getVariable ["bmkhs_accHydPsi", 3000]) < 2600}, false, true] call hct_h60_cas_fnc_registerCautionAdvisory;
+// The APU accumulator's recharge latch (fn_updateBackupPump): on below 2600 psi, off once it is full,
+// which is also when the backup pump stops. The ACC LOW lamp reads the same (updateCautionPanel)
+if (_vehicle getVariable ["hct_h60_helisim_accRecharge", false]) then {
+    [_vehicle, "APU ACCUM LOW", {(_this # 0) getVariable ["hct_h60_helisim_accRecharge", false]}, false, true] call hct_h60_cas_fnc_registerCautionAdvisory;
 };
 if (_vehicle getVariable ["bmkhs_backupPumpOn", false]) then {
     [_vehicle, "BACK UP PUMP ON", {(_this # 0) getVariable ["bmkhs_backupPumpOn", false]}, false, true] call hct_h60_cas_fnc_registerCautionAdvisory;

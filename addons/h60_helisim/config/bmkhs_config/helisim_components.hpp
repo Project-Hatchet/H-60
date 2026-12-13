@@ -84,6 +84,15 @@
             stateAbove   = 2000;          //psi
             networked    = 1;
         };
+        //The accumulator hand pump, worked from outside - hct_h60_misc_fnc_pumpAccumulator.
+        //It feeds the accumulator the way the backup pump does, so it refills it as fast.
+        class AccHandPump {
+            variableName = "accHandPumpPsi";
+            output       = "BACKUP_HYD";
+            gate[]       = {"hct_h60_helisim_handPumpOn"};
+            nominal      = 3000;          //psi
+            rampSeconds  = 0;
+        };
 
         class Gen1 {
             variableName = "gen1";
@@ -190,12 +199,12 @@
             variableName    = "accHydPsi";
             output          = "APU_START";                //the APU's start motor, nothing else
             networked       = 1;
-            rechargedBy[]   = {"BACKUP_HYD", 2000};       //the backup pump, psi
+            rechargedBy[]   = {"BACKUP_HYD", 2000};       //the backup pump or the hand pump, psi
             gate[]          = {"hct_h60_helisim_accDump"};    //a start it cannot turn still spends it - fn_updateBackupPump
             startedBy       = "bmkhs_apuBtnOn";
             nominal         = 3000;       //psi at full charge
-            startAbove      = 2600;       //psi needed to turn the APU over at all
-            startRecharge   = 90;         //sec to refill, once the backup pump is up
+            startAbove      = 2400;       //psi needed to turn the APU over at all - below the 2600 psi pressure switch, so a start can work with APU ACCUM LOW showing
+            startRecharge   = 90;         //sec to refill, by the backup pump or the hand pump
             stopBelow       = 1650;       //psi, nitrogen precharge
             emerDischarge   = 2;          //sec full to empty, into a start that fails
         };

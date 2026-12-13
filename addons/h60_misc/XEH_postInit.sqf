@@ -237,6 +237,24 @@ _action = ["hct_skis_add",(localize "STR_hct_h60_misc_InstallSkis"), "", {(_targ
 _action = ["hct_skis_remove",(localize "STR_hct_h60_misc_UninstallSkis"), "", {(_target) animateSource ["skis_show", 0];}, {((_target) animationSourcePhase "skis_show") > 0.9}, nil, [parameters], [1.33319,2.8541,-1.6735]] call ace_interact_menu_fnc_createAction;
 [QBASE_CLASS, 0, [], _action, true] call ace_interact_menu_fnc_addActionToClass;
 
+// The APU accumulator's hand pump: offered while APU ACCUM LOW is latched (below 2600 psi
+// until full again - fn_updateBackupPump), the aircraft has no electrical power at all (battery, DC and AC buses dead) and
+// nobody else is pumping. No tools needed.
+_action = [
+    "hct_h60_pumpAccumulator",
+    (localize "STR_hct_h60_misc_HandPumpAccumulator"),
+    "",
+    {[_target, _player] call hct_h60_misc_fnc_pumpAccumulator},
+    {
+        (_target getVariable ["hct_h60_helisim_accRecharge", false])
+        && {!(_target getVariable ["bmkhs_battBusOn", false])}
+        && {!(_target getVariable ["bmkhs_dcBusOn", false])}
+        && {!(_target getVariable ["bmkhs_acBusOn", false])}
+        && {!alive (_target getVariable ["hct_h60_helisim_handPumper", objNull])}
+    }
+] call ace_interact_menu_fnc_createAction;
+[QBASE_CLASS, 0, ["ACE_MainActions"], _action, true] call ace_interact_menu_fnc_addActionToClass;
+
 private _modifierFunc = {
   params ["_target", "_player", "_params", "_actionData"];
   if ([_target, ACE_player] call hct_h60_misc_fnc_canUnfold) then {

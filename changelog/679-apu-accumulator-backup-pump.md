@@ -1,8 +1,10 @@
-- Add the APU ACCUM LOW advisory: shown while the APU accumulator is below 2600 psi, the same point as the ACC LOW lamp
+- Add the APU ACCUM LOW advisory: shown from the APU accumulator dropping below 2600 psi until it is full again, together with the ACC LOW lamp, so it goes out as the backup pump stops
 - The backup hydraulic pump is now modelled: it needs AC power, recharges the APU accumulator in about 90 seconds after an APU start and stops once it is full, and comes on when a main hydraulic pump loses pressure
 - The backup pump advisory now reads BACK UP PUMP ON as in the manual, follows the pump itself, and shows for every crew member
 - The APU accumulator no longer refills from the rotor turning; it needs the backup pump, so a second APU start needs AC power first (APU generator or main generators)
+- An APU start now needs 2400 psi in the accumulator (was 2600), so it can work with APU ACCUM LOW still showing
 - An APU start without enough accumulator pressure now spends what pressure there was, fails, and shows the APU FAIL caution and lamp until APU CONT is switched off
+- Add the Hand Pump APU Accumulator ACE interaction on the aircraft: offered while the accumulator is low (until it is full again) and the aircraft has no electrical power at all (battery off), needs no tools, and takes 90 seconds from empty to full (about 50 seconds to reach enough for a start); stopping early keeps the pressure pumped so far
 - Add the PRIME BST PUMP ON advisory: shown while the FUEL PUMP switch is at APU BOOST or an engine starter is turning
 - HYD PUMP 1 FAIL and HYD PUMP 2 FAIL now show whenever a pump is below 2000 psi, including on APU power with the rotor stopped
 - The No. 2 pump caution now reads HYD PUMP 2 FAIL

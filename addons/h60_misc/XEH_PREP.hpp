@@ -21,6 +21,7 @@ PREP(moveToCockpit);
 PREP(perFrame);
 PREP(quickstart);
 PREP(devPanel);
+PREP(pumpAccumulator);
 PREP(removeCustomization);
 PREP(setDoorNumbers);
 PREP(setup);
