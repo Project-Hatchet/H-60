@@ -11,9 +11,6 @@
  * 1: The published state, [revision, cautions, advisories] <ARRAY>
  */
 
-// The advisories that come from the owner, not from fnc_updateAdvisories
-#define OWNER_ADVISORIES ["T/R SERVO 2 ON", "STAB DEGRADED"]
-
 params ["_vehicle", "_state"];
 _state params ["_revision", "_cautions", "_advisories"];
 
@@ -43,13 +40,12 @@ if (_hasNew) then {
     if (_unackedBefore > 0 && {_unacked == 0}) then { _vehicle animate ["CautionMasterCaution", 0] };
 };
 
-{
-    if (_x in _advisories) then {
-        [_vehicle, _x, {}, false, false] call hct_h60_cas_fnc_registerCautionAdvisory;
-    } else {
-        [_vehicle, _x] call hct_h60_cas_fnc_removeCautionAdvisory;
-    };
-} forEach OWNER_ADVISORIES;
+// The owner's advisories (the LL lines of fnc_updateCautions' table): put up the ones that
+// came, take down the ones this machine put up that did not
+private _mine = _vehicle getVariable ["hct_h60_cas_ownerAdvisoriesShown", []];
+{ [_vehicle, _x] call hct_h60_cas_fnc_removeCautionAdvisory } forEach (_mine - _advisories);
+{ [_vehicle, _x, {}, false, false] call hct_h60_cas_fnc_registerCautionAdvisory } forEach _advisories;
+_vehicle setVariable ["hct_h60_cas_ownerAdvisoriesShown", +_advisories];
 
 [_vehicle, _hasNew] call hct_h60_cas_fnc_updateOverlayList;
 [_vehicle] call hct_h60_cas_fnc_drawBoxes;
