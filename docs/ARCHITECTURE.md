@@ -116,6 +116,16 @@ for the airframes.
 7. Inherited rules from upstream: `playerPosition = 1` stays on the vanilla
    `CargoTurret`, `GVAR(lockSeats)` stays in ace_viv, and `MASS_*` lives in
    `h60_config/script_mass.hpp`.
+8. **MFD slots are claimed in one place.** `h60_main/script_macros.hpp` holds the slot
+   sheet: `USERMFDV_*` for the values a script sets with `setUserMFDValue`, `USERMFDT_*`
+   for the texts set with `setUserMFDText`. Scripts and MFD config use the name, never
+   the number. To use a new slot, add a line to the sheet in the same PR. A slot that two
+   pages share is written as a second name pointing at the first, with a comment saying
+   why the share is safe. Both rows are `mfdMaxUserValues` long (set in `h60_anvishud`);
+   every value slot is taken, so a new one means raising it. Two exceptions: a `userN`
+   inside a condition string may stay a number as long as N is claimed (a name there puts
+   a space into the string), and `h60_helisim` writes its slots by number with a comment.
+   The `mfd-slots` check enforces all of this.
 
 ## Variant traits
 

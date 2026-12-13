@@ -31,6 +31,12 @@ Checks
                    is built from a control, component or tank h60_helisim declares.
                    Core's "internal - do not read" names fail too, except in the
                    developer tools
+  mfd-slots        the MFD slot sheet in h60_main/script_macros.hpp (USERMFDV_* values,
+                   USERMFDT_* texts) is the only place a slot is claimed: no number is
+                   claimed twice in a row, every slot fits in mfdMaxUserValues, and no
+                   script or sourceIndex outside h60_helisim uses a bare slot number. A
+                   bare userN inside a condition string is accepted when N is claimed
+                   (naming it would put a space into the string)
   orphan-headers   REPORT ONLY: .hpp/.inc.sqf files nothing includes
 """
 
@@ -439,6 +445,155 @@ def report_own_function_calls(source):
     return 0
 
 
+SLOT_SHEET = "addons/h60_main/script_macros.hpp"
+SLOT_SIZE_FILE = "addons/h60_anvishud/config/cfgVehicles.hpp"
+# h60_helisim keeps HeliSim Core's header regime, and its two cockpit scripts write their
+# slots by number with a comment (ruled 2026-12-13). Everything else uses the names.
+SLOT_EXEMPT_ADDONS = {"h60_helisim"}
+SLOT_DEFINE_RE = re.compile(r"^[ \t]*#define[ \t]+(USERMFD([VT])_\w+)[ \t]+(\S+)", re.M)
+SLOT_NAME_RE = re.compile(r"\bUSERMFD[VT]_\w+")
+SLOT_SQF_BARE = (
+    (re.compile(r"setUserMFD(?:Value|Text)\s*\[\s*\d+\s*,", re.I), "writes a slot by bare number"),
+    (re.compile(r"getUserMFD(?:Value|Text)\s+(?:\w+|\([^()]*\))\s*\)?\s*(?:#|select)\s*\d+\b", re.I), "reads a slot by bare number"),
+    (re.compile(r"\[[^\[\],]+,\s*\d+\s*,[^\[\]]*?\]\s*call\s+hct_h60_mfd_fnc_setUserText", re.I), "writes a text slot by bare number"),
+)
+SLOT_SOURCEINDEX_RE = re.compile(r"sourceIndex\s*=\s*(\d+)\s*;", re.I)
+SLOT_SOURCE_RE = re.compile(r'\bsource\s*=\s*"?(\w+)"?', re.I)
+SLOT_USERN_RE = re.compile(r"\buser(\d+)\b")
+# Drawing macros whose argument becomes a user / userText sourceIndex: (argument position,
+# row), or the position of the argument that names the source when the row is not fixed.
+SLOT_MACROS = (
+    (re.compile(r"\bTEXT_(?:LEFT|MID|RIGHT)_SCALED_USERTEXT\("), 3, "T"),
+    (re.compile(r"\bTEXT_LEFT_MID_USERTEXT\("), 3, "T"),
+    (re.compile(r"\bEICAS_LINE_(?:TEXT_)?USERTEXT\("), 3, "T"),
+    (re.compile(r"\bBOXEDTEXT_USER\("), 5, "T"),
+    (re.compile(r"\bTEXT_LEFT_SCALED_USERVAL\("), 3, "V"),
+    (re.compile(r"\bEICAS_LABEL_VAL\("), 3, "V"),
+    (re.compile(r"\bTEXT_(?:LEFT|MID|RIGHT)_SCALED_SOURCE\("), 5, 4),
+)
+
+
+def macro_args(text, open_paren):
+    """Arguments of the macro call whose '(' is at open_paren, split at top-level commas."""
+    depth, args, start, quoted = 0, [], open_paren + 1, False
+    for i in range(open_paren, len(text)):
+        c = text[i]
+        if c == '"':
+            quoted = not quoted
+        elif not quoted:
+            if c == "(":
+                depth += 1
+            elif c == ")":
+                depth -= 1
+                if depth == 0:
+                    args.append(text[start:i])
+                    return args
+            elif c == "," and depth == 1:
+                args.append(text[start:i])
+                start = i + 1
+    return None
+
+
+def slot_source_near(lines, i):
+    """The source = "..." that goes with the sourceIndex on line i: the same line, else the
+    nearest line above or below inside the same class body. None when it is inherited."""
+    m = SLOT_SOURCE_RE.findall(lines[i])
+    if m:
+        return m[-1].lower()
+    for step in (-1, 1):
+        j = i + step
+        while 0 <= j < len(lines) and abs(j - i) <= 12:
+            m = SLOT_SOURCE_RE.findall(lines[j])
+            if m:
+                return m[-1].lower()
+            if "}" in lines[j] or re.search(r"\bclass\s+\w+", lines[j]) or (step < 0 and re.match(r"\s*[A-Z][A-Z0-9_]+\(", lines[j])):
+                break
+            j += step
+    return None
+
+
+def check_mfd_slots():
+    fails = []
+    sheet_text = strip_comments(read(os.path.join(ROOT, SLOT_SHEET)).decode("utf-8", "replace"))
+    rows = {"V": {}, "T": {}}          # row -> number -> first name
+    value = {}                         # name -> number
+    pending = []
+    for name, row, raw in SLOT_DEFINE_RE.findall(sheet_text):
+        if name in value or any(name == p[0] for p in pending):
+            fails.append(f"{SLOT_SHEET}: {name} is defined twice")
+        elif raw.isdigit():
+            n = int(raw)
+            if n in rows[row]:
+                fails.append(f"{SLOT_SHEET}: {name} and {rows[row][n]} both claim slot {n}; "
+                             f"a share is written as #define {name} {rows[row][n]}")
+            else:
+                rows[row][n] = name
+            value[name] = n
+        else:
+            pending.append((name, row, raw))
+    for name, row, raw in pending:     # shares: a name that points at another name
+        if raw in value and raw[7] == row:
+            value[name] = value[raw]
+        else:
+            fails.append(f"{SLOT_SHEET}: {name} points at {raw}, which is not a slot name of the same row")
+    if not rows["V"] or not rows["T"]:
+        return [f"{SLOT_SHEET}: no USERMFDV_ / USERMFDT_ definitions found"]
+
+    size_m = re.search(r"mfdMaxUserValues\s*=\s*(\d+)", read(os.path.join(ROOT, SLOT_SIZE_FILE)).decode("utf-8", "replace"))
+    if not size_m:
+        fails.append(f"{SLOT_SIZE_FILE}: mfdMaxUserValues not found")
+    size = int(size_m.group(1)) if size_m else 0
+    for name, n in sorted(value.items(), key=lambda kv: kv[1]):
+        if size and n >= size:
+            fails.append(f"{SLOT_SHEET}: {name} is slot {n}, past mfdMaxUserValues = {size}")
+
+    for path in source_files():
+        rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
+        low = rel.lower()
+        if not low.endswith((".sqf", ".hpp", ".cpp")):
+            continue
+        raw_text = read(path).decode("utf-8", "replace")
+        text = strip_comments(raw_text)
+        if rel != SLOT_SHEET:
+            for name, _, _ in SLOT_DEFINE_RE.findall(text):
+                fails.append(f"{rel}: defines {name} - slots are claimed only in {SLOT_SHEET}")
+        for name in sorted(set(SLOT_NAME_RE.findall(text))):
+            if name not in value:
+                fails.append(f"{rel}: {name} is not on the slot sheet ({SLOT_SHEET})")
+        if rel.split("/")[1] in SLOT_EXEMPT_ADDONS:
+            continue
+        if low.endswith(".sqf"):
+            if SLOT_NAME_RE.search(text) and not re.search(r'#include\s+"[^"]*script_component\.hpp"', text):
+                fails.append(f"{rel}: uses a slot name without including script_component.hpp, so the name stays unresolved")
+            for rx, what in SLOT_SQF_BARE:
+                for m in rx.finditer(text):
+                    fails.append(f"{rel}: {what} - use the USERMFDV_ / USERMFDT_ name: {' '.join(m.group(0).split())[:70]}")
+            continue
+        lines = text.split("\n")
+        for i, line in enumerate(lines):
+            if re.match(r"\s*#define\b", line):
+                continue
+            for m in SLOT_SOURCEINDEX_RE.finditer(line):
+                src = slot_source_near(lines, i)
+                if src in ("user", "usertext"):
+                    fails.append(f"{rel}:{i + 1}: sourceIndex = {m.group(1)} on a {src} source - use the slot name")
+                elif src is None:
+                    fails.append(f"{rel}:{i + 1}: sourceIndex = {m.group(1)} with an inherited source - "
+                                 f"use the slot name, or state the source in this class")
+            for m in SLOT_USERN_RE.finditer(line):
+                if int(m.group(1)) not in rows["V"]:
+                    fails.append(f"{rel}:{i + 1}: user{m.group(1)} is not claimed on the slot sheet")
+            for rx, pos, row in SLOT_MACROS:
+                for m in rx.finditer(line):
+                    args = macro_args(line, m.end() - 1)
+                    if not args or len(args) <= pos or not args[pos].strip().isdigit():
+                        continue
+                    if not isinstance(row, str) and args[row].strip().strip('"').lower() not in ("user", "usertext"):
+                        continue
+                    fails.append(f"{rel}:{i + 1}: {m.group(0)[:-1]} is given slot {args[pos].strip()} as a bare number - use the slot name")
+    return fails
+
+
 CHECKS = [
     ("include-case", check_include_case),
     ("empty-files", check_empty_files),
@@ -449,6 +604,7 @@ CHECKS = [
     ("variant-layering", check_variant_layering),
     ("base-layering", check_base_layering),
     ("core-names", check_core_names),
+    ("mfd-slots", check_mfd_slots),
     ("changelog-fragments", changelog_fragments.lint_errors),
 ]
 
