@@ -30,6 +30,7 @@ switch (_action) do {
         hct_h60_mfd_marks = hct_h60_mfd_marks + 1;
     };
     case "flir": {
+        if (call hct_h60_flir_otherPilotHasControl) exitWith {};
         private _cursorPos = [] call hct_h60_mfd_fnc_tac_cursorToWorld;
         _vehicle setPilotCameraTarget _cursorPos;
         [getPilotCameraDirection _vehicle, _cursorPos] call hct_h60_flir_fnc_syncPilotCamera;
