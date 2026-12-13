@@ -14,7 +14,7 @@ if (hct_h60_ccfs_gameState == "MENU") exitWith {
 		case (hct_h60_ccfs_playerSelected == player): {"AIRCRAFT AI"};
 		default {name hct_h60_ccfs_playerSelected};
 	};
-	_vehicle setUserMFDText [49, _text];
+	_vehicle setUserMFDText [USERMFDT_CCFS, _text];
 };
 if (hct_h60_ccfs_gameState != "MENU") exitWith { // in game
 	// MENU
@@ -53,7 +53,7 @@ if (hct_h60_ccfs_gameState != "MENU") exitWith { // in game
 		};
 		default {""};
 	};
-	_vehicle setUserMFDText [49, _text];
+	_vehicle setUserMFDText [USERMFDT_CCFS, _text];
 
 	// paddles
 	_vehicle setUserMFDValue [USERMFDV_CCFS_PADDLE0, hct_h60_ccfs_paddlePositions # 0];

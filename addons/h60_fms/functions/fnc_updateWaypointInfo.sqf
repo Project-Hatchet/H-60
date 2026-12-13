@@ -18,9 +18,9 @@ private _wayPoint = [_group, [_selIndex, 0] select (!_selValid)];
 private _position = if (_selValid) then {waypointPosition _wayPoint} else {[0,0,0]};
 if ((count customWaypointPosition) > 0) then {
     _position = customWaypointPosition;
-    [_vehicle, 7, "MAP MARK"] call hct_h60_mfd_fnc_setUserText;
+    [_vehicle, USERMFDT_WPNAME, "MAP MARK"] call hct_h60_mfd_fnc_setUserText;
 } else {
-    [_vehicle, 7, [waypointDescription _wayPoint, ""] select (!_selValid)] call hct_h60_mfd_fnc_setUserText;
+    [_vehicle, USERMFDT_WPNAME, [waypointDescription _wayPoint, ""] select (!_selValid)] call hct_h60_mfd_fnc_setUserText;
 };
 
 //private _centered = _vehicle ammoOnPylon 4 == 0;
@@ -121,4 +121,4 @@ if (_speedMS > 0.56) then {
 } else {
   _tofStr = "--:--:--";
 };
-[_vehicle, 8, _tofStr] call hct_h60_mfd_fnc_setUserText;
+[_vehicle, USERMFDT_WPTOF, _tofStr] call hct_h60_mfd_fnc_setUserText;

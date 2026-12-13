@@ -154,6 +154,6 @@ private _strings = switch ((getUserMFDValue _vehicle) # _fms) do {
 
 fms_locations_page_open = (((getUserMFDValue _vehicle) # _fms) == FMS_PAGE_NAV_LOCATIONS_LIST);
 
-{ // forEach [20, 21, 22, 23,24];
+{
     [_vehicle, _x, _strings # _forEachIndex] call hct_h60_mfd_fnc_setUserText
-} forEach [20, 21, 22, 23,24];
+} forEach [USERMFDT_FMS1, USERMFDT_FMS2, USERMFDT_FMS3, USERMFDT_FMS4, USERMFDT_FMS5];

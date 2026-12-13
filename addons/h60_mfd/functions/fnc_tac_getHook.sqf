@@ -66,9 +66,9 @@ if (isNil "hct_h60_tac_hookedObject") then {
 
 if (!isNil "hct_h60_tac_hookedObject") then {
 	private _hookInfo = hct_h60_tac_hookedObject call hct_h60_mfd_fnc_tac_getHookInfo;
-	_vehicle setUserMFDText [45, _hookInfo # 0];
-	_vehicle setUserMFDText [46, _hookInfo # 1];
-	_vehicle setUserMFDText [47, _hookInfo # 2];
-	_vehicle setUserMFDText [48, _hookInfo # 3];
+	_vehicle setUserMFDText [USERMFDT_HOOK1, _hookInfo # 0];
+	_vehicle setUserMFDText [USERMFDT_HOOK2, _hookInfo # 1];
+	_vehicle setUserMFDText [USERMFDT_HOOK3, _hookInfo # 2];
+	_vehicle setUserMFDText [USERMFDT_HOOK4, _hookInfo # 3];
   _vehicle setUserMFDValue [USERMFDV_TAC_MOVE, 2];
 };
