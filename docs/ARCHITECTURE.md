@@ -1,6 +1,6 @@
-# H-60 pack architecture (Snow fork)
+# H-60 pack architecture
 
-This fork is laid out as a **common base plus one PBO per airframe family**. Every
+The pack is laid out as a **common base plus one PBO per airframe family**. Every
 variant is a leaf. The pack's systems talk to aircraft only through the base class
 and through config traits, never by variant name. `tools/validate_tree.py` enforces
 the rules below in CI.
@@ -59,8 +59,10 @@ for the airframes.
   `vtx_attribute_markings`, `vtx_uh60_FoldRotorBlades`, `vtx_uh60_RemoveFuelProbe`):
   those are stored in mission.sqm, so renaming them would drop saved settings.
 - **h60_compat_vtx** keeps pre-rename content loading: every old CfgPatches name, hidden
-  `vtx_*` aliases of the placeable vehicles/units, weapons and magazines, and the old
-  function names pointing at the new functions. Generated once; add nothing to it.
+  `vtx_*` aliases of the placeable vehicles and units and of a few items and magazines,
+  and the old function names pointing at the new functions. It does not cover every old
+  weapon and magazine name, nor saved CBA settings: that one-time break was accepted for
+  0.8.0. Generated once; add nothing to it.
 
 ## Rules
 
@@ -151,12 +153,16 @@ and read it with `GET_TRAIT`/`HAS_TRAIT`.
 
 ## Verifying a change
 
-- `hemtt check`: compare the warning list against the previous build. Don't add
-  warnings.
+- `hemtt check --pedantic`: the tree is at zero warnings and CI fails on any new one.
 - `python tools/validate_tree.py` (CI `validate` job).
 - `python tools/config_flatten.py dump <build> <out>` runs before and after, then
   `compare` checks inheritance-resolved config values offline. A restructure must
-  show no value changes.
+  show no value changes. This cannot see load order or a changed parent class.
 - In game: `tools/config_dump` (the authority) and `tools/class_matrix.sqf` in the
   debug console, which spawns every variant and logs seats, turrets, pylons and mass.
-- `hemtt launch minimal`, or `hemtt launch profiling` for performance work.
+  A change that adds a `requiredAddons` edge, or re-opens a base class from another
+  addon, must be proved with the in-game dump compared against a build of Main
+  (`docs/phase-4/proof/wp4-inversion.md` shows why and how).
+- `hemtt launch minimal`, or `hemtt launch profiling` for performance work. Use
+  `hemtt launch coredev` while Main needs a HeliSim Core version that is only on Core's
+  DEV Workshop item.

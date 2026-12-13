@@ -2,24 +2,29 @@
 
 **Prepared:** 2026-08-16 · **Basis:** deep dives of the AH-64D Official Project repo (local clone @ `6babb893`, 2026-07-01) and the PGS MH-47G tree, plus a full audit of H-60 @ `Main` (`ceef447`, v0.7.7.4).
 **Companion doc:** the "Snow game plan" (base-class consolidation) is folded in as Phase 1 *with corrections* — see §Phase 1; do not implement that file as written.
-**Updated:** 2026-10-08 — status sweep after HeliSim arrived early. Phases 0 and 1 are complete, Phase 2 is in progress on the HeliSim integration branch, and the flight-model/systems work the plan scheduled for Phases 4–5 has largely been overtaken by HeliSim Core. See §Status at a glance and §HeliSim.
+**Updated:** 2026-10-08 — status sweep after HeliSim arrived early.
+**Updated:** 2026-12-12 — status sweep at Main `4e09ccf`. Phases 0 to 3 are complete, HeliSim is on Main, and Phase 4's structural work is done. The status table, the HeliSim note, and the Phase 2, 3 and 4 sections are refreshed; Phase 5 and 6 keep their original text with a status note.
+
+**Reading older sections.** Sections written before 2026-11 use the names of their time. The `vtx` to `hct` rename (#668, ruled 2026-11-15) changed every identifier, and the addon folders were renamed: `vtx_H60_base` is now `hct_H60_base`, `uh60_config` is `h60_config`, `UH60` is `uh60`, `H60_SFX` is `h60_sounds`, `uh60_<x>` is `h60_<x>`. File paths inside the PBOs still read `z\vtx\addons\...`. `docs/ARCHITECTURE.md` describes the tree as it is now.
 
 ---
 
-## Status at a glance (2026-10-08)
+## Status at a glance (2026-12-12)
 
 | Phase | Status | Where it shipped / lives |
 |---|---|---|
 | 0 — Correctness fixes | **Complete** | Stable 0.7.9 (2026-09-04) |
-| 1 — Base-class consolidation + asset/config split | **Complete** | Stable 0.7.10 (2026-10-06): PRs #603, #607, #608, #609 and the tidy PR; `uh60_config` owns all vehicle config, `UH60` is asset-only, `HH60` is its own addon |
-| HeliSim (unplanned, arrived 2026-10) | **In dev test** — PR #632, Core 1.2.1 | Dev builds 0.8.0.1 / 0.8.0.2; ships as Stable **0.8** (minor bump). Replaces `uh60_engine`, `uh60_fd`, `uh60_sfmplus` and the vanilla flight model. See §HeliSim |
-| 2 — Delete first | **In progress** — 4 PRs open | #637 case fixes, #638 dead files, #639 comment cleanup, #640 textures — all against the HeliSim branch, not Main. As-built record: `docs/phase-2/PHASE_2_PLAN.md`; plain-English summary: `docs/phase-2/H60_Phase_2_Plain_English.pdf` |
-| 3 — HEMTT + CI | Not started | The devbuild pipeline (push_dev, bot, version stamping) is standing infrastructure it must absorb |
-| 4 — Conventions | **Planned** (2026-12-12); largely delivered early by #668 | `docs/phase-4/PHASE_4_PLAN.md` |
-| 5 — Systems | **5.1 superseded by HeliSim Core**; 5.3 largely superseded; 5.4 half-shipped (hoist operator role #627/#630); 5.5 slot plan revised | — |
-| 6 — Process & docs | Not started | — |
+| 1 — Base-class consolidation + asset/config split | **Complete** | Stable 0.7.10 (2026-10-06): PRs #603, #607, #608, #609 and the tidy PR |
+| HeliSim (unplanned, arrived 2026-10) | **On Main** — #632 (2026-10-09), now at Core 1.6.0.0 (#672, 2026-12-12) | Dev branch only so far; ships as Stable **0.8.0**. Replaces the old engine, flight-director and flight-model addons and the vanilla flight model. Since #672, Core also owns ground contact and the wheels. See §HeliSim |
+| 2 — Delete first | **Complete** (2026-10-09) | #637 case fixes, #638 dead files, #639 comment cleanup, #640 textures, merged into the HeliSim branch and carried to Main by #632. As-built record: `docs/phase-2/PHASE_2_PLAN.md` |
+| 3 — HEMTT + CI | **Complete** | #651 to #662 (2026-10): HEMTT builds the pack, CI runs on Linux, `tools/validate_tree.py` runs in CI, dev and Stable builds use HEMTT. #667 (2026-11-14): changelog fragments. #668 (2026-12-10): the folder renames, the split into a common base plus one PBO per airframe, SCons retired, zero HEMTT warnings. `docs/phase-3/PHASE_3_PLAN.md` |
+| 4 — Conventions | **Structural work complete** (2026-12-12). One optional item open: `remoteExec` to CBA events | Most of it arrived early in #668. Then #673 (tidy), the Core name check, and #675 (the cockpit moved into `h60_hatchet`). `docs/phase-4/PHASE_4_PLAN.md` |
+| 5 — Systems | **Planning.** 5.1 superseded by HeliSim Core; 5.3 largely superseded; 5.4 half-shipped (hoist operator role #627/#630) | No detailed plan yet |
+| 6 — Process & docs | Partly delivered along the way: `docs/ARCHITECTURE.md`, `docs/RELEASE.md`, changelog fragments, CI validators | The rest not started |
 
-**Branching for the 0.8 cycle (ruled 2026-10-07):** two tracks. Work that depends on HeliSim or touches the addons it edits targets the integration branch `UH60-HeliSim-Integration` (Phase 2 lives there). HeliSim-independent fixes and tooling target Main and remain a 0.7.10 hotfix path. When #632 squashes to Main, open stacked PRs get retargeted and need "Update branch".
+**Release state.** The last Stable is 0.7.10. Everything since is on the Dev branch as 0.8.0.x. Stable 0.8.0 is on hold until HeliSim Core 1.6 is released, because the pack now requires it. Its bookkeeping goes in one `release/0.8.0` PR (`docs/RELEASE.md`).
+
+**Branching.** One track: branches cut from Main, one small PR each, a changelog fragment on every PR that touches `addons/`. Docs and tooling may be pushed directly by an admin. The two-track arrangement of the 0.8 cycle ended when #632 merged.
 
 ---
 
@@ -105,7 +110,9 @@ diag_log str (configProperties [_cfg, "true", true] apply {
 
 Cheap, zero-behavior-change, and a prerequisite for HEMTT (Phase 3). Delivered as a chain of small sequential PRs per the standing policy (ruled 2026-10-07), each reviewed as pure deletions/renames, and built on the HeliSim integration branch for the 0.8 cycle rather than on Main.
 
-> **STATUS: IN PROGRESS (2026-10-08) — four PRs open against `UH60-HeliSim-Integration`:** #637 (11 include-case fixes + the GAU-21 duplicate header), #638 (37 dead files), #639 (~440 lines of commented-out code, two all-comment files, the stale View-Gunner-LOD comments), #640 (three byte-identical livery textures folded, plus a livery bug fix found during the check). Every one proven by rebuilding the affected addons and comparing the rapified `config.bin` before and after. **As-built record, re-audit numbers, deferred items and the verification method: `docs/phase-2/PHASE_2_PLAN.md`.** Corrections to the list below from the re-audit: 2.1 is 11 paths, not 12 (the `uh60_sfmplus` one died with HeliSim); every `uh60_fd` / `uh60_sfmplus` item is moot (addons deleted by #632); the `uiDefines` and `flir/bones` duplicates were already fixed by Phase 1's tidy PR; the **`mfdDefines` reconcile is deferred** while Brad edits the `uh60_mfd` copy for HeliSim's cockpit slots; the `condition = "0"` blocks are live config, not comments, and wait for a decision plus the in-game harness.
+> **STATUS: COMPLETE (2026-10-09).** All four PRs merged into `UH60-HeliSim-Integration` and reached Main with #632. One deferred item is still open: `mfdDefines.hpp` exists in two copies (`h60_mfd`, `h60_weapons`), and reconciling them is the first step of the Phase 5.5 slot ledger. The note below is the as-written record from 2026-10-08.
+>
+> **Four PRs against `UH60-HeliSim-Integration`:** #637 (11 include-case fixes + the GAU-21 duplicate header), #638 (37 dead files), #639 (~440 lines of commented-out code, two all-comment files, the stale View-Gunner-LOD comments), #640 (three byte-identical livery textures folded, plus a livery bug fix found during the check). Every one proven by rebuilding the affected addons and comparing the rapified `config.bin` before and after. **As-built record, re-audit numbers, deferred items and the verification method: `docs/phase-2/PHASE_2_PLAN.md`.** Corrections to the list below from the re-audit: 2.1 is 11 paths, not 12 (the `uh60_sfmplus` one died with HeliSim); every `uh60_fd` / `uh60_sfmplus` item is moot (addons deleted by #632); the `uiDefines` and `flir/bones` duplicates were already fixed by Phase 1's tidy PR; the **`mfdDefines` reconcile is deferred** while Brad edits the `uh60_mfd` copy for HeliSim's cockpit slots; the `condition = "0"` blocks are live config, not comments, and wait for a decision plus the in-game harness.
 
 **2.1 Fix the 12 case-broken `#include` paths** (audit §3.5: `main/config.cpp`, `MH60S`, `stretcher`, `UH60` ×3, `uh60_anvishud`, `uh60_config`, `uh60_fms` ×2, `uh60_sfmplus`). Windows tolerates them; HEMTT/Linux CI will not.
 
@@ -149,6 +156,12 @@ Executed as Phase 1 PRs, each proven with the config-dump harness:
 
 ## HeliSim — the flight model arrived early (0.8 cycle, 2026-10)
 
+> **STATUS (2026-12-12): ON MAIN.** #632 merged on 2026-10-09. The pack has followed Core since: FMC sub-modes (#666), and Core **1.6.0.0** (#672), which moved ground contact and the wheels into Core (rigid body, Core wheels, Arma's wheels removed) and deleted the pack's own taxi scripts. The Core version that ships with Stable 0.8.0 is pinned in the release PR. Two points below are superseded:
+> - **No pack-side reader.** Core's published `bmkhs_*` variables are its interface, listed in Core's `docs/AIRCRAFT_GUIDE.md`. The pack reads them directly, with no default, and CI checks every name against `tools/core_names.txt` (rule 6 in `docs/ARCHITECTURE.md`).
+> - **Slot numbers.** HeliSim's cockpit slots are now 100 to 108 and `mfdMaxUserValues` is 109. Re-measure before the 5.5 ledger is written.
+>
+> The text below is the 2026-10-08 record.
+
 Not in the original plan. BradMick's **HeliSim Core** (`bmkhs_helisim`, Workshop 3806917476; airframe-agnostic blade-element rotor + fuselage/wing aero + engine, drivetrain, declarative electrical/fuel systems graph, flight director, repair; APL-ND licensed, consumed as a dependency like CBA, never forked) shipped in September, and Brad delivered the H-60 companion pack as **PR #632** on 2026-10-06. It is the first iteration of a brand-new flight model and will iterate for a while before it merges, so it is treated as the trunk of the 0.8 cycle rather than a feature PR.
 
 **What #632 does to the tree:** deletes `uh60_engine`, `uh60_fd` and `uh60_sfmplus` outright; adds `uh60_helisim` (the airframe declaration — airfoils, components, controls, engine, flight controls, fuel, fuselage, hitpoints, mass, rotor, wings — plus the Hatchet glue: `cockpitAllowed` / `cockpitInteract` / `cockpitBind`, the FD knobs, FMC input, cockpit display updates) and `uh60_ground` (the #621 taxi / parking-brake / wheel-brake logic relocated out of `uh60_engine`); `BMKHS_FM_OVERRIDE` zeroes the vanilla rotorlib coefficients and `RotorLibHelicopterProperties` is gone, so **the Advanced Flight Model no longer exists for the H-60** — HeliSim *is* the flight model, not a toggle; vendors Core's headers under `include/bmkhs_helisim/`; moves ~50 cockpit CBA keybinds to `CfgUserActions`; and claims MFD slots 50–52 and 98–106 (`mfdMaxUserValues` is now 107). Cockpit switches follow one rule, documented in `docs/HATCHET.md`: Hatchet is the only thing that moves a control, HeliSim is the only state, the pack never animates a HeliSim control. Open HeliSim-side items are tracked in `docs/HELISIM_TODO.md`, not here.
@@ -176,6 +189,10 @@ Not in the original plan. BradMick's **HeliSim Core** (`bmkhs_helisim`, Workshop
 
 ## Phase 3 — Build system: HEMTT migration + real CI
 
+> **STATUS: COMPLETE.** Delivered in two parts. #651 to #662 (2026-10-09 to 2026-10-11): the HEMTT project, the tree made to parse under it, the Linux CI job, the build-for-build equivalence proof, `push_dev.py` and the Stable path on HEMTT, and the tree validator in CI. #667 and #668 (2026-11-14, 2026-12-10): changelog fragments, the folder renames, SCons retired, and `hemtt check --pedantic` at zero warnings. Since Phase 4, CI fails on any new warning. How the pack is built and released now: `docs/RELEASE.md`.
+>
+> **Naming, as it ended up.** The paragraph at the end of this section treated the class-side `vtx` to `hct` rename as a distant, breaking aspiration and the names as frozen. That was overturned on 2026-11-15: #668 renamed every identifier to `hct_*` in one step, and the break was accepted as a one-time cost announced in the 0.8.0 notes (2026-11-18). `h60_compat_vtx` keeps the old CfgPatches names, the old vehicle classnames and the old function names loading; it does not cover every old weapon and magazine name, nor saved CBA settings, and that was ruled acceptable. Names are frozen again from 0.8.0 (rule 4 in `docs/ARCHITECTURE.md`). `$PBOPREFIX$` paths were never renamed.
+>
 > **Detailed plan:** `docs/phase-3/PHASE_3_PLAN.md` (2026-10-09) — work packages WP0–WP5, the PBO-naming table, and the open rulings. The items below are the original scope; the phase plan is authoritative where they differ (notably: 3.1 is already satisfied by HEMTT reading `script_version.hpp` natively, only one live `__EVAL` site exists, in `H60_SFX`; and PBO naming was **ruled 2026-10-09**: project prefix `hct` plus lower-case `h60_*` folder renames, no rename hook — the "folder renames deferred" note below is superseded, see the phase plan §6).
 
 Model directly on AH-64D (the only reference with visible build infra). An abandoned attempt already exists (`origin/hemtt-gh-action`, `.gitignore` entries) — restart it now that 2.1 unblocks it.
@@ -202,28 +219,38 @@ Model directly on AH-64D (the only reference with visible build infra). An aband
 
 ## Phase 4 — Convention unification
 
-> **Detailed plan:** `docs/phase-4/PHASE_4_PLAN.md` (2026-12-12). Most of this section was delivered early by the H-60 overhaul (#668): function style, settings idiom, dependency edges, localization coverage, the keybind convention and the `vtx` to `hct` branding. The detailed plan records what is done and carries the remaining work packages; the text below is the original 2026-10 wording and is refreshed by that plan's WP6.
+> **STATUS (2026-12-12): structural work complete.** One optional item is open. Detailed plan, rulings and proofs: `docs/phase-4/PHASE_4_PLAN.md` and `docs/phase-4/proof/`.
 
-The audit found 3 function-registration styles, 4 CBA-settings idioms, 2,188 hardcoded `vtx_*` names vs 102 macro uses, and load-bearing-but-undeclared dependencies everywhere. Unify on the conventions `ace_viv` (the in-repo exemplar) already follows. CI from Phase 3 enforces each rule as it lands.
+The audit found three function-registration styles, four CBA-settings idioms, hardcoded names throughout, and dependencies nobody declared. Most of the fix arrived early, inside the H-60 overhaul (#668). Phase 4 proper closed what was left.
 
-**4.1 One function style.** CBA `PREP` + `PREP_RECOMPILE_START/END` everywhere. Convert `H60_SFX` (legacy CfgFunctions, tag `vtx_uh60_Sound`, no script_component.hpp at all). ~~and `uh60_sfmplus`~~ — *gone with HeliSim (2026-10)*. Fix the PREP↔file mismatches (`PREP(acftAPU)` vs `fnc_acftApu.sqf`, etc. — the `uh60_engine` ones went with the addon; re-audit what remains).
+| Item | State | Delivered by |
+|---|---|---|
+| 4.1 One function style | **Done.** CBA `PREP` everywhere. `h60_helisim` is the one deliberate exception: it follows HeliSim Core's pack template so a HeliSim author can read it like any other pack | #668 |
+| 4.2 One settings idiom | **Done.** `initSettings.inc.sqf` files on `CBA_fnc_addSetting`. Setting names did not change | #668, #673 |
+| 4.3 Macro discipline | **Standing rule, not a rewrite.** A file converts to `GVAR`/`FUNC`/`LSTRING` when it is next touched. No mass rewrite | Ruled |
+| 4.4 Truthful `requiredAddons` | **Done** | #668 |
+| 4.4 The base depending on its leaves | **Done.** The cockpit moved out of the base into one new addon, `h60_hatchet`, which holds every Hatchet interaction point and calls the systems' functions by name. `h60_config` now names no function outside itself and `h60_main`; the `base-layering` check in CI holds that. This is the AH-64D's `fza_ah64_hatchet` shape, chosen over the original "each system adds its own switches" design so the layout is one its authors already know. Proved identical to Main by the in-game config dump | #675 |
+| 4.5 Core boundary | **Closed without a reader.** Core's published variables are its interface. The pack reads them directly by Core's rule (no default). The `core-names` check in CI fails on a name Core does not publish, so a Core rename shows up on the PR that updates the vendored headers. Older reads that still carry a default convert when their file is touched | Core name check, #674 |
+| 4.6 Localization | **English coverage done.** Translations are community contributions | #668, #673 |
+| 4.7 Keybind convention | **Ruled: every pack keybind lives in the engine's controls menu** (`CfgUserActions`). No CBA keybinds remain | #668, #673 |
+| Branding (`vtx` to `hct`) | **Done** by the ruling of 2026-11-15. See the naming note under Phase 3 | #668 |
+| Zero HEMTT warnings | **Held by CI.** A new warning fails the build | #668, Phase 4 CI rule |
+| `remoteExec` to CBA events | **Open, optional.** 27 sites in six addons (`h60_hoist` 12, `h60_mfd` 5, `h60_flir` 3, `h60_fms` 3, `h60_misc` 3, `h60_cas` 1). Servers with a strict remoteExec whitelist break the hoist, FLIR, FMS and MFD until this lands. It is the one item that changes behaviour, so it needs its own multiplayer tester wave; timing is undecided | — |
 
-**4.2 One settings idiom.** `initSettings.sqf`, modern `CBA_fnc_addSetting`, `QGVAR(...)` names, `LSTRING` label + tooltip — included at a consistent point in XEH_preInit. ~~Migrate the two wrong-prefix settings (`vtx_uh60m_simpleStartup` in uh60_engine, `vtx_uh60m_simpleCollective` in uh60_fd)~~ — *both addons deleted by HeliSim; `uh60_ground` registers SimpleStartup under the correct prefix.* Move uh60_jvmf's inline setting into an initSettings.sqf.
+**Lesson recorded for later phases.** The offline config compare cannot prove load order or a changed parent class. The first build of #675 compared clean offline and still lost an ACE attribute and reordered two lists in game. Any change that adds a `requiredAddons` edge or re-opens a base class from another addon needs the in-game dump compared against Main (`docs/phase-4/proof/wp4-inversion.md`).
 
-**4.3 Macro discipline, incrementally.** Do **not** mass-rewrite 2,188 identifiers in one PR. Rule: any file touched by Phases 5–6 converts to `GVAR/QGVAR/FUNC/LSTRING` as it's touched; CI flags hardcoded prefixes only in changed files. Names referenced from config strings (`animEnd = "…vtx_uh60_engine_fnc_…"`) are public API — convert the config and SQF sides in the same commit.
+**What Phase 4 hands to Phase 5.**
+- One place for cockpit switches. A new panel adds its interaction points in `h60_hatchet/components/` and its logic in the owning system addon.
+- A CI check that names every Core variable the pack depends on.
+- A build that fails on the first new warning.
 
-**4.4 Truthful `requiredAddons` + break the inversion.** Declare the real dependencies measured in the audit (uh60_mfd → cas/flir/fms/jvmf/misc/weapons, uh60_fms → 8 addons, etc.). The deeper fix for the worst case — **UH60 (the base!) depends on five leaf addons** because `cfgHctCockpit.hpp` hardcodes their functions into `animEnd` strings — is the reference pattern: each module addon *delta-extends* `vtx_H60_base`'s `hct` class to contribute its own switches/interactions. UH60 keeps only geometry-owned interactions; `uh60_engine` brings the engine switches, `uh60_misc` its own, etc. This also fixes the `vtx_uh60m_enabled_*` vs `projectPrefix = "vtx_uh60"` mismatch and the `mfd`/`fms` modules missing from `class modules`.
-Also: `uh60_aar`'s CfgPatches class is **`USAF_Hatchet_AAR`** — off-prefix, so nothing can depend on it, and its real dependency (the USAF mod) is undeclared while `skipWhenMissingDependencies=1` sits there doing nothing. Rename to `vtx_uh60_aar` and declare the USAF addon so the skip flag actually works.
-
-**4.5 ~~sfmplus boundary~~ — STRUCK (2026-10): `uh60_sfmplus` and `uh60_engine` are deleted by HeliSim.** What survives is the idea: HeliSim Core is a dependency (APL-ND, never forked), and the pack reads its published `bmkhs_*` vehicle variables in many places (`uh60_helisim`, the MFD and FMS pages, H60_SFX). Put one pack-side reader in front of those reads so Core's naming can change without touching every consumer.
-
-**4.7 Keybind convention (new, 2026-10).** HeliSim moved the ~50 cockpit controls to `CfgUserActions` (Options → Controls, the game's own binding UI, grouped under `UserActionGroups`); hoist, FLIR, weapons and ground-handling binds remain CBA keybinds. Decide the house rule — one or the other, or cockpit = engine actions, everything else = CBA — before the Phase 4 keybind consolidation, and announce it, since every rebind is a player-facing change.
-
-**4.6 Localization program.** 248 hardcoded `displayName`s vs 5 localized; 14 of 25 addons have no stringtable. Start where users see text: vehicle/editor display names, CBA settings, keybinds, ACE actions, the 30 `ToDo: Localize` markers in uh60_jvmf/uh60_weapons, hardcoded strings in `uh60_misc/XEH_postInit.sqf`. Per-addon `stringtable.xml` now; an AH-64D-style dedicated language addon is optional later — coverage matters more than location. HEMTT's stringtable lint (Phase 3) keeps it from regressing.
+The original 2026-10 item text (4.1 to 4.7) is in this file's git history and is summarised, with measurements, in section 3 of the phase plan.
 
 ---
 
 ## Phase 5 — Systems architecture upgrades
+
+> **STATUS (2026-12-12): planning.** No detailed plan exists yet; it will live at `docs/phase-5/PHASE_5_PLAN.md`. The items below keep their original text and names. What changed underneath them: Core owns the systems pass and ground handling; cockpit switches live in `h60_hatchet`; HeliSim's MFD slots are 100 to 108; the MLASS variant is retired and gets no new work; the pack-side Core reader in 5.1 is struck (see Phase 4, item 4.5). Not yet decided: which system goes first, and who takes which.
 
 The payoff phase — where the reference patterns change what the mod *is*. Each item is independently landable.
 
@@ -304,35 +331,34 @@ Two takeaways: the long-standing confirmed issues either point at the root cause
 ```
 Phase 0 (bugs)          — DONE (0.7.9).
 Phase 1 (base class)    — DONE (0.7.10), as a chain of PRs with the config-dump harness.
-HeliSim (0.8 trunk)     — integration branch, iterating; everything that touches its
-                          addons lands on that branch until #632 merges. Stable 0.8 = HeliSim.
-Phase 2 (deletions)     — IN PROGRESS on the HeliSim branch, four sibling PRs;
-                          mfdDefines/condition-0/asset sweep follow once Brad's slot edits settle.
-Phase 3 (HEMTT/CI)      — after 0.8 ships; must absorb the devbuild pipeline and the
-                          vendored Core headers. From here, every later phase is lint-guarded.
-Phase 4 (conventions)   — rolling, per-addon PRs. 4.4's interaction-tree inversion
-                          is the one structural piece; 4.7 keybind rule decided first.
-Phase 5 (systems)       — 5.1 is Core's; our items are consumers: 5.2 WCA, 5.5 ledger
-                          (CAAS at 107+), 5.4 hoist motion, 5.6 MH-60S, the weapons pass.
-Phase 6 (process)       — start anytime; CONTRIBUTING should land with Phase 4 so
-                          the laws exist before they're enforced.
+HeliSim                 — DONE: on Main since #632 (2026-10-09), Core 1.6.0.0 since #672.
+                          Ships to players as Stable 0.8.0.
+Phase 2 (deletions)     — DONE (2026-10-09). The mfdDefines reconcile moved to 5.5.
+Phase 3 (HEMTT/CI)      — DONE (#651-#662, #667, #668). Every later phase is lint-guarded.
+Phase 4 (conventions)   — DONE except remoteExec -> CBA events, which is optional and
+                          needs its own multiplayer wave.
+Stable 0.8.0            — on hold for the Core 1.6 release; one release/0.8.0 PR.
+Phase 5 (systems)       — NEXT, planning. 5.1 is Core's; our items are consumers:
+                          5.5 slot ledger, 5.2 cautions, the HMD unification, 5.4 hoist
+                          motion, 5.6 MH-60S, the weapons pass, AFCS and flight director.
+Phase 6 (process)       — partly delivered; CONTRIBUTING and the README are still to write.
 ```
 
-Riskiest steps and their mitigation: ~~Phase 1 (config-dump diff + spawn matrix)~~ done; ~~5.1~~ Core's; **HeliSim MP locality** (dedicated-server test of the copilot's switches and displays, ownership handoff, JIP — on the 0.8.0.2 test card); 4.4 (interaction inversion — test every cockpit switch per seat, per variant, now through the Hatchet→HeliSim path).
+Riskiest steps and their mitigation: ~~Phase 1 (config-dump diff + spawn matrix)~~ done; ~~5.1~~ Core's; ~~4.4 (interaction inversion)~~ done, proved by the in-game dump; **multiplayer locality** (dedicated-server test of the copilot's switches and displays, ownership handoff, join in progress) remains the standing risk for every Phase 5 system and for the `remoteExec` change.
 
 Verification infrastructure worth building once, used everywhere: the config-dump diff script (Phase 1), a **MP repro rig** mission (dedicated server + 2 clients, one non-owner operator — MH-47G's practice, which is how their hardest locality bugs were found), and the CI validators (Phase 3).
 
 ## Decisions for Riverman
 
 1. ~~**PBO naming**~~ — **RULED (2026-08-18): `hct` stays in filenames** (`hct_h60_<component>`, implemented in the HEMTT migration); see §Phase 3.
-2. **Mass macro rewrite vs incremental** — incremental recommended (4.3); a big-bang rewrite of 2,188 identifiers is high-risk, low-reward.
+2. ~~**Mass macro rewrite vs incremental**~~ — **RULED (2026-12-12): incremental.** A file converts when it is touched; no mass rewrite.
 3. ~~**uh60_config's future**~~ — **RULED (2026-09-05, Riverman + BroBeans): a third option — uh60_config becomes the sole config owner and UH60 goes asset-only** (the AH-64D shape; see §Phase 2.5). Name unchanged for sister-team parity; ships as `hct_h60_config` under the prefix work.
 4. **CCFS Pong** — easter egg or delete.
-5. **Localization ambition** — English-complete stringtables first (recommended), translations later via the AH-64D language-addon model if contributors appear.
+5. ~~**Localization ambition**~~ — **DONE as recommended:** English coverage delivered (#668, #673); translations are community contributions.
 6. ~~**Phase 2 as one PR or a chain**~~ — **RULED (2026-10-07): a chain of small sibling PRs**, per the standing sequential-PR policy.
 7. ~~**Where Phase 2 is built**~~ — **RULED (2026-10-07): on the HeliSim integration branch**; two-track branching for the 0.8 cycle (see §Status at a glance).
-8. **Keybind convention** (new) — `CfgUserActions` (HeliSim's choice for the cockpit) vs CBA keybinds (everything else): see 4.7.
-9. **HeliSim merge criteria** (new) — what has to be true on the dedicated server before #632 squashes to Main: the MP points on the test card, Core version pinned in the changelog, and the `HELISIM_TODO.md` items triaged into "before 0.8" and "after".
+8. ~~**Keybind convention**~~ — **RULED (2026-12-12): `CfgUserActions` for every pack keybind.** The last two CBA keybinds moved in #673.
+9. ~~**HeliSim merge criteria**~~ — **MOOT: #632 merged on 2026-10-09.** Was: what has to be true on the dedicated server before #632 squashes to Main: the MP points on the test card, Core version pinned in the changelog, and the `HELISIM_TODO.md` items triaged into "before 0.8" and "after".
 
 ---
 
@@ -366,6 +392,8 @@ A dedicated sweep for outdated/deprecated material left by the mod's successive 
 - `SConstruct` computes `cfgConvertArg` (deliberate garbage value) and never uses it; `.gitignore`/`.vscode` still carry `.hemtt` remnants from the abandoned first HEMTT attempt.
 
 ### Fold into Phase 4 (conventions)
+
+*Status 2026-12-12: the branding, version-gate, settings-API and hardcoded-English items below were closed by #668 and #673. The `spawn`+`sleep` leftovers and the ACE-internals item were not part of Phase 4's scope and were not re-audited; check them against the tree before planning work from this list.*
 
 - The `vtx`→`hct` rename is half-done in *presentation*, not just filenames: `script_mod.hpp` `PREFIX vtx` renders every launcher entry as "vtx - …", the launcher logo is `logo_vtx_ca.paa`, and every stringtable declares `<Project name="VTX">` with `STR_VTX_*` keys. Decide how much of the visible branding moves to Hatchet within the frozen-classname constraint.
 - Version-gate fossils: `uh60_flir/fnc_setup.sqf:73-90` branches on `productVersion >= 2.07` (mod requires 2.12 — the else branch is unreachable); `uh60_sfmplus` `requiredVersion = 1.0`; `uh60_aar` `requiredVersion = 1.62` + OFP-era `version=1`; `H60_SFX` `requiredVersion = 0.1`.

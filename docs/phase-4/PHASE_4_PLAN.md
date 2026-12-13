@@ -1,6 +1,6 @@
 # H-60 Phase 4 — Convention Unification
 
-**Prepared:** 2026-12-12 · **Status:** in progress. WP1 (CI rule) and WP2 (tidy, #673) are merged; #672 is merged; WP0 baseline taken at Main `1cd27c3` (`docs/phase-4/proof/`); WP3's name check is in `tools/validate_tree.py` (`core-names`). WP4 is built on `restructure/base-to-leaf` as a new `h60_hatchet` addon (the AH-64D's cockpit-addon shape, ruling R8) with an offline proof of zero config change (`docs/phase-4/proof/wp4-inversion.md`); its in-game dump is outstanding. Open: WP5, WP6. The no-default conversion is ruled convert-when-touched (R7).
+**Prepared:** 2026-12-12 · **Status:** in progress. WP1 (CI rule) and WP2 (tidy, #673) are merged; #672 is merged; WP0 baseline taken at Main `1cd27c3` (`docs/phase-4/proof/`); WP3's name check is in `tools/validate_tree.py` (`core-names`). WP4 is merged (#675, Main `4e09ccf`): the cockpit moved into a new `h60_hatchet` addon (the AH-64D's cockpit-addon shape, ruling R8), proved identical to Main by the in-game dump (`docs/phase-4/proof/wp4-inversion.md`). WP6 (this refresh) is done. Open: WP5 only, waiting on ruling R4. The no-default conversion is ruled convert-when-touched (R7).
 **Prerequisites met:** Phase 3 is delivered. HEMTT builds the pack, CI runs on Linux, changelog entries are per-PR fragments, SCons is retired, and `hemtt check --pedantic` reports zero warnings.
 **Release:** Phase 4 is not tied to a version. Work packages may ship in 0.8.0 or later; section 7 says which, and why.
 **Reader copy:** none yet; render a plain-English PDF beside this file when the phase ships.
@@ -84,6 +84,8 @@ Core already provides the boundary this item asked for, so there is no reader to
 
 ### WP4 — Break the base-to-leaf inversion
 
+> **As built (#675):** not the design below. By ruling R8 the base's interaction config moved whole into one new addon, `h60_hatchet`; the systems did not each take their own switches. The two Eden attribute expressions stayed in the base as a recorded exception. Record: `docs/phase-4/proof/wp4-inversion.md`.
+
 - The switches in `cfgHctCockpit.hpp` that call another addon's function move to that addon, added to the base class by a re-open, the same pattern as `h60_doorguns`. `h60_helisim` takes its 56, `h60_misc` its 11, `h60_weapons` and `h60_ground` one each.
 - `h60_config` keeps only what the geometry owns: interaction points with no function, and its own two.
 - Load order decides the order of the Hatchet interaction list, and the first matching point wins. The proof therefore compares the **resolved interaction list per variant**, not just values: `config_flatten` before and after must show the same entries in the same order, and the in-game dump must agree.
@@ -118,11 +120,11 @@ Branches cut from Main with `--no-track`, one PR each, a changelog fragment on e
 
 | Step | Work package | When | Rides 0.8.0? |
 |---|---|---|---|
-| 1 | WP6 plan refresh, WP1 CI rule | Now | Yes. No effect on the mod |
-| 2 | WP2 small tidy | Now. No overlap with #672 | Yes. Proved neutral; two rebinds announced |
-| 3 | WP0 baseline dump | The day #672 merges | n/a |
-| 4 | WP3 Core read audit | After #672 | Yes. Small, and it turns the next Core rename into a CI failure |
-| 5 | WP4 inversion | After WP3 | Yes if the proof is clean; otherwise 0.8.1 |
+| 1 | WP6 plan refresh, WP1 CI rule | Done | Yes. No effect on the mod |
+| 2 | WP2 small tidy | Done (#673) | Yes. Proved neutral; two rebinds announced |
+| 3 | WP0 baseline dump | Done (Main `1cd27c3`) | n/a |
+| 4 | WP3 Core read audit | Done | Yes. Small, and it turns the next Core rename into a CI failure |
+| 5 | WP4 inversion | Done (#675) | Yes. The proof is clean |
 | 6 | WP5 CBA events | After WP4 | Only if the Stable date leaves room for a full multiplayer wave. Otherwise it leads 0.8.1 |
 
 Reasoning for the last row: 0.8.0 already asks testers to verify a new flight model, new ground handling and a reworked FLIR. WP5 is a network change that only shows in multiplayer. It deserves its own attention.
@@ -166,7 +168,7 @@ Reasoning for the last row: 0.8.0 already asks testers to verify a new flight mo
 - Do not start WP3 or WP4 before #672 merges.
 - Do not remove a forward declaration to satisfy a lint. They pin class order, and class order is turret order.
 - Do not mix a behaviour change into a PR whose proof is "the config dump is identical".
-- Do not read or change HeliSim's casual-mode settings from pack code.
+- Do not change HeliSim Core's settings from pack code. (Casual mode is gone in Core 1.6; the developer panel may show Core's input settings, read-only.)
 - Do not add anything for the MLASS.
 
 ## 11. Risks and mitigations
@@ -181,7 +183,7 @@ Reasoning for the last row: 0.8.0 already asks testers to verify a new flight mo
 
 ## 12. What this phase hands to Phase 5
 
-- A base class that names no system function, so the AFCS panel, the caution registry and the weapons split each add their switches from their own addon.
+- A base class that names no system function, and one place for cockpit switches: the AFCS panel, the caution registry and the weapons split add their interaction points in `h60_hatchet` and keep their logic in their own addon.
 - A CI check that names every Core variable the pack depends on, so the AFCS and flight director work finds out about a Core rename from a failed build.
-- A network layer on CBA events, which the FMS revamp and any new crew-shared system inherit.
+- A network layer on CBA events, which the FMS revamp and any new crew-shared system inherit. (Only once WP5 lands; until then new systems should use CBA events themselves and not add `remoteExec` sites.)
 - A build that fails on the first new warning.

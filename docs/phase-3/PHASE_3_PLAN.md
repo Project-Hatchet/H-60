@@ -1,6 +1,6 @@
 # H-60 Phase 3 — Build System: HEMTT Migration + Real CI
 
-**Prepared:** 2026-10-09 · **Status:** planned, not started. Main is `d73d3bc` (HeliSim #632 + the scons junction fix #648); Phase 2 is complete; every branch cuts from Main again.
+**Prepared:** 2026-10-09 · **Status:** complete (#651 to #662, #667, #668; SCons retired 2026-12-10). The text below is the plan as written. When it was written, Main was `d73d3bc` (HeliSim #632 + the scons junction fix #648); Phase 2 is complete; every branch cuts from Main again.
 **Prerequisites met:** Phase 2 left the tree Linux-buildable — 627 `#include` lines, 0 case-broken, 0 unresolved, 0 BOM files (scan of 2026-10-09). The scons CI job is green again since #648.
 **Reader copy:** none yet; render a plain-English PDF beside this file when the phase ships (same convention as `phase-2/`).
 
