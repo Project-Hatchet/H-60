@@ -13,6 +13,7 @@ Returns:
 params ["_heli"];
 
 [_heli] call hct_h60_helisim_fnc_updateLimits;
+[_heli] call hct_h60_helisim_fnc_updateBackupPump;
 [_heli] call bmkhs_fnc_coreUpdate;
 
 //ERFS tank follows ERFS_show

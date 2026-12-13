@@ -126,7 +126,7 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 #define USERMFDV_HMD_A 61
 #define USERMFDV_L20 62 // Overlay	 ENG 1 OIL PRESS
 #define USERMFDV_L21 63 // Overlay	 ENG 2 OIL PRESS
-#define USERMFDV_L22 64 // Overlay	 ROTOR BRAKE ON
+#define USERMFDV_STNHANGL 64 // Left station hang, 1 / 0 - the red cross on the FLIR weapons page
 #define USERMFDV_65 65 //15
 #define USERMFDV_L00 66 // Overlay	 GEN 1 FAIL
 #define USERMFDV_L01 67 // Overlay	 HYD PUMP 1 FAIL
@@ -134,17 +134,17 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 #define USERMFDV_L10 69 // Overlay	 CHIP ENG 1
 #define USERMFDV_L11 70 // Overlay	 CHIP MAIN MDL SUMP
 #define USERMFDV_L12 71 // Overlay	 MAIN XMSN PRES
-#define USERMFDV_L13 72 // Overlay	 HULL INTEGRITY CRIT
-#define USERMFDV_L14 73 // Overlay	 LEFT STN HANG
+#define USERMFDV_L13 72 // Overlay	 PRI SERVO 1 FAIL
+#define USERMFDV_L14 73 // Overlay	 T/R SERVO 1 FAIL
 #define USERMFDV_L15 74 // Overlay	 ENG 1 STARTER ON
 #define USERMFDV_R00 75 // Overlay	 GEN 2 FAIL
-#define USERMFDV_R01 76 // Overlay	 HYD PUMP 2
+#define USERMFDV_R01 76 // Overlay	 HYD PUMP 2 FAIL
 #define USERMFDV_R02 77 // Overlay	 FUEL 2 LOW
 #define USERMFDV_R10 78 // Overlay	 CHIP ENG 2
-#define USERMFDV_R11 79 // Overlay	 T/R SERVO 1 FAIL
+#define USERMFDV_R11 79 // Overlay	 PRI SERVO 2 FAIL
 #define USERMFDV_R12 80 // Overlay	 T/R QUAD FAIL
 #define USERMFDV_R13 81 // Overlay	 APU FAIL
-#define USERMFDV_R14 82 // Overlay	 RIGHT STN HANG
+#define USERMFDV_STNHANGR 82 // Right station hang, 1 / 0 - the red cross on the FLIR weapons page
 #define USERMFDV_R15 83 // Overlay	 ENG 2 STARTER ON
 #define USERMFDV_R20 84 // Overlay	 STBY INST NOT ARMD
 #define USERMFDV_R21 85 // Overlay	 STAB FAIL

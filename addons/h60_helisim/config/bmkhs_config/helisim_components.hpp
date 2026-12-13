@@ -71,6 +71,19 @@
             networked    = 1;
             rampSeconds  = 0.5;
         };
+        //The backup pump: AC electric, run by fn_updateBackupPump. It recharges the APU accumulator.
+        class BackupPump {
+            variableName = "backupHydPsi";
+            output       = "BACKUP_HYD";
+            drivenBy[]   = {"AC", 0.5};
+            gate[]       = {"hct_h60_helisim_backupPumpCmd"};
+            nominal      = 3000;          //psi
+            increment    = 10;
+            rampSeconds  = 4;             //s, the unloading valve on APU generator power
+            stateName    = "backupPumpOn";    //its pressure switch - BACK UP PUMP ON
+            stateAbove   = 2000;          //psi
+            networked    = 1;
+        };
 
         class Gen1 {
             variableName = "gen1";
@@ -175,16 +188,16 @@
 
         class Accumulator {
             variableName    = "accHydPsi";
-            output          = "UTIL_HYD";
+            output          = "APU_START";                //the APU's start motor, nothing else
             networked       = 1;
-            rechargedBy[]   = {"ACCESSORY_DRIVE", 0.45};  //same drive the pumps need
-            gate[]          = {"bmkhs_emerHydOn"};
+            rechargedBy[]   = {"BACKUP_HYD", 2000};       //the backup pump, psi
+            gate[]          = {"hct_h60_helisim_accDump"};    //a start it cannot turn still spends it - fn_updateBackupPump
             startedBy       = "bmkhs_apuBtnOn";
             nominal         = 3000;       //psi at full charge
             startAbove      = 2600;       //psi needed to turn the APU over at all
-            startRecharge   = 1.0;        //sec to refill, once the pumps are turning
+            startRecharge   = 90;         //sec to refill, once the backup pump is up
             stopBelow       = 1650;       //psi, nitrogen precharge
-            emerDischarge   = 90;         //sec of emergency pressure
+            emerDischarge   = 2;          //sec full to empty, into a start that fails
         };
     };
 

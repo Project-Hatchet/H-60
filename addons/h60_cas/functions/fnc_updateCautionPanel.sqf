@@ -45,7 +45,8 @@ private _rpmWarn = parseNumber (_nr > 0.01 && {_nr < _nrLow});
 
 // APU panel
 private _apuFail = ([_vehicle, "apu"] call bmkhs_fnc_damageGet) > 0.85
-    || {(_vehicle getVariable ["bmkhs_apuBtnOn", false]) && {!(_vehicle getVariable ["bmkhs_apuFuelAvail", false])}};
+    || {(_vehicle getVariable ["bmkhs_apuBtnOn", false]) && {!(_vehicle getVariable ["bmkhs_apuFuelAvail", false])
+        || {!(_vehicle getVariable ["bmkhs_accHydPsiStartOk", true])}}};
 [_vehicle, "APUFail", parseNumber _apuFail] call _animateIfChanged;
 [_vehicle, "ACCLow", parseNumber ((_vehicle getVariable ["bmkhs_accHydPsi", 0]) < 2600)] call _animateIfChanged;
 

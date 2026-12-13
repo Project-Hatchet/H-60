@@ -1,0 +1,13 @@
+- Add the APU ACCUM LOW advisory: shown while the APU accumulator is below 2600 psi, the same point as the ACC LOW lamp
+- The backup hydraulic pump is now modelled: it needs AC power, recharges the APU accumulator in about 90 seconds after an APU start and stops once it is full, and comes on when a main hydraulic pump loses pressure
+- The backup pump advisory now reads BACK UP PUMP ON as in the manual, follows the pump itself, and shows for every crew member
+- The APU accumulator no longer refills from the rotor turning; it needs the backup pump, so a second APU start needs AC power first (APU generator or main generators)
+- An APU start without enough accumulator pressure now spends what pressure there was, fails, and shows the APU FAIL caution and lamp until APU CONT is switched off
+- Add the PRIME BST PUMP ON advisory: shown while the FUEL PUMP switch is at APU BOOST or an engine starter is turning
+- HYD PUMP 1 FAIL and HYD PUMP 2 FAIL now show whenever a pump is below 2000 psi, including on APU power with the rotor stopped
+- The No. 2 pump caution now reads HYD PUMP 2 FAIL
+- Add the PRI SERVO 1 FAIL and PRI SERVO 2 FAIL cautions: shown while that hydraulic stage is below 2000 psi and the backup pump is not feeding it
+- T/R SERVO 1 FAIL now follows the same rule, so it also shows on APU power with the rotor stopped, and clears while the backup pump runs
+- The servo cautions sit on their own side of the EICAS: PRI SERVO 1 FAIL and T/R SERVO 1 FAIL on the left, PRI SERVO 2 FAIL on the right
+- ROTOR BRAKE ON is now an advisory, as in the manual, instead of a caution
+- Remove the HULL INTEGRITY CRIT, LEFT STN HANG and RIGHT STN HANG cautions; a hung station still shows its red cross on the FLIR weapons page
