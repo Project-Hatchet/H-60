@@ -173,6 +173,73 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 #define USERMFDV_TQLIMIT 107 // Continuous torque limit now in force, % - fn_updateLimits
 #define USERMFDV_POWERON 108 // Nr limits, power on 1 / power off 0 - fn_updateLimits
 
+// User MFD Texts: the one list of text boxes (setUserMFDText / source = "userText" in MFD
+// config). Same rule as the values above. The row is the same size as the value row.
+// Several boxes are used by more than one page. That is safe only because those pages are
+// never drawn at the same time on one screen, and fnc_switchPage blanks boxes 0-19 when the
+// IVHMS page is left. A share is written as a second name that points at the first.
+// Free: 12, 25-29, 43, 44, and everything from 50 up.
+#define USERMFDT_CAS1 0 // EICAS caution list, top line
+#define USERMFDT_CAS2 1
+#define USERMFDT_CAS3 2
+#define USERMFDT_CAS4 3
+#define USERMFDT_CAS5 4
+#define USERMFDT_CAS6 5
+#define USERMFDT_CAS7 6 // EICAS caution list, bottom line (the newest)
+#define USERMFDT_WPNAME 7 // Selected waypoint name - FMS, ND, PFD, HMD
+#define USERMFDT_WPTOF 8 // Selected waypoint time of flight - FMS, ND, PFD, HMD
+#define USERMFDT_WIND 9 // Wind speed, kt - ND, PFD (written by h60_helisim fn_updateCockpit)
+#define USERMFDT_FLIRTAPE 10 // FLIR page text tape: payload status (h60_flir), laser / weapon status (h60_weapons)
+#define USERMFDT_STABANGLE 11 // Stabilator angle - PFD
+#define USERMFDT_OVERLAY1 14 // Caution overlay on the ND and TAC pages, lines 1-6
+#define USERMFDT_OVERLAY2 15
+#define USERMFDT_OVERLAY3 16
+#define USERMFDT_OVERLAY4 17
+#define USERMFDT_OVERLAY5 18
+#define USERMFDT_OVERLAY6 19
+#define USERMFDT_FMS1 20 // FMS page lines 1-5: every FMS page with dynamic text, both FMS screens
+#define USERMFDT_FMS2 21
+#define USERMFDT_FMS3 22
+#define USERMFDT_FMS4 23
+#define USERMFDT_FMS5 24
+#define USERMFDT_JVMFHEAD 30 // JVMF sender / recipient, or title
+#define USERMFDT_JVMF1 31 // JVMF message lines 1-10
+#define USERMFDT_JVMF2 32
+#define USERMFDT_JVMF3 33
+#define USERMFDT_JVMF4 34
+#define USERMFDT_JVMF5 35
+#define USERMFDT_JVMF6 36
+#define USERMFDT_JVMF7 37
+#define USERMFDT_JVMF8 38
+#define USERMFDT_JVMF9 39 // also the JVMF position label on the ND
+#define USERMFDT_JVMF10 40
+#define USERMFDT_JVMFREPLY 41 // JVMF last reply
+#define USERMFDT_JVMFCOUNT 42 // JVMF "message n/N" - written by fnc_drawJVMF, no page draws it
+#define USERMFDT_HOOK1 45 // TAC map hook info, lines 1-4
+#define USERMFDT_HOOK2 46
+#define USERMFDT_HOOK3 47
+#define USERMFDT_HOOK4 48
+#define USERMFDT_CCFS 49 // CCFS game announcement / room number
+// Shared: the IVHMS page (fnc_ivhms) borrows these while it is up
+#define USERMFDT_IVHMS_FRAMEWORK USERMFDT_CAS2
+#define USERMFDT_IVHMS_AIRCRAFT USERMFDT_CAS3
+#define USERMFDT_IVHMS_VEHICLE USERMFDT_CAS4
+#define USERMFDT_IVHMS_DATE USERMFDT_CAS5
+#define USERMFDT_IVHMS_MODULES1 USERMFDT_CAS6
+#define USERMFDT_IVHMS_MODULES2 USERMFDT_CAS7
+#define USERMFDT_IVHMS_MODULES3 USERMFDT_WPNAME
+#define USERMFDT_IVHMS_CONFIG USERMFDT_WIND
+#define USERMFDT_IVHMS_ACELABEL 13 // written by fnc_ivhms, no page draws it
+#define USERMFDT_IVHMS_CBALABEL USERMFDT_OVERLAY2 // written by fnc_ivhms; the IVHMS page does not draw it
+#define USERMFDT_IVHMS_MODS1 USERMFDT_JVMF8
+#define USERMFDT_IVHMS_MODS2 USERMFDT_JVMF9
+#define USERMFDT_IVHMS_MODS3 USERMFDT_JVMF10
+#define USERMFDT_IVHMS_GAME USERMFDT_HOOK1
+#define USERMFDT_IVHMS_BUILD USERMFDT_HOOK2
+#define USERMFDT_IVHMS_OS USERMFDT_HOOK3
+#define USERMFDT_IVHMS_ACEVER USERMFDT_HOOK4
+#define USERMFDT_IVHMS_CBAVER USERMFDT_CCFS
+
 #define USERNNN(index) user##index
 #define USER_EQ(index,val) QUOTE(USERNNN(index) == val)
 #define USER_LT(index,val) QUOTE(USERNNN(index) < val)

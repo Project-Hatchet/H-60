@@ -36,7 +36,7 @@ if (_currentTof > -1) then {
 	};
 };
 if (!(_vehicle getVariable ["hct_h60_flir_stowed", true])) then {
-	_vehicle setUserMFDText [10, _outputString];
+	_vehicle setUserMFDText [USERMFDT_FLIRTAPE, _outputString];
 };
 
 if (!local _vehicle) exitWith {};

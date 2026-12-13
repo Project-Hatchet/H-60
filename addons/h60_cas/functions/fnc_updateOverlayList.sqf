@@ -9,12 +9,12 @@ if (_hide) exitWith {
 if (count hct_h60_cas_cautionsLog == 0) exitWith {
   _vehicle setUserMFDValue [USERMFDV_CAS, 0];
 };
-for "_i" from 14 to 19 do {
+for "_i" from USERMFDT_OVERLAY1 to USERMFDT_OVERLAY6 do {
 	_vehicle setUserMFDText [_i, ""];
 };
 {
 	if (_forEachIndex > 5) exitWith {};
-	_vehicle setUserMFDText [14 + _forEachIndex, _x];
+	_vehicle setUserMFDText [USERMFDT_OVERLAY1 + _forEachIndex, _x];
 } forEach hct_h60_cas_cautionsLog;
 if (_canOpen || (getUserMFDValue _vehicle select USERMFDV_CAS) isNotEqualTo 0) then {
   _vehicle setUserMFDValue [USERMFDV_CAS, 1 + hct_h60_cas_cautionsUnacked];

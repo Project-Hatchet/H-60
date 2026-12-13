@@ -58,7 +58,7 @@ private _message = hct_jvmf_messages # hct_jvmf_selected_idx;
 _message params ["_ID", "_sender", "_recipient", "_type", "_text", "_data", "_replies"];
 
 _vehicle setUserMFDValue [USERMFDV_JVMFTYPE, _type];
-[_vehicle, 30, _sender + "/" + _recipient] call hct_h60_mfd_fnc_setUserText;
+[_vehicle, USERMFDT_JVMFHEAD, _sender + "/" + _recipient] call hct_h60_mfd_fnc_setUserText;
 switch (_type) do {
     case 0: {
         {
@@ -78,13 +78,13 @@ switch (_type) do {
     };
 };
 {
-    [_vehicle, 31 + _foreachIndex, _x] call hct_h60_mfd_fnc_setUserText;
+    [_vehicle, USERMFDT_JVMF1 + _foreachIndex, _x] call hct_h60_mfd_fnc_setUserText;
 } forEach _strings;
 
 if (count _replies > 0) then {
     private _lastReply = _replies select -1;
-    [_vehicle, 41, [_lastReply # 0, _lastReply # 1, _lastReply # 2] joinString " "] call hct_h60_mfd_fnc_setUserText;
+    [_vehicle, USERMFDT_JVMFREPLY, [_lastReply # 0, _lastReply # 1, _lastReply # 2] joinString " "] call hct_h60_mfd_fnc_setUserText;
 };
 
 private _messageCount = count hct_jvmf_messages;
-[_vehicle, 42, format["%1/%2", hct_jvmf_selected_idx + 1, count hct_jvmf_messages]] call hct_h60_mfd_fnc_setUserText;
+[_vehicle, USERMFDT_JVMFCOUNT, format["%1/%2", hct_jvmf_selected_idx + 1, count hct_jvmf_messages]] call hct_h60_mfd_fnc_setUserText;

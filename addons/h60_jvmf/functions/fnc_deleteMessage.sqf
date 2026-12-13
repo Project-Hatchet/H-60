@@ -1,3 +1,4 @@
+#include "\z\vtx\addons\uh60_jvmf\script_component.hpp"
 /*
  * hct_h60_jvmf_fnc_deleteMessage
  *
@@ -32,6 +33,6 @@ if (count hct_jvmf_messages > 0) exitWith {
 	[_vehicle] call hct_h60_jvmf_fnc_drawJVMF;
 };
 
-for "_i" from 30 to 42 do {
+for "_i" from USERMFDT_JVMFHEAD to USERMFDT_JVMFCOUNT do {
 	[_vehicle, _i, ""] call hct_h60_mfd_fnc_setUserText;
 };

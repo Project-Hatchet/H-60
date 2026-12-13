@@ -11,7 +11,7 @@ params ["_vehicle"];
 
 _vehicle setUserMFDValue [USERMFDV_FMS1PAGE, 0];
 _vehicle setUserMFDValue [USERMFDV_FMS2PAGE, 0];
-_vehicle setUserMFDText [8, "--:--:--"];
+_vehicle setUserMFDText [USERMFDT_WPTOF, "--:--:--"];
 
 fms_locations_page_index = 0;
 fms_locations_page_open = false;

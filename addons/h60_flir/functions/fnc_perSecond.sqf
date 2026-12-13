@@ -18,14 +18,14 @@ if (hct_h60_flir_setting_animateTurret && {local _vehicle}) then {
 if (_vehicle getVariable ["hct_h60_flir_stowed", true]) then {
   private _bootTime = _vehicle getVariable ["hct_h60_flir_boot_time", -1];
   if (_bootTime == -1) then {
-    _vehicle setUserMFDText [10, "PRESS DEPLOY TO PREPARE FLIR PAYLOAD"];
+    _vehicle setUserMFDText [USERMFDT_FLIRTAPE, "PRESS DEPLOY TO PREPARE FLIR PAYLOAD"];
   } else {
     if (cba_missionTime < _bootTime + 20) then {
       // must be cba_missionTime (and not 'time') to match
       // _vehicle setVariable ["hct_h60_flir_boot_time", _vehicle getvariable ["hct_h60_flir_boot_time",cba_missionTime], true];
       // in \addons\uh60_flir\functions\fnc_interaction.sqf
       private _timeRemaining = (_bootTime + 20) - cba_missionTime;
-      _vehicle setUserMFDText [10, format["PREPARING PAYLOAD %1", floor _timeRemaining]];
+      _vehicle setUserMFDText [USERMFDT_FLIRTAPE, format["PREPARING PAYLOAD %1", floor _timeRemaining]];
     } else {
       if (player == driver _vehicle || {isNull (driver _vehicle)}) then {
         _vehicle setVariable ["hct_h60_flir_stowed", false, true];
