@@ -1,3 +1,4 @@
+#include "\z\vtx\addons\uh60_cas\script_component.hpp"
 /*
  * hct_h60_cas_fnc_updateAdvisories
  *
@@ -14,7 +15,7 @@ params ["_vehicle"];
     };
 
 //HeliSim on-ground, from the owner (USERMFDV_ONGROUND 105)
-ADVISORY("WOW",(((getUserMFDValue (_this # 0)) # 105) > 0.5))
+ADVISORY("WOW",(((getUserMFDValue (_this # 0)) # USERMFDV_ONGROUND) > 0.5))
 
 // Written out - the comma in getVariable's default would split the macro arguments
 if (_vehicle getVariable ["bmkhs_apuOn", false]) then {

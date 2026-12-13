@@ -1,3 +1,4 @@
+#include "\z\vtx\addons\uh60_jvmf\script_component.hpp"
 /*
  * hct_h60_jvmf_fnc_drawJVMF
  *
@@ -8,7 +9,7 @@ params ["_vehicle"];
 
 //Do not draw JVMF is there are no JVMF Messages
 if (count hct_jvmf_messages == 0) exitWith {
-    _vehicle setUserMFDValue [16, -1];  //-1 sets as empty
+    _vehicle setUserMFDValue [USERMFDV_JVMFTYPE, -1];  //-1 sets as empty
 };
 
 private _fixString = {
@@ -56,7 +57,7 @@ hct_jvmf_selected_idx = (hct_jvmf_selected_idx max 0) min (count hct_jvmf_messag
 private _message = hct_jvmf_messages # hct_jvmf_selected_idx;
 _message params ["_ID", "_sender", "_recipient", "_type", "_text", "_data", "_replies"];
 
-_vehicle setUserMFDValue [16, _type];
+_vehicle setUserMFDValue [USERMFDV_JVMFTYPE, _type];
 [_vehicle, 30, _sender + "/" + _recipient] call hct_h60_mfd_fnc_setUserText;
 switch (_type) do {
     case 0: {

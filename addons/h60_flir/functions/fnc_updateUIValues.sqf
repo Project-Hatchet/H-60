@@ -1,3 +1,4 @@
+#include "\z\vtx\addons\uh60_flir\script_component.hpp"
 /*
  * hct_h60_flir_fnc_updateUIValues
  *
@@ -30,8 +31,8 @@ if (hct_h60_flir_isInScriptedCamera && {!isNil "hct_h60_flir_camera"}) then {
 	(_controlsGroup controlsGroupCtrl 158) ctrlSetText (if (isLaserOn _vehicle) then [{"LRF ARMED"}, {""}]); // LSR
 
 	(_controlsGroup controlsGroupCtrl 171) ctrlSetText (mapGridPosition _vehicle); // spd
-	(_controlsGroup controlsGroupCtrl 188) ctrlSetText str round (((getUserMFDValue _vehicle) # 103) * MPS_TO_KNOTS); // spd - HeliSim ground speed, kt (USERMFDV_GS)
-	(_controlsGroup controlsGroupCtrl 189) ctrlSetText str round (((getUserMFDValue _vehicle) # 101) * METERS_TO_FEET); // pos - HeliSim radar altitude, ft (USERMFDV_RADALT)
+	(_controlsGroup controlsGroupCtrl 188) ctrlSetText str round (((getUserMFDValue _vehicle) # USERMFDV_GS) * MPS_TO_KNOTS); // spd - HeliSim ground speed, kt (USERMFDV_GS)
+	(_controlsGroup controlsGroupCtrl 189) ctrlSetText str round (((getUserMFDValue _vehicle) # USERMFDV_RADALT) * METERS_TO_FEET); // pos - HeliSim radar altitude, ft (USERMFDV_RADALT)
 
 	private _target = screenToWorld [0.5, 0.5];
 	(_controlsGroup controlsGroupCtrl 172) ctrlSetText (mapGridPosition _target); // tpos

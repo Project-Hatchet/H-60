@@ -43,10 +43,10 @@ if (local _vehicle && {(_vehicle getVariable ["bmkhs_fdWaypoint", []]) isNotEqua
 };
 
 private _waypointDirection = (_center getDir _position) - _rotation;
-_vehicle setUserMFDValue [0, (_vehicle getDir _position)];
+_vehicle setUserMFDValue [USERMFDV_WAYPOINTDIRECTION, (_vehicle getDir _position)];
 // distance from the aircraft (fnc_perFrame used to overwrite this same frame with
 // the aircraft distance after it was written as the map-centre distance)
-_vehicle setUserMFDValue [1, _vehicle distance2D _position];
+_vehicle setUserMFDValue [USERMFDV_WAYPOINTDISTANCE, _vehicle distance2D _position];
 
 private _zoomLevel = _vehicle getVariable ["MAP_ZoomMult", 1];
 private ["_waypointPosition"];
@@ -114,7 +114,7 @@ if (hct_h60_fms_renderWaypointsOnTAC) then {
 
 private _tofStr = "";
 //HeliSim ground speed, m/s (USERMFDV_GS)
-private _speedMS = (getUserMFDValue _vehicle) # 103;
+private _speedMS = (getUserMFDValue _vehicle) # USERMFDV_GS;
 if (_speedMS > 0.56) then {
   private _tofSecondsTotal = (_position distance _vehicle) / _speedMS;
   _tofStr = [_tofSecondsTotal] call CBA_fnc_formatElapsedTime;

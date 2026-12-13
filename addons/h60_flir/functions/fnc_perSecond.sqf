@@ -1,3 +1,4 @@
+#include "\z\vtx\addons\uh60_flir\script_component.hpp"
 /*
  * hct_h60_flir_fnc_perSecond
  *
@@ -33,7 +34,7 @@ if (_vehicle getVariable ["hct_h60_flir_stowed", true]) then {
         if ((getUserMFDValue _vehicle) # _x > 5 - 0.99 && (getUserMFDValue _vehicle) # _x < 5 + 0.99) exitWith {
           [_vehicle, _x, 5, true] call hct_h60_mfd_fnc_switchPage;
         };
-      } forEach [23, 24, 25, 26];
+      } forEach [USERMFDV_MFD1PAGE, USERMFDV_MFD2PAGE, USERMFDV_MFD3PAGE, USERMFDV_MFD4PAGE];
     };
   };
 };

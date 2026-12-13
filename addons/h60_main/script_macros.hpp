@@ -41,13 +41,22 @@ class name { \
 #define IS_EITHER_PILOT IS_IN_H60; \
 if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEqualTo [0]}) exitWith {false}
 
-// User MFD Values
+// User MFD Values: the one list of number boxes (setUserMFDValue / userN in MFD config).
+// Every index is claimed here and nowhere else; scripts and config use these names, never
+// the bare number. mfdMaxUserValues (h60_anvishud) is the size of the row.
+// A name that other macros alias (the page indexes) keeps its comment on the line above:
+// a trailing comment leaves a space in the value, and that space ends up in MFD conditions.
 #define USERMFDV_WAYPOINTDIRECTION 0 // Waypoint Direction DTK
 #define USERMFDV_WAYPOINTDISTANCE 1 // Waypoint Distance 2D
 #define USERMFDV_WAYPOINT1X 2 // Waypoint 1 X
 #define USERMFDV_WAYPOINT1Y 3 // Waypoint 1 Y
 #define USERMFDV_WAYPOINT2X 4 // Waypoint 2 X
 #define USERMFDV_WAYPOINT2Y 5 // Waypoint 2 Y
+// Shared: the CCFS game draws with the first two waypoint pairs while its page is up
+#define USERMFDV_CCFS_PADDLE0 USERMFDV_WAYPOINT1X
+#define USERMFDV_CCFS_PADDLE1 USERMFDV_WAYPOINT1Y
+#define USERMFDV_CCFS_BALLX USERMFDV_WAYPOINT2X
+#define USERMFDV_CCFS_BALLY USERMFDV_WAYPOINT2Y
 #define USERMFDV_WAYPOINT3X 6 // Waypoint 3 X
 #define USERMFDV_WAYPOINT3Y 7 // Waypoint 3 Y
 #define USERMFDV_WAYPOINT4X 8 // Waypoint 4 X
@@ -58,23 +67,30 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 #define USERMFDV_FDALTP 13 // Flight Director Altitude Pressure
 #define USERMFDV_FDALT 14 // Flight Director Altitude
 #define USERMFDV_ANVISHUDMODE 15 // ANVIS HUD Mode
-#define USERMFDV_JVMFTYPE 16 // JVMF Type
+// JVMF Type
+#define USERMFDV_JVMFTYPE 16
 #define USERMFDV_ROTORRPM 17 // Rotor RPM UNUSED
 #define USERMFDV_TACCENTERMODE 18 // TAC Center Mode
 #define USERMFDV_ENG1NG 19 // Engine 1 NG
 #define USERMFDV_ENG1NP 20 // Engine 1 NP
 #define USERMFDV_ENG1TGT 21 // Engine 1 TGT
 #define USERMFDV_ENG1TQ 22 // Engine 1 TQ
-#define USERMFDV_MFD1PAGE 23 // MFD 1 Page Index
-#define USERMFDV_MFD2PAGE 24 // MFD 2 Page Index
-#define USERMFDV_MFD3PAGE 25 // MFD 3 Page Index
-#define USERMFDV_MFD4PAGE 26 // MFD 4 Page Index
+// MFD 1 Page Index
+#define USERMFDV_MFD1PAGE 23
+// MFD 2 Page Index
+#define USERMFDV_MFD2PAGE 24
+// MFD 3 Page Index
+#define USERMFDV_MFD3PAGE 25
+// MFD 4 Page Index
+#define USERMFDV_MFD4PAGE 26
 #define USERMFDV_TACSHIPX 27 // TAC Ship X
 #define USERMFDV_TACSHIPY 28 // TAC Ship Y
 #define USERMFDV_TACCURSORX 29 // TAC Cursor X
 #define USERMFDV_TACCURSORY 30 // TAC Cursor Y
-#define USERMFDV_FMS1PAGE 31 // FMS 1 Page Index
-#define USERMFDV_FMS2PAGE 32 // FMS 2 Page Index
+// FMS 1 Page Index
+#define USERMFDV_FMS1PAGE 31
+// FMS 2 Page Index
+#define USERMFDV_FMS2PAGE 32
 #define USERMFDV_WAYPOINT5X 33 // Waypoint 5 X
 #define USERMFDV_WAYPOINT5Y 34 // Waypoint 5 Y
 #define USERMFDV_WAYPOINT6X 35 // Waypoint 6 X

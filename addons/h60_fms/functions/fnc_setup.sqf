@@ -1,3 +1,4 @@
+#include "\z\vtx\addons\uh60_fms\script_component.hpp"
 /*
  * hct_h60_fms_fnc_setup
  *
@@ -8,8 +9,8 @@
 
 params ["_vehicle"];
 
-_vehicle setUserMFDValue [31, 0];
-_vehicle setUserMFDValue [32, 0];
+_vehicle setUserMFDValue [USERMFDV_FMS1PAGE, 0];
+_vehicle setUserMFDValue [USERMFDV_FMS2PAGE, 0];
 _vehicle setUserMFDText [8, "--:--:--"];
 
 fms_locations_page_index = 0;

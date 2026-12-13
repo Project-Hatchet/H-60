@@ -96,8 +96,8 @@ if (local _vehicle) then {
 	};
 };
 
-_vehicle setUserMFDValue [29, hct_h60_mfd_tac_cursorPos # 0];
-_vehicle setUserMFDValue [30, hct_h60_mfd_tac_cursorPos # 1];
+_vehicle setUserMFDValue [USERMFDV_TACCURSORX, hct_h60_mfd_tac_cursorPos # 0];
+_vehicle setUserMFDValue [USERMFDV_TACCURSORY, hct_h60_mfd_tac_cursorPos # 1];
 
 
 

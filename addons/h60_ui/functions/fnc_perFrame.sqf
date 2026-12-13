@@ -1,3 +1,4 @@
+#include "\z\vtx\addons\uh60_ui\script_component.hpp"
 /*
  * hct_h60_ui_fnc_perFrame
  *
@@ -40,7 +41,7 @@ if (hct_h60_ui_helpEnabled) then {
     };
 };
 
-if ((getUserMFDValue _vehicle # 15) <= -1) exitWith {
+if ((getUserMFDValue _vehicle # USERMFDV_ANVISHUDMODE) <= -1) exitWith {
     CTRL(4001123) ctrlSetText "";
     CTRL(4001123) ctrlCommit 0;
 };
