@@ -15,6 +15,9 @@ h60_config          the common base: hct_H60_base, crew, shared turrets/parts/an
    │                and texture sources, shared weapons, MASS_* (script_mass.hpp),
    │                variant scaffolds (config/variantExterns.hpp, variantBaseInherit.hpp)
    │
+h60_hatchet         the cockpit: every Hatchet interaction point of the base aircraft (pilot
+   │                seats and cabin), calling the systems' functions by name
+   │
 systems             h60_mfd, h60_fms, h60_flir, h60_weapons, h60_cas, h60_misc,
    │                h60_ground, h60_hoist, h60_doorguns, h60_anvishud, h60_jvmf, h60_ui,
    │                h60_sounds, h60_ace_viv, h60_stretcher
@@ -70,6 +73,19 @@ for the airframes.
 2. **Systems extend the base, not variants.** Re-open `hct_H60_base` with
    `class X: X` and forward-declare inner classes. Never re-open a populated container
    without them.
+   **The cockpit is one addon.** `h60_hatchet` holds every Hatchet interaction point of
+   the base aircraft, whole: where it is, how it animates, its label and sound, and the
+   function it calls. It is the AH-64D's `fza_ah64_hatchet` shape. `h60_config` declares
+   the seats (`hct_driver`, `hct_copilot`, `hct_cargo`) and their modules and names no
+   function except its own and `h60_main`'s; the `base-layering` check enforces that.
+   A new switch goes in `h60_hatchet/components/`, calling the owning system's function
+   by name (a run-time call, no load edge). An addon that adds its own points to these
+   lists (`h60_mfd`, `h60_cas`, `h60_fms`, `h60_anvishud`, `h60_misc`) requires
+   `hct_h60_hatchet`, so the cockpit's points stay first in the list; the edges between
+   those addons pin the order they add theirs in (fms, mfd, anvishud, cas). One recorded
+   exception: the two Eden attribute expressions that call `h60_misc` stay in the base.
+   Re-opening the base's `Attributes` class from another addon changed its parent in
+   game and dropped the attribute ACE adds to it.
 3. **No variant names in SQF.** Ask a trait instead:
    `HAS_TRAIT(_vehicle,"irLaser")` or `[_vehicle, "irLaser"] call hct_h60_main_fnc_getTrait`.
    For class-wide ACE actions or CBA class event handlers, register on

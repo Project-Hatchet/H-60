@@ -1,3 +1,4 @@
+// Help mode: points that only show while Help is on.
 class help {
     condition = "hct_h60_ui_helpEnabled";
     class b_hidePlayer {

@@ -7,7 +7,10 @@ class CfgPatches {
         units[] = {};
         weapons[] = {};
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"hct_UH60", "hct_h60_config"};
+        // hct_h60_hatchet: we add points to the interaction lists it declares. The edge after
+        // it pins the order the systems add theirs in (fms, mfd, anvishud, cas) - the order
+        // the game gave them before h60_hatchet existed. The first matching point wins.
+        requiredAddons[] = {"hct_UH60", "hct_h60_config", "hct_h60_hatchet", "hct_h60_mfd"};
         author = "";
         authors[] = {""};
         VERSION_CONFIG;
