@@ -20,9 +20,6 @@ SET_DEFAULT("hct_cas_queue",0)
 private _oldEH = _vehicle getVariable ["hct_h60_cas_hitEH", -1];
 if (_oldEH != -1) then { _vehicle removeEventHandler ["Hit", _oldEH]; };
 _vehicle setVariable ["hct_h60_cas_hitEH", _vehicle addEventHandler ["Hit", hct_h60_cas_fnc_updateCautions]];
-hct_h60_cas_cautionsLog = [];
-hct_h60_cas_cautionsUnacked = 0;
-hct_h60_cas_firstAdvisory = 0;
 // Start from what the aircraft's owner published: as its owner (fnc_updateCautions) and on
 // the displays (fnc_syncCautions, below)
 _vehicle setVariable ["hct_h60_cas_authority", false];

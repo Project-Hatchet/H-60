@@ -37,3 +37,7 @@ private _values = getUserMFDValue _vehicle;
 ];
 
 [_vehicle] call hct_h60_cas_fnc_updateAdvisories;
+
+// The CAS window shares its text with the IVHMS page, and other modules zero its values on
+// their own setup: put right whatever they left
+[_vehicle] call hct_h60_cas_fnc_updateOverlayList;

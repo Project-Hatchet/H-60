@@ -2,8 +2,6 @@
 
 ADDON = false;
 
-hct_h60_cas_cautionsUnacked = 0;
-
 #include "XEH_PREP.hpp"
 
 // The aircraft's owner published new cautions (fnc_publishCautions): sent to the players aboard

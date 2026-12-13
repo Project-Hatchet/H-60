@@ -24,14 +24,6 @@ private _unackedBefore = {(_x # 0) == 2} count (_shown # 1);
 private _unacked       = {(_x # 0) == 2} count _cautions;
 private _hasNew        = (_cautions findIf {(_x # 0) == 2 && {!([_x # 2, _x # 1] in _before)}}) > -1;
 
-// The pop-up's list: the cautions, newest first, ahead of what fnc_registerCautionAdvisory put there
-if (isNil "hct_h60_cas_cautionsLog") then { hct_h60_cas_cautionsLog = [] };
-private _newestFirst = _cautions apply {[_x # 1, _x # 2]};   // [sequence, text]
-_newestFirst sort false;
-hct_h60_cas_cautionsLog = (_newestFirst apply {_x # 1}) + (hct_h60_cas_cautionsLog - ((_shown # 1) apply {_x # 2}));
-hct_h60_cas_firstAdvisory   = count _cautions;
-hct_h60_cas_cautionsUnacked = _unacked;
-
 if (_hasNew) then {
     // The newest cautions are on the first page of the overflow box
     (_vehicle getVariable ["hct_h60_cas_pages", [0, 0]]) set [1, 0];
