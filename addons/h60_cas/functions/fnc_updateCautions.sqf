@@ -3,13 +3,14 @@
  * hct_h60_cas_fnc_updateCautions
  *
  * Works out which cautions are active, from HeliSim and the aircraft's damage, on the
- * aircraft's owner. The EICAS boxes are drawn from the result by fnc_drawBoxes.
+ * aircraft's owner - HeliSim's state is complete only there. The result is published on the
+ * aircraft (fnc_publishCautions) and every crew machine shows it (fnc_syncCautions).
  *
  * params (array)[(object) vehicle]
  */
 
 params ["_vehicle"];
-if (!local _vehicle || missionNamespace getVariable ["hct_h60_mfd_eicas_testing", false]) exitWith {};
+if (!local _vehicle) exitWith {};
 
 // Which box each caution belongs to, from the box assignment chart Riverman supplied
 // (2026-12-13): generators and hydraulic pumps in the upper boxes by side; engine 1, its
@@ -44,48 +45,42 @@ if (isNil "hct_h60_cas_cautionBoxes") then {
 };
 
 // This aircraft's cautions, by text: [state, sequence, text, box, time]. State 2 is
-// unacknowledged, 1 acknowledged (fnc_setMasterCaution), 0 not active. The sequence orders
-// them by arrival; the time is when it came on, for the two seconds before it can be
+// unacknowledged, 1 acknowledged (fnc_ackCautions), 0 not active. The sequence orders them
+// by arrival; the time is when it came on, for the two seconds before it can be
 // acknowledged.
+//
+// They are this machine's while it owns the aircraft. On taking the aircraft over - a new
+// pilot, or the same one getting back in - they start from what the last owner published, so
+// an acknowledged caution stays acknowledged.
 private _cautions = _vehicle getVariable "hct_h60_cas_cautions";
-if (isNil "_cautions") then {
+if (isNil "_cautions" || {!(_vehicle getVariable ["hct_h60_cas_authority", false])}) then {
     _cautions = createHashMap;
+    private _sequence = missionNamespace getVariable ["hct_h60_cas_sequence", 0];
+    {
+        _cautions set [_x # 2, +_x];
+        _sequence = _sequence max (_x # 1);
+    } forEach ((_vehicle getVariable ["hct_h60_cas_published", [0, [], []]]) # 1);
+    hct_h60_cas_sequence = _sequence;
     _vehicle setVariable ["hct_h60_cas_cautions", _cautions];
+    _vehicle setVariable ["hct_h60_cas_authority", true];
 };
-private _changed = false;
 
 private _setCaution = {
     params ["_text", "_enable"];
     private _entry = _cautions getOrDefault [_text, [0, 0, _text, hct_h60_cas_cautionBoxes getOrDefault [_text, "LR"], 0], true];
     if (_enable isEqualTo ((_entry # 0) > 0)) exitWith {};
-    _changed = true;
     if (_enable) then {
         hct_h60_cas_sequence = (missionNamespace getVariable ["hct_h60_cas_sequence", 0]) + 1;
         _entry set [0, 2];
         _entry set [1, hct_h60_cas_sequence];
         _entry set [4, CBA_missionTime];
-        // The newest cautions are on the first page
-        (_vehicle getVariable ["hct_h60_cas_pages", [0, 0]]) set [1, 0];
-        [_vehicle] call hct_h60_cas_fnc_setMasterCaution;
-        hct_h60_cas_cautionsUnacked = hct_h60_cas_cautionsUnacked + 1;
-        hct_h60_cas_firstAdvisory = hct_h60_cas_firstAdvisory + 1;
-        hct_h60_cas_cautionsLog = [_text] + hct_h60_cas_cautionsLog;
     } else {
         _entry set [0, 0];
-        private _logIndex = hct_h60_cas_cautionsLog find _text;
-        if (_logIndex > -1) then { hct_h60_cas_cautionsLog deleteAt _logIndex };
-        hct_h60_cas_firstAdvisory = (hct_h60_cas_firstAdvisory - 1) max 0;
-        hct_h60_cas_cautionsUnacked = hct_h60_cas_cautionsUnacked min (count hct_h60_cas_cautionsLog);
     };
-    [_vehicle, _enable] call hct_h60_cas_fnc_updateOverlayList;
 };
 
-// A failure other MFD pages read, in its own slot
-private _setFlag = {
-    params ["_slot", "_on"];
-    private _value = parseNumber _on;
-    if (((getUserMFDValue _vehicle) # _slot) != _value) then { _vehicle setUserMFDValue [_slot, _value] };
-};
+// The advisories only the owner can work out; they travel with the cautions
+private _ownerAdvisories = [];
 
 private _dmg = {[_vehicle, _this] call bmkhs_fnc_damageGet};
 
@@ -100,7 +95,7 @@ private _stg1Fail  = _pump1Fail && {!_backupOn};
 private _stg2Fail  = _pump2Fail && {!_backupOn};
 
 // T/R SERVO 2 ON only counts a pump that should be turning: the accessory drive up, or in flight
-//HeliSim on-ground, from the owner - this runs on every crew machine
+//HeliSim on-ground
 private _hydExpected = ((getUserMFDValue _vehicle) # USERMFDV_ONGROUND) < 0.5 || {([_vehicle, "ACCESSORY_DRIVE"] call bmkhs_fnc_systemCircuit) >= 0.85};
 private _priLow  = _hydExpected && {(_vehicle getVariable ["bmkhs_priHydPsi", 0]) < 1260};
 
@@ -139,9 +134,7 @@ private _tailDrive = selectMax (["intermediateGearbox", "tailRotorGearbox", "tai
 ["T/R QUAD FAIL", _tailDrive >= 0.85] call _setCaution;
 
 if (_priLow && {(_vehicle getVariable ["bmkhs_utilLevel_pct", 0]) >= 0.1}) then {
-    [_vehicle, "T/R SERVO 2 ON", {}, false, false] call hct_h60_cas_fnc_registerCautionAdvisory;
-} else {
-    [_vehicle, "T/R SERVO 2 ON"] call hct_h60_cas_fnc_removeCautionAdvisory;
+    _ownerAdvisories pushBack "T/R SERVO 2 ON";
 };
 
 // APU
@@ -155,9 +148,7 @@ private _apuFail = ("apu" call _dmg) > 0.85
 private _stabDmg = "stabilator" call _dmg;
 ["STAB MANUAL MODE", _stabDmg >= 0.85] call _setCaution;
 if (_stabDmg >= 0.5 && {_stabDmg < 0.85}) then {
-    [_vehicle, "STAB DEGRADED", {}, false, false] call hct_h60_cas_fnc_registerCautionAdvisory;
-} else {
-    [_vehicle, "STAB DEGRADED"] call hct_h60_cas_fnc_removeCautionAdvisory;
+    _ownerAdvisories pushBack "STAB DEGRADED";
 };
 
 // STARTER
@@ -168,13 +159,8 @@ if (_stabDmg >= 0.5 && {_stabDmg < 0.85}) then {
 // STBY INST
 ["STBY INST NOT ARMD", (_vehicle getVariable ["bmkhs_stbyInstIdx", 0]) != 1] call _setCaution;
 
-// Mission equipment - no HeliSim system. A failed FLIR has no caution: its page shows it
-private _cmwsFail = (_vehicle getHitPointDamage "hitRWR") > 0.5;
-["CMWS FAIL", _cmwsFail] call _setCaution;
-[USERMFDV_CMWSFAIL, _cmwsFail] call _setFlag;
-[USERMFDV_FLIRFAIL, (_vehicle getHitPointDamage "FlirHit") > 0.5] call _setFlag;
-// The stations have no caution: only their red crosses on the FLIR weapons page
-[USERMFDV_STNHANGL, (_vehicle getHitPointDamage "WingStoreL") > 0.3] call _setFlag;
-[USERMFDV_STNHANGR, (_vehicle getHitPointDamage "WingStoreR") > 0.7] call _setFlag;
+// Mission equipment - no HeliSim system
+["CMWS FAIL", (_vehicle getHitPointDamage "hitRWR") > 0.5] call _setCaution;
 
-if (_changed) then { [_vehicle] call hct_h60_cas_fnc_drawBoxes };
+_vehicle setVariable ["hct_h60_cas_ownerAdvisories", _ownerAdvisories];
+[_vehicle] call hct_h60_cas_fnc_publishCautions;
