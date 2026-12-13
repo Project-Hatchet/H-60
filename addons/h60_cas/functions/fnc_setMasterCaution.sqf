@@ -6,9 +6,10 @@
 
 params ["_vehicle", ["_on", true], ["_reset", false]];
 
-//Every EICAS caution line - L20-L22 sit below the L00-R25 run
-private _lines = [USERMFDV_L20, USERMFDV_L21, USERMFDV_L22];
-for "_i" from USERMFDV_L00 to USERMFDV_R25 do {_lines pushBack _i};
+//Every EICAS caution line - L20 and L21 sit below the L00-R25 run, and the right station's
+//hang box sits inside it
+private _lines = [USERMFDV_L20, USERMFDV_L21];
+for "_i" from USERMFDV_L00 to USERMFDV_R25 do { if (_i != USERMFDV_STNHANGR) then {_lines pushBack _i} };
 
 // if we're enabling it then do this
 if (_on) exitWith {

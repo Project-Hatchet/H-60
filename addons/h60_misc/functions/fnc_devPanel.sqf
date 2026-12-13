@@ -96,6 +96,9 @@ _left append [
     format ["   pump %1  fuel %2  acc OK %3",
         [["bmkhs_fuelPumpOn", false] call _get] call _yn, [["bmkhs_apuFuelAvail", false] call _get] call _yn,
         [["bmkhs_accHydPsiStartOk", false] call _get] call _yn],
+    format ["   acc %1 psi  backup pump %2 psi  on %3",
+        round (["bmkhs_accHydPsi", 0] call _get), round (["bmkhs_backupHydPsi", 0] call _get),
+        [["bmkhs_backupPumpOn", false] call _get] call _yn],
     format ["FUEL SYS 1 %1  2 %2",
         _fuelSys param [["bmkhs_eng1FuelSysIdx", 0] call _get, "?"], _fuelSys param [["bmkhs_eng2FuelSysIdx", 0] call _get, "?"]]
 ];
