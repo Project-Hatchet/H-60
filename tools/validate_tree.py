@@ -23,6 +23,9 @@ Checks
                    strings), no ';' after #include
   changelog-fragments
                    every changelog/*.md fragment is bullets only (tools/changelog.py)
+  base-layering    the base (h60_config, uh60) names no function of a system addon:
+                   only its own and h60_main's. A system adds what a switch does from
+                   its own addon (docs/ARCHITECTURE.md, rule 2)
   core-names       every bmkhs_* name used in addons/ exists in HeliSim Core: it is in
                    tools/core_names.txt (generated from Core by tools/core_names.py) or
                    is built from a control, component or tank h60_helisim declares.
@@ -282,6 +285,28 @@ def check_variant_layering():
     return fails
 
 
+BASE_ADDONS = ("h60_config", "uh60")
+BASE_MAY_CALL = ("config", "main")
+# Two Eden attribute expressions stay in the base. Moving them means re-opening the base's
+# Attributes class from h60_misc, and in game that changed its parent and dropped the
+# attribute ACE adds to it (in-game dump, 2026-12-12). They are run-time calls.
+BASE_EXCEPTIONS = {"hct_h60_misc_fnc_setDoorNumbers", "hct_h60_misc_fnc_fold"}
+PACK_FNC_RE = re.compile(r"\bhct_h60_([a-z0-9_]+?)_fnc_\w+")
+
+
+def check_base_layering():
+    fails = []
+    for path in source_files():
+        rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
+        if rel.split("/")[1] not in BASE_ADDONS:
+            continue
+        text = strip_comments(read(path).decode("utf-8", "replace"))
+        for m in PACK_FNC_RE.finditer(text):
+            if m.group(1) not in BASE_MAY_CALL and m.group(0) not in BASE_EXCEPTIONS:
+                fails.append(f"{rel}: the base names {m.group(0)} - add it from h60_{m.group(1)} instead")
+    return fails
+
+
 CORE_NAMES_FILE = os.path.join(ROOT, "tools", "core_names.txt")
 CORE_TOKEN_RE = re.compile(r"bmkhs_[A-Za-z0-9_]+")
 INCLUDE_LINE_RE = re.compile(r'^\s*#include\s+"[^"]*"', re.M)
@@ -422,6 +447,7 @@ CHECKS = [
     ("addon-layout", check_addon_layout),
     ("hemtt-portable", check_hemtt_portable),
     ("variant-layering", check_variant_layering),
+    ("base-layering", check_base_layering),
     ("core-names", check_core_names),
     ("changelog-fragments", changelog_fragments.lint_errors),
 ]

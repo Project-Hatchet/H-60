@@ -7,7 +7,7 @@ class CfgPatches {
         units[] = {};
         weapons[] = {};
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"hct_UH60", "hct_h60_config"};
+        requiredAddons[] = {"hct_UH60", "hct_h60_config", "hct_h60_hatchet"};
         author = "";
         authors[] = {""};
         VERSION_CONFIG;

@@ -1,6 +1,6 @@
 # H-60 Phase 4 — Convention Unification
 
-**Prepared:** 2026-12-12 · **Status:** in progress. WP1 (CI rule) and WP2 (tidy, #673) are merged; #672 is merged; WP0 baseline taken at Main `1cd27c3` (`docs/phase-4/proof/`); WP3's name check is in `tools/validate_tree.py` (`core-names`). Open: WP4, WP5, WP6. The no-default conversion is ruled convert-when-touched (R7).
+**Prepared:** 2026-12-12 · **Status:** in progress. WP1 (CI rule) and WP2 (tidy, #673) are merged; #672 is merged; WP0 baseline taken at Main `1cd27c3` (`docs/phase-4/proof/`); WP3's name check is in `tools/validate_tree.py` (`core-names`). WP4 is built on `restructure/base-to-leaf` as a new `h60_hatchet` addon (the AH-64D's cockpit-addon shape, ruling R8) with an offline proof of zero config change (`docs/phase-4/proof/wp4-inversion.md`); its in-game dump is outstanding. Open: WP5, WP6. The no-default conversion is ruled convert-when-touched (R7).
 **Prerequisites met:** Phase 3 is delivered. HEMTT builds the pack, CI runs on Linux, changelog entries are per-PR fragments, SCons is retired, and `hemtt check --pedantic` reports zero warnings.
 **Release:** Phase 4 is not tied to a version. Work packages may ship in 0.8.0 or later; section 7 says which, and why.
 **Reader copy:** none yet; render a plain-English PDF beside this file when the phase ships.
@@ -137,6 +137,7 @@ Reasoning for the last row: 0.8.0 already asks testers to verify a new flight mo
 - R2. Keybind house rule: every pack keybind lives in the engine's controls menu (`CfgUserActions`). The last two CBA keybinds move in WP2 (Riverman, 2026-12-12).
 - R3. The developer panel and the automatic start keep their direct `bmkhs_*` reads (Riverman, 2026-12-12). Moot since R5: every part of the pack reads Core directly.
 - R7. The 68 reads outside `h60_helisim` that still carry a default are not converted in bulk. Each is brought to Core's reading rule when its file is next touched; rule 6 in `docs/ARCHITECTURE.md` now states Core's rule so no new defaults are added (Riverman, 2026-12-12). This closes WP3: the audit found no gameplay read of a name Core lacks, the five dead names in the developer panel were fixed in #674, and the `core-names` check holds the line.
+- R8. WP4 takes the AH-64D's structure, not the one section 5 describes: the base's interaction config moves whole into one new addon, `h60_hatchet`, in place of each system re-opening the base. Chosen for parity with the Apache, so its authors find a layout they know (Riverman, 2026-12-12). One new PBO; no existing name changes.
 - R5. No pack-side reader. Core's published variables are its interface, and the pack reads them by Core's rule (Brad via Riverman, 2026-12-12).
 
 **Open, for Riverman**

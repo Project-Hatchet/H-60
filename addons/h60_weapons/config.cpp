@@ -13,6 +13,7 @@ class CfgPatches {
           "ace_hellfire",
           "ace_missileguidance",
           "hct_h60_mfd",
+          "hct_h60_anvishud", // pins our Hatchet module after the HUD's, the order before h60_hatchet existed
           "ace_laser",
           "ace_pylons"
         };
