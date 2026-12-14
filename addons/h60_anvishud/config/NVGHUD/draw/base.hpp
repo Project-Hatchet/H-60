@@ -38,3 +38,6 @@ class Velocity {
 #include "altScale.hpp"
 #include "pitchladder.hpp"
 #include "rollbar.hpp"
+#ifdef HUD_MH_CUES
+#include "cues.hpp"
+#endif
