@@ -68,26 +68,17 @@
 #define COND_ISNUMBER(INDEX,VALUE) QUOTE(COND_ISNUMBER_EXPR(INDEX,VALUE))
 
 /*
-    modes: 
-    -1 - unavailable
-     0 - off
+    The display's mode, USERMFDV_ANVISHUDMODE (15):
+    -1 - off
      1 - imperial
-     2 - imperial dclt
      3 - metric
-     4 - metric dclt
 
-     5 - nvghud imperial
-     6 - nvghud metric
-
+    2, 4, 5 and 6 are still read as imperial (2, 5) and metric (4, 6): they were the MH-60M
+    display's declutter modes and the HUD-24T's own pair before the two displays became one,
+    and a saved setting may still hold one.
 */
-
-#define COND_METRIC_FULL_ONLY COND_ISNUMBER(15,3)
-#define COND_IMPERIAL_FULL_ONLY COND_ISNUMBER(15,1)
-#define COND_METRIC QUOTE(((user15>2)*(user15<5)))
-#define COND_IMPERIAL QUOTE(((user15>0)*(user15<3)))
-#define COND_FULL_ONLY QUOTE((COND_ISNUMBER_EXPR(15,1)+COND_ISNUMBER_EXPR(15,3)))
-#define hud_is_imperial COND_ISNUMBER(15,5)
-#define hud_is_metric COND_ISNUMBER(15,6)
+#define hud_is_imperial QUOTE(((user15>0)*(user15<3))+((user15>4)*(user15<6)))
+#define hud_is_metric QUOTE(((user15>2)*(user15<5))+(user15>5))
 
 #define BAR(CLASS,BONE,X,Y,W) \
     class CLASS { \
