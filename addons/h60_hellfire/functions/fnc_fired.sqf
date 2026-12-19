@@ -1,5 +1,5 @@
 /*
- * hct_h60_weapons_fnc_fired
+ * hct_h60_hellfire_fnc_fired
  *
  * Fired (Hellfire): camera shake, launch time for the MFD constraints box, impact-time estimate.
  *
@@ -20,7 +20,7 @@ if (vehicle _gunner == _vehicle) then {
 	};
 };
 if (_ammo == "HCT_Hellfire_AGM114K" || _ammo == "HCT_Hellfire_AGM114N") then {
-	_this call hct_h60_weapons_fnc_hellfireGuidanceInit;
+	_this call hct_h60_hellfire_fnc_guidanceInit;
 };
 
 if (player == _gunner && local _gunner) then {

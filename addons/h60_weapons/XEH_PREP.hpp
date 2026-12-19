@@ -1,6 +1,5 @@
 PREP(adjustPylonPosition);
 PREP(canAdjustPylonPosition);
-PREP(fired);
 PREP(isLOBL);
 PREP(updateMFDValues);
 PREP(setup);
@@ -8,7 +7,6 @@ PREP(perSecond);
 PREP(fireAndResetWeapon);
 PREP(interaction);
 PREP(getLaserCode);
-PREP(hellfireGuidanceInit);
 PREP(jettisonAll);
 PREP(commandFireMissile);
 PREP(ehFireSelected);
