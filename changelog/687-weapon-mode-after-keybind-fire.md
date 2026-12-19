@@ -1,0 +1,1 @@
+- Fix the HMD weapon name reading "DAR" after the Fire APKWS, Fire Rockets, Fire Missile or laser designator key was used with the M299 rockets selected; the selected fire mode (Single or Ripple) is now kept
