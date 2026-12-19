@@ -239,7 +239,7 @@
     ["vtx_uh60_weapons_fnc_adjustPylonPosition", "hct_h60_weapons_fnc_adjustPylonPosition"],
     ["vtx_uh60_weapons_fnc_canAdjustPylonPosition", "hct_h60_weapons_fnc_canAdjustPylonPosition"],
     ["vtx_uh60_weapons_fnc_fired", "hct_h60_weapons_fnc_fired"],
-    ["vtx_uh60_weapons_fnc_firedChaingun", "hct_h60_weapons_fnc_firedChaingun"],
+    ["vtx_uh60_weapons_fnc_firedChaingun", "hct_h60_cannon_fnc_firedChaingun"],
     ["vtx_uh60_weapons_fnc_isLOBL", "hct_h60_weapons_fnc_isLOBL"],
     ["vtx_uh60_weapons_fnc_updateMFDValues", "hct_h60_weapons_fnc_updateMFDValues"],
     ["vtx_uh60_weapons_fnc_setup", "hct_h60_weapons_fnc_setup"],
