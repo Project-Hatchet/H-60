@@ -40,5 +40,9 @@ class CfgAmmo {
         submunitionInitialOffset[]  ={0,0,-0.2};
         triggerOnImpact             =1;
         deleteParentWhenTriggered   =0;
+
+        soundsetbulletfly[]         = {"hct_soundset_cannon_flyby"};
+        soundsetsoniccrack[]        = {"hct_soundset_cannon_flyby_1"};
+        soundsetexplosion[]         = {"hct_soundset_cannon_explosion", "hct_soundset_cannon_explosion_echo"};
     };
 };

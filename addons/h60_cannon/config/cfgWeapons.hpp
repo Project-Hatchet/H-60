@@ -14,7 +14,7 @@ class CfgWeapons {
 			  dispersion = 0.006;
       class StandardSound 
       {
-          soundSetShot[] = {"hct_m230_soundset"};
+          soundSetShot[] = {"hct_soundset_cannon_shot"};
       };	
       };
       class gunParticles
