@@ -112,6 +112,76 @@ class CfgAmmo {
     intensity = 300000;
   };
 
+  // M255A1 flechette, from the AH-64D (fza_275_m255a1): bursts short of the target and throws
+  // 1179 flechettes forward in a 3 degree cone. 30 are real projectiles, so the pattern shows;
+  // the other 1149 are worked out by script (functions\fnc_frag*.sqf).
+  class HCT_Hydra_payload_base: HCT_Hydra_base {
+    explosionEffects = "";
+    CraterEffects = "";
+    explosionSoundEffect = "";
+    soundsetexplosion[] = {};
+    soundHit1[] = {"A3\sounds_f\dummysound.wss",2.5118864,1,5};
+    multiSoundHit[] = {"soundHit1",1};
+    indirectHit = 0;
+    indirectHitRange = 0;
+    class CamShakeExplode {
+      power = 0;
+      duration = 0;
+      frequency = 0;
+    };
+  };
+  class HCT_Hydra_M255A1: HCT_Hydra_payload_base {
+    model = "\z\vtx\addons\h60_hydra\data\rockets\hydra_m261_wep.p3d";
+    proxyShape = "\z\vtx\addons\h60_hydra\data\rockets\hydra_m261.p3d";
+    submunitionDirectionType = "SubmunitionModelDirection";
+    submunitionAmmo = "HCT_Hydra_flechette";
+    // Spaced evenly over the cone, so their impacts show the whole pattern
+    submunitionConeType[] = {"poissondisccenter",30};
+    submunitionConeAngle = 3;
+    triggerDistance = 0;
+    submunitionInitSpeed = 500;
+    deleteParentWhenTriggered = 1;
+    submunitionInitialOffset[] = {0,0,2};
+    // Fuze (functions\fnc_payloadFired.sqf): bursts this far short of the range, and the
+    // least and most range it can be set to (m)
+    hct_fuzeShort = 400;
+    hct_fuzeMinRange = 800;
+    hct_fuzeMaxRange = 7500;
+    // The flechettes not seen, with the 30 above 1179
+    hct_fragCount = 1149;
+    hct_fragCone = 3;
+    hct_fragReach = 600;
+    // Before body armour, twice the hit of a .50 round
+    hct_fragDamage = 60;
+    hct_fragArmour = 1;
+    // Full damage up to the first range, falling to this share of it at the second (m)
+    hct_fragFalloff[] = {3000, 7000, 0.6};
+    hct_fragType = "bullet";
+    aiAmmoUsageFlags = "64+128";
+    cost = 100;
+  };
+  class BulletCore;
+  class BulletBase: BulletCore {
+    class HitEffects;
+  };
+  class B_9x21_Ball: BulletBase {};
+  class HCT_Hydra_flechette: B_9x21_Ball {
+    ace_frag_skip = 1;
+    hit = 6;
+    indirectHit = 0;
+    indirectHitRange = 0;
+    deflecting = 0;
+    fuseDistance = 50;
+    effectFly = "hct_hydra_deploysmoke";
+    class HitEffects: HitEffects {
+      hitGroundSoft = "hct_hydra_flechetteSoft";
+      hitGroundRed = "hct_hydra_flechetteRed";
+      hitGroundHard = "hct_hydra_flechetteHard";
+      hitConcrete = "hct_hydra_flechetteConcrete";
+      hitBuilding = "hct_hydra_flechetteBuilding";
+    };
+  };
+
   class M_PG_AT;
   class HCT_APKWS: M_PG_AT
   {
