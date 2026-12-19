@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="HCT">
+    <Package name="H60_CANNON">
+        <Key ID="STR_hct_h60_cannon_M230Chaingun">
+            <English>M230 Chaingun</English>
+        </Key>
+        <Key ID="STR_hct_h60_cannon_M230HEDP">
+            <English>M230 HEDP</English>
+        </Key>
+        <Key ID="STR_hct_h60_cannon_M230HEDPH60">
+            <English>M230 HEDP [H60]</English>
+        </Key>
+        <Key ID="STR_hct_h60_cannon_SingleBarrelChainDrivenAutocannonFiring30x113MmM">
+            <English>Single-barrel chain-driven autocannon firing 30x113 mm M789 High Explosive Dual Purpose (HEDP) rounds.</English>
+        </Key>
+    </Package>
+</Project>
