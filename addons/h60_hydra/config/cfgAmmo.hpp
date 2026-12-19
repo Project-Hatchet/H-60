@@ -2,10 +2,10 @@ class CfgAmmo {
   class M_PG_AT;
   class HCT_APKWS: M_PG_AT
   {
-  	displayName = "$STR_hct_h60_weapons_AGR20APKWS";
-  	displayNameShort = "$STR_hct_h60_weapons_APKWS";
-  	description = "$STR_hct_h60_weapons_AGR20AdvancedPrecisionKillWeaponSystemLaserGuide";
-  	descriptionShort = "$STR_hct_h60_weapons_AGR20APKWSGuidedRocket";
+  	displayName = "$STR_hct_h60_hydra_AGR20APKWS";
+  	displayNameShort = "$STR_hct_h60_hydra_APKWS";
+  	description = "$STR_hct_h60_hydra_AGR20AdvancedPrecisionKillWeaponSystemLaserGuide";
+  	descriptionShort = "$STR_hct_h60_hydra_AGR20APKWSGuidedRocket";
   	irLock = 0;
   	laserLock = 0;
   	manualControl = 0;
