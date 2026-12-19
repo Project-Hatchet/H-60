@@ -41,6 +41,9 @@ class CfgAmmo {
     thrust = 100;
     thrusttime = 5;
     effectsMissileInit = "RocketBackEffectsRPG";
+    soundsetsoniccrack[] = {"hct_sc_wire_flyby_soundset"};
+    soundfly[] = {"z\vtx\addons\uh60_weapons\audio\flyby\soundfly1.ogg", 1, 1.5, 400};
+    soundsetexplosion[] = {"hct_rocket_explosion_soundset", "hct_soundset_hellfire_explosion", "hct_shell_explosion_reverb_soundset"};
     effectsMissile = "hct_agm114_trail";
     ExplosionEffects = "hct_agm114_explosion";
     submunitionAmmo = "ammo_Penetrator_AGM_02";
@@ -90,6 +93,9 @@ class CfgAmmo {
     manualControl = 0;
   timeToLive = 40;
     effectsMissileInit = "RocketBackEffectsRPG";
+    soundsetsoniccrack[] = {"hct_sc_wire_flyby_soundset"};
+    soundfly[] = {"z\vtx\addons\uh60_weapons\audio\flyby\soundfly1.ogg", 1, 1.5, 400};
+    soundsetexplosion[] = {"hct_rocket_explosion_soundset", "hct_soundset_hellfire_explosion", "hct_shell_explosion_reverb_soundset"};
     effectsMissile = "hct_agm114_trail";
   };
 };
