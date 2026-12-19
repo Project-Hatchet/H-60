@@ -11,6 +11,9 @@ class CfgAmmo {
   	manualControl = 0;
   	maxSpeed = 300;
   	ace_rearm_caliber = 70;
+  	soundfly[] = {"z\vtx\addons\uh60_weapons\audio\flyby\soundfly1.ogg", 1, 1, 400};
+  	soundsetexplosion[] = {"hct_rocket_explosion_soundset", "hct_soundset_hydra_explosion_stereo", "hct_shell_explosion_reverb_soundset"};
+  	soundsetsoniccrack[] = {"hct_soundset_hydra_flyby"};
   	class ace_missileguidance
   	{
   		enabled = 1;
