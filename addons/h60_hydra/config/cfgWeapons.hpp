@@ -8,7 +8,7 @@ class CfgWeapons {
   class hct_hydra: missiles_DAR{
     displayName = "$STR_hct_h60_hydra_M261";
     displayNameShort = "$STR_hct_h60_hydra_M261";
-    magazines[] = {"HCT_PylonRack_M261_M229"};
+    magazines[] = {"HCT_PylonRack_M261_M151", "HCT_PylonRack_M261_M229", "HCT_PylonRack_M261_M282", "HCT_PylonRack_M261_M278"};
     // The two AI modes are the game's: named and given the firing sound here so they match ours.
     class Far_AI: Far_AI {
       displayName = "$STR_hct_h60_hydra_M261";
