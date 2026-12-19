@@ -26,6 +26,12 @@ class CfgPatches {
 #include "CfgEventHandlers.hpp"
 
 #include "config\mfdDefines.hpp"
+// Sound base classes the weapon addons (cannon, Hellfire, rockets) build their sound sets on.
+#include "config\sounds\cfgDistanceFilters.hpp"
+#include "config\sounds\cfgSound3DProcessors.hpp"
+#include "config\sounds\cfgSoundCurves.hpp"
+#include "config\sounds\cfgSoundShaders.hpp"
+#include "config\sounds\cfgSoundSets.hpp"
 #include "config\pylonPositionSlider.hpp"
 #include "config\cfgVehicles.hpp"
 #include "config\armaKeybinds.hpp"

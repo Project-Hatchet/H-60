@@ -28,3 +28,5 @@ class CfgPatches {
 #include "config\cfgAmmo.hpp"
 #include "config\cfgWeapons.hpp"
 #include "config\cfgMagazines.hpp"
+#include "config\cfgSoundSets.hpp"
+#include "config\cfgSoundShaders.hpp"
