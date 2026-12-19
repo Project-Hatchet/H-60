@@ -39,6 +39,7 @@ class CfgMagazines {
   ROCKET_POD(M282,"6MP",273.8); // 6.3 per warhead
   ROCKET_POD(M278,"6IR",247.2); // 4.9 per warhead
   ROCKET_POD(M255A1,"6FL",275.7); // 6.4 per warhead
+  ROCKET_POD(M264,"6SK",228.2); // 3.9 per warhead
   class PylonRack_12Rnd_PG_missiles;
   class HCT_PylonRack_M261_DAGR: PylonRack_12Rnd_PG_missiles {
     scope = 1;

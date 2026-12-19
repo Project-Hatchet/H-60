@@ -343,7 +343,7 @@
     };
 
     //Pylon stores, matched against the pylon magazine. First match wins.
-    numStores = 10;
+    numStores = 11;
     class Stores {
         class Store01 {  //Hellfire, M299 launcher
             match        = "hellfire";
@@ -403,6 +403,12 @@
             match        = "m261_m255a1";
             launcherMass = 36.3;
             massPerRound = 12.6;
+            isTank       = 0;
+        };
+        class Store11 {  //M261 with M264
+            match        = "m261_m264";
+            launcherMass = 36.3;
+            massPerRound = 10.1;
             isTank       = 0;
         };
     };

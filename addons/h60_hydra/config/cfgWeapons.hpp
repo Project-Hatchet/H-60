@@ -8,8 +8,8 @@ class CfgWeapons {
   class hct_hydra: missiles_DAR{
     displayName = "$STR_hct_h60_hydra_M261";
     displayNameShort = "$STR_hct_h60_hydra_M261";
-    magazines[] = {"HCT_PylonRack_M261_M151", "HCT_PylonRack_M261_M229", "HCT_PylonRack_M261_M282", "HCT_PylonRack_M261_M278", "HCT_PylonRack_M261_M255A1"};
-    // Sets the burst distance of a payload rocket (the M255A1); the others pass straight through
+    magazines[] = {"HCT_PylonRack_M261_M151", "HCT_PylonRack_M261_M229", "HCT_PylonRack_M261_M282", "HCT_PylonRack_M261_M278", "HCT_PylonRack_M261_M255A1", "HCT_PylonRack_M261_M264"};
+    // Sets the burst distance of a payload rocket (the M255A1 and M264); the others pass straight through
     class EventHandlers {
       class hct_hydra {
         fired = "_this call hct_h60_hydra_fnc_payloadFired";
