@@ -4,6 +4,15 @@
         <Key ID="STR_hct_h60_MISC_FoldingRotors">
             <English>Folding Rotors</English>
         </Key>
+        <Key ID="STR_hct_h60_misc_AccumulatorPressure">
+            <English>APU accumulator: %1 psi</English>
+        </Key>
+        <Key ID="STR_hct_h60_misc_AccumulatorStartLow">
+            <English>Too low for an APU start</English>
+        </Key>
+        <Key ID="STR_hct_h60_misc_AccumulatorStartOk">
+            <English>Enough for an APU start</English>
+        </Key>
         <Key ID="STR_hct_h60_misc_AttachERFSTank">
             <English>Attach ERFS Tank</English>
         </Key>
@@ -42,6 +51,9 @@
         </Key>
         <Key ID="STR_hct_h60_misc_ChangeNumberTape">
             <English>Change number tape</English>
+        </Key>
+        <Key ID="STR_hct_h60_misc_CheckAccumulatorPressure">
+            <English>Check Accumulator Pressure</English>
         </Key>
         <Key ID="STR_hct_h60_misc_CockpitDoors">
             <English>Cockpit Doors</English>

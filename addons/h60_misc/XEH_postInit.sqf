@@ -255,6 +255,16 @@ _action = [
 ] call ace_interact_menu_fnc_createAction;
 [QBASE_CLASS, 0, ["ACE_MainActions"], _action, true] call ace_interact_menu_fnc_addActionToClass;
 
+// The APU accumulator's pressure gauge, read from outside at any time
+_action = [
+    "hct_h60_checkAccumulator",
+    (localize "STR_hct_h60_misc_CheckAccumulatorPressure"),
+    "",
+    {[_target] call hct_h60_misc_fnc_checkAccumulator},
+    {true}
+] call ace_interact_menu_fnc_createAction;
+[QBASE_CLASS, 0, ["ACE_MainActions"], _action, true] call ace_interact_menu_fnc_addActionToClass;
+
 private _modifierFunc = {
   params ["_target", "_player", "_params", "_actionData"];
   if ([_target, ACE_player] call hct_h60_misc_fnc_canUnfold) then {
