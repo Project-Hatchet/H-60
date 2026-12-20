@@ -5,13 +5,7 @@
             <English>Folding Rotors</English>
         </Key>
         <Key ID="STR_hct_h60_misc_AccumulatorPressure">
-            <English>APU accumulator: %1 psi</English>
-        </Key>
-        <Key ID="STR_hct_h60_misc_AccumulatorStartLow">
-            <English>Too low for an APU start</English>
-        </Key>
-        <Key ID="STR_hct_h60_misc_AccumulatorStartOk">
-            <English>Enough for an APU start</English>
+            <English>%1 psi</English>
         </Key>
         <Key ID="STR_hct_h60_misc_AttachERFSTank">
             <English>Attach ERFS Tank</English>
