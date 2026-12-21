@@ -24,14 +24,14 @@ One source: `addons/h60_main/script_version.hpp` (`MAJOR`, `MINOR`, `PATCHLVL`, 
 The `devbuild` branch is machine-generated: Main plus every open PR labeled **Ready for Testing**, rebuilt by the bot on every label change and on every push to Main. `DEVBUILD.md` at its root lists what it contains. CI builds it; the Workshop push is a person running:
 
 ```
-python tools/push_dev.py --branch devbuild --note-from-fragments --dry-run   # build + verify, no upload
-python tools/push_dev.py --branch devbuild --note-from-fragments --yes       # upload
-python tools/push_dev.py --branch devbuild --note-from-prs --yes             # note = the PRs under test instead
+python tools/push_dev.py --branch devbuild --dry-run          # build + verify, no upload
+python tools/push_dev.py --branch devbuild --yes              # upload
+python tools/push_dev.py --branch devbuild --preview-note     # print the change note to paste on Steam
 ```
 
-`push_dev.py` refuses a dirty working tree and a local `devbuild` that differs from origin (the bot force-pushes it), builds with `hemtt build`, replaces `release/@H-60` with the output plus a Development-branch `mod.cpp`, verifies one fresh PBO per addon, and uploads through `PublisherCmd` with the Steam client logged in on the machine. The Workshop note lists the changelog fragments pending at the built tip (`--note-from-fragments`: everything merged since the last Stable plus the labeled PRs' own), or the PRs under test with links (`--note-from-prs`). Post the player-facing changelog to Discord after the push.
+`push_dev.py` refuses a dirty working tree and a local `devbuild` that differs from origin (the bot force-pushes it), builds with `hemtt build`, replaces `release/@H-60` with the output plus a Development-branch `mod.cpp`, verifies one fresh PBO per addon, and uploads through `PublisherCmd` with the Steam client logged in on the machine. The upload carries only the build's version and commit as its Workshop note. The change note is written by hand on Steam: after the upload the script prints the list of pull requests under test (the labeled PRs and the open PRs they are stacked on, with links) in Steam's markup, to paste in. Post the player-facing changelog to Discord after the push.
 
-Branch pushes outside the devbuild flow (`--branch release/x.y.z --note-from-changelog --bump`) still work as before: they fold the branch's changelog fragments into the top `CHANGELOG-DEV.md` block, stamp the version into the branch and use that block as the note.
+Branch pushes outside the devbuild flow (`--branch release/x.y.z --bump`) still fold the branch's changelog fragments into the top `CHANGELOG-DEV.md` block and stamp the version into the branch; their note is written by hand too.
 
 ## Stable releases
 
