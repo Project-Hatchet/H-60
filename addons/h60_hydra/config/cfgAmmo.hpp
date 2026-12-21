@@ -160,6 +160,33 @@ class CfgAmmo {
     aiAmmoUsageFlags = "64+128";
     cost = 100;
   };
+  // M264 red phosphorus smoke: our own, the AH-64D has none. Bursts short of the target like
+  // the M255A1 and drops smoke canisters that screen for about two minutes.
+  class HCT_Hydra_M264: HCT_Hydra_payload_base {
+    model = "\z\vtx\addons\h60_hydra\data\rockets\hydra_m261_wep.p3d";
+    proxyShape = "\z\vtx\addons\h60_hydra\data\rockets\hydra_m261.p3d";
+    submunitionDirectionType = "SubmunitionModelDirection";
+    submunitionAmmo = "HCT_Hydra_M264_smoke";
+    submunitionConeType[] = {"poissondisc",8};
+    submunitionConeAngle = 12;
+    triggerDistance = 0;
+    // Slow, so the canisters fall onto the target instead of flying on with the rocket
+    submunitionInitSpeed = 60;
+    deleteParentWhenTriggered = 1;
+    submunitionInitialOffset[] = {0,0,2};
+    // Fuze (functions\fnc_payloadFired.sqf), as on the M255A1
+    hct_fuzeShort = 100;
+    hct_fuzeMinRange = 500;
+    hct_fuzeMaxRange = 7500;
+    aiAmmoUsageFlags = "4";
+    allowAgainstInfantry = 0;
+  };
+  class SmokeShellArty;
+  class HCT_Hydra_M264_smoke: SmokeShellArty {
+    effectsSmoke = "SmokeShellWhiteEffect";
+    timeToLive = 120;
+    deflecting = 0;
+  };
   class BulletCore;
   class BulletBase: BulletCore {
     class HitEffects;
