@@ -9,6 +9,8 @@
 
 params ["_heli", ["_active", true]];
 
+if !(_heli isKindOf QBASE_CLASS) exitWith {};
+
 // permission is checked on the initiating client; the hoist owner may be a
 // dedicated server where player is objNull
 // permission is the caller's: on the owner's machine (a remote call) `player` is the
