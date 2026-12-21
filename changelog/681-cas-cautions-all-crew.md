@@ -1,0 +1,6 @@
+- Fixed the EICAS cautions showing only for whoever owns the aircraft (usually the pilot): every crew member's displays now show the same cautions, acknowledged or not, and the ND / TAC caution pop-up follows them
+- MASTER CAUTION acknowledges for the whole crew, from either pilot's capsule
+- An acknowledged caution stays acknowledged when another pilot takes the aircraft over, or when the pilot gets out and back in
+- Fixed the T/R SERVO 2 ON and STAB DEGRADED advisories, the CMWS and FLIR failure indications and the hung station crosses on the weapons page showing only for the aircraft's owner
+- The EICAS TEST key now only fills the boxes of the crew member who holds it, and no longer brings every caution back as new for the crew when released
+- The CAS window on the ND and TAC pages now lists exactly what the EICAS boxes hold: cautions at the top, then advisories, newest first in each, so the message that opened the window is always in view
