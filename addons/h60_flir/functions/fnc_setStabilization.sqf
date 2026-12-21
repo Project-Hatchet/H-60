@@ -37,6 +37,8 @@ params [
   ["_sync", true]
 ];
 
+if (call hct_h60_flir_otherPilotHasControl) exitWith {false};
+
 private _trackObj = hct_h60_flir_pilotCameraTarget param [2, objNull];
 
 private _originPos = hct_vehicle modelToWorldVisualWorld (getPilotCameraPosition hct_vehicle);
