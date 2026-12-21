@@ -16,8 +16,17 @@
         <Key ID="STR_hct_h60_hydra_DAGR">
             <English>DAGR</English>
         </Key>
+        <Key ID="STR_hct_h60_hydra_Hydra70M151">
+            <English>Hydra 70 M151</English>
+        </Key>
         <Key ID="STR_hct_h60_hydra_Hydra70M229">
             <English>Hydra 70 M229</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_Hydra70M278">
+            <English>Hydra 70 M278 IR</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_Hydra70M282">
+            <English>Hydra 70 M282</English>
         </Key>
         <Key ID="STR_hct_h60_hydra_M261">
             <English>M261</English>
@@ -34,8 +43,32 @@
         <Key ID="STR_hct_h60_hydra_N19xDAGRH60">
             <English>19x DAGR [H60]</English>
         </Key>
+        <Key ID="STR_hct_h60_hydra_N19xHydra70M151H60">
+            <English>19x Hydra 70 M151 HE [H60]</English>
+        </Key>
         <Key ID="STR_hct_h60_hydra_N19xHydra70M229H60">
-            <English>19x Hydra 70 M229 [H60]</English>
+            <English>19x Hydra 70 M229 HE [H60]</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_N19xHydra70M278H60">
+            <English>19x Hydra 70 M278 IR Illumination [H60]</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_N19xHydra70M282H60">
+            <English>19x Hydra 70 M282 HEI [H60]</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_TooltipAPKWS">
+            <English>Laser-guided 70 mm rocket (AGR-20 APKWS) with a high explosive warhead.</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_TooltipM151">
+            <English>Unguided 70 mm rocket with the M151 10 lb high explosive warhead. General purpose, for personnel and light vehicles.</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_TooltipM229">
+            <English>Unguided 70 mm rocket with the M229 17 lb high explosive warhead. A larger blast than the M151 on a heavier rocket.</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_TooltipM278">
+            <English>Unguided 70 mm rocket with the M278 infrared illumination warhead. Releases a flare after about five seconds of flight, visible only through night vision.</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_TooltipM282">
+            <English>Unguided 70 mm rocket with the M282 multi-purpose penetrator warhead. High explosive incendiary, for light armour, bunkers and buildings.</English>
         </Key>
     </Package>
 </Project>

@@ -21,6 +21,8 @@ class CfgPatches {
 
 // The drawing macros the pylon picture (config\rocketMFD.hpp) is written with.
 #include "\z\vtx\addons\uh60_weapons\config\mfdDefines.hpp"
+#include "config\cfgEffects.hpp"
+#include "config\cfgCloudlets.hpp"
 #include "config\cfgAmmo.hpp"
 #include "config\cfgWeapons.hpp"
 #include "config\cfgMagazines.hpp"
