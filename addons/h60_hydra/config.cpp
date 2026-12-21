@@ -1,8 +1,8 @@
 #pragma hemtt suppress pw3_padded_arg config
 #include "script_component.hpp"
 
-// The 70 mm rockets: Hydra 70, APKWS and the hidden DAGR, their M261 pod magazines, launchers
-// and the pod model. Same shape as the AH-64D's fza_ah64_hydra. h60_weapons stays the shared
+// The 70 mm rockets: Hydra 70, APKWS and the hidden DAGR, their M261 pod magazines, launchers,
+// the pod and rocket models, and the flechette rocket's scripts. Same shape as the AH-64D's fza_ah64_hydra. h60_weapons stays the shared
 // layer (laser codes, the fire commands and keybinds, the weapons page macros).
 class CfgPatches {
     class ADDON {
@@ -18,6 +18,8 @@ class CfgPatches {
         VERSION_CONFIG;
     };
 };
+
+#include "CfgEventHandlers.hpp"
 
 // The drawing macros the pylon picture (config\rocketMFD.hpp) is written with.
 #include "\z\vtx\addons\uh60_weapons\config\mfdDefines.hpp"

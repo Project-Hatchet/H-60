@@ -8,7 +8,13 @@ class CfgWeapons {
   class hct_hydra: missiles_DAR{
     displayName = "$STR_hct_h60_hydra_M261";
     displayNameShort = "$STR_hct_h60_hydra_M261";
-    magazines[] = {"HCT_PylonRack_M261_M151", "HCT_PylonRack_M261_M229", "HCT_PylonRack_M261_M282", "HCT_PylonRack_M261_M278"};
+    magazines[] = {"HCT_PylonRack_M261_M151", "HCT_PylonRack_M261_M229", "HCT_PylonRack_M261_M282", "HCT_PylonRack_M261_M278", "HCT_PylonRack_M261_M255A1"};
+    // Sets the burst distance of a payload rocket (the M255A1); the others pass straight through
+    class EventHandlers {
+      class hct_hydra {
+        fired = "_this call hct_h60_hydra_fnc_payloadFired";
+      };
+    };
     // The two AI modes are the game's: named and given the firing sound here so they match ours.
     class Far_AI: Far_AI {
       displayName = "$STR_hct_h60_hydra_M261";

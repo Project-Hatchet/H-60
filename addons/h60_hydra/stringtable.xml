@@ -22,6 +22,9 @@
         <Key ID="STR_hct_h60_hydra_Hydra70M229">
             <English>Hydra 70 M229</English>
         </Key>
+        <Key ID="STR_hct_h60_hydra_Hydra70M255A1">
+            <English>Hydra 70 M255A1</English>
+        </Key>
         <Key ID="STR_hct_h60_hydra_Hydra70M278">
             <English>Hydra 70 M278 IR</English>
         </Key>
@@ -49,6 +52,9 @@
         <Key ID="STR_hct_h60_hydra_N19xHydra70M229H60">
             <English>19x Hydra 70 M229 HE [H60]</English>
         </Key>
+        <Key ID="STR_hct_h60_hydra_N19xHydra70M255A1H60">
+            <English>19x Hydra 70 M255A1 Flechette [H60]</English>
+        </Key>
         <Key ID="STR_hct_h60_hydra_N19xHydra70M278H60">
             <English>19x Hydra 70 M278 IR Illumination [H60]</English>
         </Key>
@@ -63,6 +69,9 @@
         </Key>
         <Key ID="STR_hct_h60_hydra_TooltipM229">
             <English>Unguided 70 mm rocket with the M229 17 lb high explosive warhead. A larger blast than the M151 on a heavier rocket.</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_TooltipM255A1">
+            <English>Unguided 70 mm rocket with the M255A1 flechette warhead. Bursts short of the target and throws 1,179 steel darts forward, for personnel in the open.</English>
         </Key>
         <Key ID="STR_hct_h60_hydra_TooltipM278">
             <English>Unguided 70 mm rocket with the M278 infrared illumination warhead. Releases a flare after about five seconds of flight, visible only through night vision.</English>
