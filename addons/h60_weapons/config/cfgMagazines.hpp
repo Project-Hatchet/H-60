@@ -1,5 +1,4 @@
 class CfgMagazines {
-  class VehicleMagazine;
   class PylonRack_4Rnd_ACE_Hellfire_AGM114K;
   class PylonRack_4Rnd_ACE_Hellfire_AGM114N;
   class HCT_4Rnd_ACE_Hellfire_AGM114K: PylonRack_4Rnd_ACE_Hellfire_AGM114K { // 4x Launcher Support Rack
@@ -30,30 +29,6 @@ class CfgMagazines {
         #include "hellfireMFD.hpp"
       };
     };
-  };
-  class HCT_M230_Chaingun_L: VehicleMagazine {
-    scope = 2;
-    ammo = "hct_30mm_shells_hedp";
-    descriptionShort = "$STR_hct_h60_weapons_SingleBarrelChainDrivenAutocannonFiring30x113MmM";
-    displayname = "$STR_hct_h60_weapons_M230HEDPH60";
-    displayNameShort = "$STR_hct_h60_weapons_M230HEDP";
-    initspeed = 805;
-    pylonWeapon = "hct_chaingun_hedp";
-    muzzlePos = "muzzlePos";
-    muzzleEnd = "muzzleEnd";
-    weight = 164.3;
-    count = 300;
-    hardpoints[] =    {"HCT_ST_L"};
-    model = "\z\vtx\addons\uh60_weapons\Data\M230\M230_L.p3d";
-    class mfdElements {
-      class HCT_H60 {
-        #include "gunMFD.hpp"
-      };
-    };
-  };
-  class HCT_M230_Chaingun_R: HCT_M230_Chaingun_L {
-    hardpoints[] =    {"HCT_ST_R"};
-    model = "\z\vtx\addons\uh60_weapons\Data\M230\M230_R.p3d";
   };
 
   class PylonRack_12Rnd_missiles;

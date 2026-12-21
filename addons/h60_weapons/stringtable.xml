@@ -76,15 +76,6 @@
         <Key ID="STR_hct_h60_weapons_IZLIDHOLD">
             <English>IZLID [HOLD]</English>
         </Key>
-        <Key ID="STR_hct_h60_weapons_M230Chaingun">
-            <English>M230 Chaingun</English>
-        </Key>
-        <Key ID="STR_hct_h60_weapons_M230HEDP">
-            <English>M230 HEDP</English>
-        </Key>
-        <Key ID="STR_hct_h60_weapons_M230HEDPH60">
-            <English>M230 HEDP [H60]</English>
-        </Key>
         <Key ID="STR_hct_h60_weapons_M299">
             <English>M299</English>
         </Key>
@@ -120,9 +111,6 @@
         </Key>
         <Key ID="STR_hct_h60_weapons_PylonPosition">
             <English>Pylon Position: %1 m</English>
-        </Key>
-        <Key ID="STR_hct_h60_weapons_SingleBarrelChainDrivenAutocannonFiring30x113MmM">
-            <English>Single-barrel chain-driven autocannon firing 30x113 mm M789 High Explosive Dual Purpose (HEDP) rounds.</English>
         </Key>
         <Key ID="STR_hct_h60_weapons_ToggleBetweenSafeAndArm">
             <English>Toggle between Safe and Arm</English>

@@ -1,0 +1,1 @@
+- The M230 has new sounds from the AH-64D: refreshed firing sounds, plus fly-by, sonic crack and impact explosion sounds for its 30 mm rounds
