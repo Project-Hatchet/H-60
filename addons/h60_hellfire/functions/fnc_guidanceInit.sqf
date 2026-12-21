@@ -1,5 +1,5 @@
 /*
- * hct_h60_weapons_fnc_hellfireGuidanceInit
+ * hct_h60_hellfire_fnc_guidanceInit
  *
  * Fired (Hellfire): starts ACE missile guidance with the H-60's seeker and attack-profile setup.
  *

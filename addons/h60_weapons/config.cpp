@@ -32,8 +32,6 @@ class CfgPatches {
 #include "config\sounds\cfgSoundCurves.hpp"
 #include "config\sounds\cfgSoundShaders.hpp"
 #include "config\sounds\cfgSoundSets.hpp"
-#include "config\cfgEffects.hpp"
-#include "config\cfgCloudlets.hpp"
 #include "config\cfgAmmo.hpp"
 #include "config\cfgWeapons.hpp"
 #include "config\cfgMagazines.hpp"

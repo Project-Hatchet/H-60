@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="HCT">
     <Package name="H60_WEAPONS">
-        <Key ID="STR_hct_h60_weapons_AGM114KHellfire">
-            <English>AGM-114K Hellfire</English>
-        </Key>
-        <Key ID="STR_hct_h60_weapons_AGM114NHellfire">
-            <English>AGM-114N Hellfire</English>
-        </Key>
         <Key ID="STR_hct_h60_weapons_AGR20APKWS">
             <English>AGR-20 APKWS</English>
         </Key>
@@ -96,12 +90,6 @@
         </Key>
         <Key ID="STR_hct_h60_weapons_N19xHydra70M229H60">
             <English>19x Hydra 70 M229 [H60]</English>
-        </Key>
-        <Key ID="STR_hct_h60_weapons_N4xAGM114KH60">
-            <English>4x AGM-114K [H60]</English>
-        </Key>
-        <Key ID="STR_hct_h60_weapons_N4xAGM114NH60">
-            <English>4x AGM-114N [H60]</English>
         </Key>
         <Key ID="STR_hct_h60_weapons_NextWeapon">
             <English>Next Weapon</English>
