@@ -15,6 +15,12 @@ if (hct_h60_flir_setting_animateTurret && {local _vehicle}) then {
   [_vehicle] call hct_h60_flir_fnc_syncAnimation;
 };
 
+// The HMD draws the FLIR's line of sight once the FLIR is deployed
+private _flirCue = parseNumber !(_vehicle getVariable ["hct_h60_flir_stowed", true]);
+if (((getUserMFDValue _vehicle) # USERMFDV_HMD_FLIRCUE) != _flirCue) then {
+  _vehicle setUserMFDValue [USERMFDV_HMD_FLIRCUE, _flirCue];
+};
+
 if (_vehicle getVariable ["hct_h60_flir_stowed", true]) then {
   private _bootTime = _vehicle getVariable ["hct_h60_flir_boot_time", -1];
   if (_bootTime == -1) then {
