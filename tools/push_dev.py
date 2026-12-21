@@ -2,13 +2,16 @@
 push_dev.py - build the mod from a named git ref and upload it to the
 Steam Workshop DEVELOPMENT BRANCH item.
 
-    python tools/push_dev.py --branch <ref> --note "what changed"
-    python tools/push_dev.py --branch <ref> --note-file notes.txt
-    python tools/push_dev.py --branch <ref> --note-from-changelog --bump           # usual dev push: 0.7.9.1 -> 0.7.9.2
-    python tools/push_dev.py --branch <ref> --note-from-changelog --version 0.7.9.1  # first push of a new cycle
-    python tools/push_dev.py --branch <ref> --note-from-changelog --bump --preview-note  # print the note and exit
-    python tools/push_dev.py --branch devbuild --note-from-fragments               # devbuild push: note = pending changelog fragments
-    python tools/push_dev.py --branch <ref> --note "..." --dry-run                  # build + verify, no upload
+    python tools/push_dev.py --branch devbuild                      # devbuild push
+    python tools/push_dev.py --branch devbuild --dry-run            # build + verify, no upload
+    python tools/push_dev.py --branch devbuild --preview-note       # print the change note to paste on Steam and exit
+    python tools/push_dev.py --branch <ref> --bump                  # branch push: 0.7.9.1 -> 0.7.9.2
+    python tools/push_dev.py --branch <ref> --version 0.7.9.1       # first push of a new cycle
+    python tools/push_dev.py --branch <ref> --note "what changed"   # upload this text as the note instead
+
+The Workshop change note is written by hand on Steam. The upload carries only
+the build's version and commit; the script prints the list of pull requests
+under test, in Steam's markup, to paste into the note afterwards.
 
 What it does, in order:
   1. with --bump/--version: refuses a dirty working tree, checks out <ref>,
@@ -205,42 +208,11 @@ def target_version(ref, args):
     return current, False
 
 
-def changelog_note(ref, version):
-    """Top block of CHANGELOG-DEV.md at <ref>, rendered as a Steam BBCode change note under <version>."""
-    header, items = top_block(show_file(ref, CHANGELOG))
-    if header.lower() == "unreleased" and version is None:
-        die("the top changelog block is **Unreleased** - pass --bump or --version to stamp it, "
-            "or --note to bypass the changelog")
-    label = fmt_version(version) if version else header
-    out = [
-        f"[h1]Dev build {label}[/h1]",
-        f"[i]{ref}[/i]",
-        "[list]",
-        *[f"[*]{linkify(item)}" for item in items],
-        "[/list]",
-    ]
-    return "\n".join(out)
-
-
-def fragments_note(ref, version):
-    """Change note from the changelog fragments pending at <ref>: everything
-    merged to Main since the last Stable plus, on the devbuild branch, the
-    labeled PRs' own fragments - i.e. exactly what this build changes for
-    players, with no hand-written note and no shared file to conflict in."""
-    items = fragments.pending_bullets(ref)
-    if not items:
-        die(f"no changelog fragments at {ref} (changelog/*.md) - nothing to put in the note; "
-            "use --note-from-prs or --note instead")
+def default_note(ref, version):
+    """What the upload itself carries: the build's version and branch stamp. The
+    change note proper is written by hand on Steam (see paste_note)."""
     label = fmt_version(version) if version else fmt_version(parse_version(show_file(ref, VERSION_FILE)))
-    out = [
-        f"[h1]Dev build {label}[/h1]",
-        f"[i]{ref}[/i]",
-        "Changes since the last Stable release:",
-        "[list]",
-        *[f"[*]{linkify(item)}" for item in items],
-        "[/list]",
-    ]
-    return "\n".join(out)
+    return f"[h1]Dev build {label}[/h1]\n[i]{ref}[/i]"
 
 
 def add_build_code(note, ref, sha):
@@ -258,24 +230,31 @@ def gh(*args):
     return r.stdout
 
 
-def prs_note(ref, version):
-    """Change note for a devbuild push: the open PRs labeled Ready for Testing.
-
-    That label list is exactly what the devbuild branch is generated from, so
-    the Workshop note tells testers precisely which PRs they are testing and
-    where to report findings."""
+def paste_note(ref, version):
+    """The change note to paste on Steam after a devbuild push: the open PRs
+    labeled Ready for Testing, which is exactly what the devbuild branch is
+    generated from, plus the open PRs each of them is stacked on (a stacked PR's
+    branch carries its parents, and only the top one wears the label)."""
     import json
-    prs = json.loads(gh("pr", "list", "--state", "open", "--label", TESTING_LABEL,
-                        "--json", "number,title"))
-    if not prs:
-        die(f"no open PRs carry the '{TESTING_LABEL}' label - nothing to list in the note")
+    prs = json.loads(gh("pr", "list", "--state", "open", "--limit", "200",
+                        "--json", "number,title,headRefName,baseRefName,labels"))
+    by_head = {p["headRefName"]: p for p in prs}
+    listed = {}
+    for p in prs:
+        if not any(l["name"] == TESTING_LABEL for l in p["labels"]):
+            continue
+        while p and p["number"] not in listed:
+            listed[p["number"]] = p["title"].strip()
+            p = by_head.get(p["baseRefName"])
+    if not listed:
+        return ""
     label = fmt_version(version) if version else fmt_version(parse_version(show_file(ref, VERSION_FILE)))
     out = [
         f"[h1]Dev build {label}[/h1]",
         f"[i]{ref}[/i]",
         "This test build contains the following changes under test - please report findings on the matching PR:",
         "[list]",
-        *[f"[*]{linkify('#' + str(p['number']))} - {p['title']}" for p in sorted(prs, key=lambda p: p["number"])],
+        *[f"[*]{linkify('#' + str(n))} - {listed[n]}" for n in sorted(listed)],
         "[/list]",
     ]
     return "\n".join(out)
@@ -379,22 +358,17 @@ def build(ref, version_override=None):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--branch", required=True, help="git ref to build (branch, tag, or sha)")
-    note = ap.add_mutually_exclusive_group(required=True)
-    note.add_argument("--note", help="Workshop change note text")
-    note.add_argument("--note-file", help="file containing the change note")
-    note.add_argument("--note-from-changelog", action="store_true",
-                      help="build the note from the top version block of CHANGELOG-DEV.md at <ref>")
-    note.add_argument("--note-from-prs", action="store_true",
-                      help=f"build the note from the open PRs labeled '{TESTING_LABEL}' (for devbuild pushes)")
-    note.add_argument("--note-from-fragments", action="store_true",
-                      help="build the note from the changelog fragments pending at <ref> (changelog/*.md)")
+    note = ap.add_mutually_exclusive_group()
+    note.add_argument("--note", help="upload this text as the Workshop change note (default: version and commit only)")
+    note.add_argument("--note-file", help="file containing the change note to upload")
     ver = ap.add_mutually_exclusive_group()
     ver.add_argument("--bump", action="store_true", help="increment the build digit of the version on <ref> and stamp it")
     ver.add_argument("--version", help="stamp this exact version (e.g. 0.7.9.1) - use for the first push of a cycle")
     ap.add_argument("--no-commit", action="store_true",
                     help="stamp the version into the build only, committing nothing - required for pushing the "
                          "regenerated devbuild branch, where commits would be wiped on the next rebuild")
-    ap.add_argument("--preview-note", action="store_true", help="print the change note and exit (no build, no upload)")
+    ap.add_argument("--preview-note", action="store_true",
+                    help="print the change note to paste on Steam (the PRs under test) and exit (no build, no upload)")
     ap.add_argument("--dry-run", action="store_true", help="build and verify, skip the upload")
     ap.add_argument("--yes", action="store_true", help="skip the confirmation prompt")
     ap.add_argument("--skip-build", action="store_true", help="upload whatever is in release/@H-60 (no checkout/build)")
@@ -409,22 +383,19 @@ def main():
         die("--no-commit needs an explicit --version: nothing is committed, so --bump would "
             "have no stamped base to count from")
 
-    if args.note_from_changelog:
-        note_text = changelog_note(args.branch, version if stamp else None)
-    elif args.note_from_prs:
-        note_text = prs_note(args.branch, version if stamp else None)
-    elif args.note_from_fragments:
-        note_text = fragments_note(args.branch, version if stamp else None)
-    elif args.note is not None:
+    if args.note is not None:
         note_text = args.note
-    else:
+    elif args.note_file:
         note_text = Path(args.note_file).read_text(encoding="utf-8")
+    else:
+        note_text = default_note(args.branch, version if stamp else None)
     if not note_text.strip():
         die("the change note is empty - describe what changed")
     if args.preview_note:
         # pre-stamp preview: shows the ref's current tip; a --bump/--version
         # push will show the stamp commit's code instead
-        print(add_build_code(note_text, args.branch, git("rev-parse", "--short", args.branch)))
+        text = paste_note(args.branch, version if stamp else None) or f"(no open PRs carry the '{TESTING_LABEL}' label)"
+        print(add_build_code(text, args.branch, git("rev-parse", "--short", args.branch)))
         return
 
     if not args.skip_build:
@@ -491,6 +462,10 @@ def main():
     with log.open("a", encoding="utf-8") as f:
         f.write(f"{time.strftime('%Y-%m-%d %H:%M')}  {args.branch}@{sha}  {count} PBOs  {note_text.strip().splitlines()[0]}\n")
     print("uploaded to the Workshop Dev branch.")
+    paste = paste_note(args.branch, version if stamp else None)
+    if paste:
+        print("\nChange note to paste on Steam:\n")
+        print(add_build_code(paste, args.branch, note_sha))
 
 
 if __name__ == "__main__":
