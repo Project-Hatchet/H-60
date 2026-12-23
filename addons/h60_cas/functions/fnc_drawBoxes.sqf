@@ -5,8 +5,8 @@
  * Writes the seven EICAS caution / advisory boxes (TM 1-1520-280-10, 2-79) from what is
  * active now. Called whenever a caution or an advisory comes, goes or is acknowledged.
  *
- * Cautions come from the vehicle's hct_h60_cas_cautions (fnc_updateCautions), each with the
- * box it belongs to. A box lists its newest caution first. What does not fit moves to the
+ * Cautions are the ones the aircraft's owner published, as this machine last took them
+ * (fnc_syncCautions), each with the box it belongs to. A box lists its newest caution first. What does not fit moves to the
  * lower right box, the overflow box, which also has cautions of its own. Unacknowledged
  * cautions sort above acknowledged ones, so each box needs one value for its yellow bars:
  * how many lines from the top are unacknowledged.
@@ -45,9 +45,9 @@ private _writeValue = {
     if ((_values # _slot) != _value) then { _vehicle setUserMFDValue [_slot, _value] };
 };
 
-// Active cautions as [state, sequence, text, box]: sorted descending this is unacknowledged
-// (state 2) before acknowledged (1), and the newest first within each
-private _active = +((values (_vehicle getVariable ["hct_h60_cas_cautions", createHashMap])) select {(_x # 0) > 0});
+// Active cautions as [state, sequence, text, box, time]: sorted descending this is
+// unacknowledged (state 2) before acknowledged (1), and the newest first within each
+private _active = +((_vehicle getVariable ["hct_h60_cas_shown", [-1, [], []]]) # 1);
 _active sort false;
 
 private _writeCautionBox = {

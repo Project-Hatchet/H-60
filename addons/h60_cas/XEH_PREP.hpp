@@ -13,3 +13,6 @@ PREP(updateOverlayList);
 PREP(testBoxes);
 PREP(drawBoxes);
 PREP(pageBox);
+PREP(publishCautions);
+PREP(syncCautions);
+PREP(ackCautions);
