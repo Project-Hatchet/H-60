@@ -31,12 +31,13 @@
         };
         //Tail rotor pitch 7.0 deg + 16 deg per collective - 14.9 deg per pedal, on the 36.5 / 4.5 deg
         //stops: the base and the collective part. The pedal's part is the pedal plus PedalToYaw.
+        //0.5 of the mixing unit's {0, 0.844}, {1, -0.156}, so the pilot flies the other half. Flown 2026-12-23.
         class CollectiveToYaw {
             source  = "collective";
             target  = "yaw";
             table[] = {
-                { 0.0,  0.844},
-                { 1.0, -0.156}
+                { 0.0,  0.422},
+                { 1.0, -0.078}
             };
         };
         //-0.16 deg A1s per deg of collective pitch: left cyclic with collective
@@ -162,8 +163,10 @@
     //Keyboard and mouse rate command: control per deg/s of rate error
     pidRateCommandPitch[] = {0.03045, 0.1523, 0.0003045, 1.0};
     pidRateCommandRoll[]  = {0.014, 0.07, 0.00014, 1.0};
-    pidRateCommandYaw[]   = {0.08797, 0.2199, 0.0008797, 1.0};
-    //Auto-pedal - the pilot's feet: the limit is the whole pedal (the hover alone takes 0.41 left). Aero: its
+    //Yaw: a held key turns the nose at the same rate either way in the hover, the AH-64D's row. No ki: it only
+    //builds on the side with the travel left. Flown 2026-12-23.
+    pidRateCommandYaw[]   = {0.03, 0, 0.035, 1.0};
+    //Auto-pedal - the pilot's feet: the limit is the whole pedal (the hover alone takes 0.35 left). Aero: its
     //third value is pedal per deg/s of yaw rate, its limit keeps a full-power acceleration off the pedal stop
     pidAutoPedalHdg[]   = {0.04399, 0.008797, 0.04399, 1.00};
     pidAutoPedalNtt[]   = {0.06598, 0.03519, 0.04399, 1.00};   //kp half the AH-64D's - hitched into NTT
