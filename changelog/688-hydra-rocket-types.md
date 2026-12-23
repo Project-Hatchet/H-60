@@ -1,0 +1,3 @@
+- Add Hydra 70 rocket pods by warhead: M151 high explosive, M282 high explosive incendiary and M278 infrared illumination, alongside the M229; pick them in the loadout menu
+- The Hydra rockets are now our own, from the AH-64D: its rocket models, motor smoke, flight behaviour and sounds; the M229 no longer fires the game stock rocket
+- The rocket pylon picture on the weapons page shows the rocket type: 6PD for the M151, 6RC for the M229, 6MP for the M282, 6IR for the M278

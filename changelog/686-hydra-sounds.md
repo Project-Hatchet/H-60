@@ -1,0 +1,3 @@
+- The rocket pod has new sounds from the AH-64D: launch sounds at every distance for the Hydra and APKWS, and an in-flight sound, fly-by and explosion for the APKWS
+- The rocket weapon is now named M261, after its pod; M299 is the Hellfire launcher
+- Fix Ripple firing only one rocket when using the Fire Selected Weapon key: holding the key now keeps firing, as it does with the guns

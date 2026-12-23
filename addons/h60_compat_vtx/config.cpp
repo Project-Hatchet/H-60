@@ -13,7 +13,7 @@ class CfgPatches {
         units[] = {"vtx_HH60", "vtx_hook", "vtx_hook_helper", "vtx_MH60M", "vtx_MH60M_DAP", "vtx_MH60M_DAP_MLASS", "vtx_MH60S", "vtx_MH60S_GAU21L", "vtx_MH60S_Pylons", "vtx_MH60S_Pylons_GAU21L", "vtx_pylon", "vtx_S70i", "vtx_stretcher_1", "vtx_stretcher_2", "vtx_stretcher_3", "vtx_stretcher_item", "vtx_uh60_doorgunner", "vtx_uh60_pilot", "vtx_UH60M", "vtx_UH60M_MEDEVAC", "vtx_UH60M_SLICK"};
         weapons[] = {"vtx_stretcher_item"};
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"hct_h60_config", "hct_uh60m", "hct_s70i", "hct_hh60", "hct_mh60m", "hct_mh60s", "hct_h60_doorguns", "hct_h60_weapons", "hct_h60_misc", "hct_h60_hoist", "hct_h60_stretcher", "hct_h60_helisim", "hct_h60_sounds", "hct_h60_mfd", "hct_h60_fms", "hct_h60_flir", "hct_h60_cas", "hct_h60_ui", "hct_h60_jvmf", "hct_h60_anvishud", "hct_h60_ground", "hct_h60_ace_viv"};
+        requiredAddons[] = {"hct_h60_config", "hct_uh60m", "hct_s70i", "hct_hh60", "hct_mh60m", "hct_mh60s", "hct_h60_doorguns", "hct_h60_weapons", "hct_h60_cannon", "hct_h60_hellfire", "hct_h60_hydra", "hct_h60_misc", "hct_h60_hoist", "hct_h60_stretcher", "hct_h60_helisim", "hct_h60_sounds", "hct_h60_mfd", "hct_h60_fms", "hct_h60_flir", "hct_h60_cas", "hct_h60_ui", "hct_h60_jvmf", "hct_h60_anvishud", "hct_h60_ground", "hct_h60_ace_viv"};
         author = "";
         authors[] = {""};
         VERSION_CONFIG;
