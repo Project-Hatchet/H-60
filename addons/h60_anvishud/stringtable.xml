@@ -25,21 +25,13 @@
             <English>The mode which the HMD will start on. Default: Off</English>
             <Chinesesimp>HMD启动模式 默认值:关</Chinesesimp>
         </Key>
-        <Key ID="STR_hct_h60_ANVISHUD_ImperialDecluttered">
-            <English>Imperial Decluttered</English>
-            <Chinesesimp>英制部分功能</Chinesesimp>
+        <Key ID="STR_hct_h60_ANVISHUD_Imperial">
+            <English>Imperial</English>
+            <Chinesesimp>英制</Chinesesimp>
         </Key>
-        <Key ID="STR_hct_h60_ANVISHUD_ImperialFull">
-            <English>Imperial Full</English>
-            <Chinesesimp>英制全功能</Chinesesimp>
-        </Key>
-        <Key ID="STR_hct_h60_ANVISHUD_MetricDecluttered">
-            <English>Metric Decluttered</English>
-            <Chinesesimp>公制部分功能</Chinesesimp>
-        </Key>
-        <Key ID="STR_hct_h60_ANVISHUD_MetricFull">
-            <English>Metric Full</English>
-            <Chinesesimp>公制全功能</Chinesesimp>
+        <Key ID="STR_hct_h60_ANVISHUD_Metric">
+            <English>Metric</English>
+            <Chinesesimp>公制</Chinesesimp>
         </Key>
         <Key ID="STR_hct_h60_anvishud_SettingsCategory">
             <English>HMD</English>

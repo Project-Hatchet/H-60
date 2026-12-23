@@ -17,3 +17,6 @@ class Velocity
 #include "rollbar.hpp"
 #include "altscale.hpp"
 #include "trimball.hpp"
+#ifdef HUD_MH_CUES
+#include "cues.hpp"
+#endif

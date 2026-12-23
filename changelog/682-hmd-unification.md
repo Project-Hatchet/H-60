@@ -1,0 +1,5 @@
+- The MH-60M variants now use the same helmet display as every other H-60, the HUD-24T layout, with their extras on top: the waypoint home plate and name, the FLIR line-of-sight triangle (with laser ticks) and the weapon aiming marks with the weapon's name and rounds
+- The MH-60M's old helmet display is retired, and with it the DVE hover page, the airport corner markers and the two decluttered modes
+- The FLIR triangle on the MH-60M display now shows only once the FLIR is deployed
+- The HMD Default Mode setting is now Off, Imperial or Metric and works on every variant: it never applied to the UH-60M, S-70i or HH-60, which always started with the display off. **A default of "Imperial Decluttered" or "Metric Decluttered" needs setting again**
+- The FMS has one HUD page for every variant (OFF, IMPERIAL, METRIC, BRT, DIM)

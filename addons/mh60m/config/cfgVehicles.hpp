@@ -29,8 +29,8 @@ class HCT_MFD_1_ARMED;
 class HCT_MFD_2_ARMED;
 class HCT_MFD_3_ARMED;
 class HCT_MFD_4_ARMED;
-class ANVISHUD;
-class ANVISHUD_COPILOT;
+class NVGHUD_MH;
+class NVGHUD_MH_COPILOT;
 class HCT_CLOCK;
 class HCT_ESIS_Horizon;
 class HCT_ESIS_Misc;
@@ -105,7 +105,7 @@ class CfgVehicles {
         {
             class CopilotTurret: CopilotTurret {
                 class MFD {
-                    class ANVISHUD: ANVISHUD_COPILOT {};
+                    class NVGHUD: NVGHUD_MH_COPILOT {};
                 };
             };
             class MainTurret: MainTurret {};
@@ -142,7 +142,7 @@ class CfgVehicles {
             class HCT_MFD_4_CMWS :      HCT_MFD_4_CMWS {};
             class HCT_MFD_4_Monospace : HCT_MFD_4_Monospace {};
             class HCT_MFD_4_Bold :      HCT_MFD_4_Bold {};
-            class ANVISHUD: ANVISHUD {};
+            class NVGHUD: NVGHUD_MH {};
             class HCT_CLOCK: HCT_CLOCK {};
             class HCT_ESIS_Horizon: HCT_ESIS_Horizon {};
             class HCT_ESIS_Misc: HCT_ESIS_Misc {};
@@ -222,7 +222,7 @@ class CfgVehicles {
         {
             class CopilotTurret: CopilotTurret {
                 class MFD {
-                    class ANVISHUD: ANVISHUD_COPILOT {};
+                    class NVGHUD: NVGHUD_MH_COPILOT {};
                 };
             };
             // DAP cabin (Riverman rulings 2026-09-07/18): the base M's cabin cargo
@@ -256,7 +256,7 @@ class CfgVehicles {
             class HCT_MFD_4_CMWS :      HCT_MFD_4_CMWS {};
             class HCT_MFD_4_Monospace : HCT_MFD_4_Monospace {};
             class HCT_MFD_4_Bold :      HCT_MFD_4_Bold {};
-            class ANVISHUD: ANVISHUD {};
+            class NVGHUD: NVGHUD_MH {};
             class HCT_CLOCK: HCT_CLOCK {};
             class HCT_ESIS_Horizon: HCT_ESIS_Horizon {};
             class HCT_ESIS_Misc: HCT_ESIS_Misc {};
