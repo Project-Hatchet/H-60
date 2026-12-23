@@ -10,6 +10,7 @@ PREP(canUnfold);
 PREP(ccLockSeats);
 PREP(ccSwap);
 PREP(ccSwapLocks);
+PREP(checkAccumulator);
 PREP(fold);
 PREP(foldInstant);
 PREP(foldFreeze);
