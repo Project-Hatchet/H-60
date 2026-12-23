@@ -17,6 +17,7 @@
 IS_EITHER_PILOT;
 
 if (!hct_h60_flir_controllable) exitWith {};
+if (call hct_h60_flir_otherPilotHasControl) exitWith {};
 
 private _currentWaypointIndex = currentWaypoint group player;
 private _waypoints = waypoints group player;
