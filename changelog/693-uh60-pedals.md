@@ -1,0 +1,3 @@
+- Pedals: centered pedals hold the nose straight on the ground with the collective down, the hover takes about a third left pedal, neutral is at 90 kt, and more speed takes progressively more left pedal
+- Pulling collective now needs some left pedal: the automatic collective-to-pedal mixing is cut in half
+- Auto pedal: a held pedal key turns the nose at the same rate left and right in the hover
