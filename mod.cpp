@@ -1,7 +1,7 @@
 name = "H-60 pack - Stable Version";
 picture = "logo_vtx_ca.paa";
 actionName = "Guide";
-action = "https://uh-60m.gitbook.io/workspace/guides/getting-started";
+action = "https://project-hatchet.github.io/H60-Manual/";
 description = "H-60 pack - Stable Version";
 logo = "logo_vtx_ca.paa";
 logoOver = "logo_vtx_ca.paa";

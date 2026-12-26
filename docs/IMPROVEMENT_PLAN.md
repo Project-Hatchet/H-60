@@ -3,7 +3,7 @@
 **Prepared:** 2026-08-16 · **Basis:** deep dives of the AH-64D Official Project repo (local clone @ `6babb893`, 2026-07-01) and the PGS MH-47G tree, plus a full audit of H-60 @ `Main` (`ceef447`, v0.7.7.4).
 **Companion doc:** the "Snow game plan" (base-class consolidation) is folded in as Phase 1 *with corrections* — see §Phase 1; do not implement that file as written.
 **Updated:** 2026-10-08 — status sweep after HeliSim arrived early.
-**Updated:** 2026-12-12 — status sweep at Main `4e09ccf`. Phases 0 to 3 are complete, HeliSim is on Main, and Phase 4's structural work is done. The status table, the HeliSim note, and the Phase 2, 3 and 4 sections are refreshed; Phase 5 and 6 keep their original text with a status note.
+**Updated:** 2026-12-26 — Stable 0.8.0 release. Last status sweep 2026-12-12 at Main `4e09ccf`. Phases 0 to 3 are complete, HeliSim is on Main, and Phase 4's structural work is done. The status table, the HeliSim note, and the Phase 2, 3 and 4 sections are refreshed; Phase 5 and 6 keep their original text with a status note.
 
 **Reading older sections.** Sections written before 2026-11 use the names of their time. The `vtx` to `hct` rename (#668, ruled 2026-11-15) changed every identifier, and the addon folders were renamed: `vtx_H60_base` is now `hct_H60_base`, `uh60_config` is `h60_config`, `UH60` is `uh60`, `H60_SFX` is `h60_sounds`, `uh60_<x>` is `h60_<x>`. File paths inside the PBOs still read `z\vtx\addons\...`. `docs/ARCHITECTURE.md` describes the tree as it is now.
 
@@ -15,14 +15,14 @@
 |---|---|---|
 | 0 — Correctness fixes | **Complete** | Stable 0.7.9 (2026-09-04) |
 | 1 — Base-class consolidation + asset/config split | **Complete** | Stable 0.7.10 (2026-10-06): PRs #603, #607, #608, #609 and the tidy PR |
-| HeliSim (unplanned, arrived 2026-10) | **On Main** — #632 (2026-10-09), now at Core 1.6.0.0 (#672, 2026-12-12) | Dev branch only so far; ships as Stable **0.8.0**. Replaces the old engine, flight-director and flight-model addons and the vanilla flight model. Since #672, Core also owns ground contact and the wheels. See §HeliSim |
+| HeliSim (unplanned, arrived 2026-10) | **Shipped** — #632 (2026-10-09), Core 1.6 (#672, 2026-12-12), pedal refit (#693) | Stable **0.8.0** (2026-12), requires HeliSim Core 1.6.1. Replaces the old engine, flight-director and flight-model addons and the vanilla flight model. Since #672, Core also owns ground contact and the wheels. See §HeliSim |
 | 2 — Delete first | **Complete** (2026-10-09) | #637 case fixes, #638 dead files, #639 comment cleanup, #640 textures, merged into the HeliSim branch and carried to Main by #632. As-built record: `docs/phase-2/PHASE_2_PLAN.md` |
 | 3 — HEMTT + CI | **Complete** | #651 to #662 (2026-10): HEMTT builds the pack, CI runs on Linux, `tools/validate_tree.py` runs in CI, dev and Stable builds use HEMTT. #667 (2026-11-14): changelog fragments. #668 (2026-12-10): the folder renames, the split into a common base plus one PBO per airframe, SCons retired, zero HEMTT warnings. `docs/phase-3/PHASE_3_PLAN.md` |
 | 4 — Conventions | **Structural work complete** (2026-12-12). One optional item open: `remoteExec` to CBA events | Most of it arrived early in #668. Then #673 (tidy), the Core name check, and #675 (the cockpit moved into `h60_hatchet`). `docs/phase-4/PHASE_4_PLAN.md` |
 | 5 — Systems | **Planning.** 5.1 superseded by HeliSim Core; 5.3 largely superseded; 5.4 half-shipped (hoist operator role #627/#630) | No detailed plan yet |
 | 6 — Process & docs | Partly delivered along the way: `docs/ARCHITECTURE.md`, `docs/RELEASE.md`, changelog fragments, CI validators | The rest not started |
 
-**Release state.** The last Stable is 0.7.10. Everything since is on the Dev branch as 0.8.0.x. Stable 0.8.0 is on hold until HeliSim Core 1.6 is released, because the pack now requires it. Its bookkeeping goes in one `release/0.8.0` PR (`docs/RELEASE.md`).
+**Release state.** The last Stable is 0.8.0 (2026-12), which carries HeliSim, the Phase 2 to 4 work, the `vtx` to `hct` rename, the CAS rework, the single helmet display and the Hydra rocket types. It requires HeliSim Core 1.6.1. The next Dev builds are 0.8.1.x unless `tools/devbuild.json` names another number.
 
 **Branching.** One track: branches cut from Main, one small PR each, a changelog fragment on every PR that touches `addons/`. Docs and tooling may be pushed directly by an admin. The two-track arrangement of the 0.8 cycle ended when #632 merged.
 

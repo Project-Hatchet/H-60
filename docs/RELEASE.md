@@ -43,7 +43,7 @@ Then:
 python tools/build_stable.py --branch Main
 ```
 
-runs `hemtt release` (unsigned, archived), verifies 25 PBOs whose headers all carry the release version, confirms the repo-root Stable `mod.cpp` is the one shipped and that no signatures slipped in, and copies the mod folder and the versioned zip to `OneDrive\Documents\Hatchet\H-60\Releases\Stable Branch\<version>\`. `--dest` overrides the folder, `--force` replaces an existing one.
+runs `hemtt release` (unsigned, archived), verifies one PBO per addon folder, each with a header that carries the release version, confirms the repo-root Stable `mod.cpp` is the one shipped and that no signatures slipped in, and copies the mod folder and the versioned zip to `OneDrive\Documents\Hatchet\H-60\Releases\Stable Branch\<version>\`. `--dest` overrides the folder, `--force` replaces an existing one.
 
 By hand, in this order:
 
