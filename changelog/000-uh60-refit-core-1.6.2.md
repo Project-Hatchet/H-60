@@ -1,0 +1,4 @@
+- UH-60 refit: a small stick move gives the same response at every airspeed, forward, aft, left and right, and softer than before
+- UH-60: the collective-to-yaw mixing holds a hover with the pedals centered, set at 18,250 lb
+- UH-60 (NOT FLOWN): held keys ask for 25 deg/s in pitch and 27 in roll, from 60 and 120; the pedals stay at 45. The SAS, hold and auto pedal gains are resized to match
+- Needs HeliSim Core 1.6.2

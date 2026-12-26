@@ -336,14 +336,17 @@
 #define AUTOPEDAL_FEEL               0.01    //pedal per deg/s of yaw left - foot settles where the yaw stops
 #define AUTOPEDAL_FOOT_ARRIVED        0.01    //foot this close to the pedal it eases to is on it
 #define AUTOPEDAL_HDG_SETTLE_DPS      2.0     //deg/s - under it the yaw has stopped
+//A pedal key's tap in the hover moves the heading held; down longer than TAP_TIME it is a turn
+#define AUTOPEDAL_TAP_DEG             1.0     //deg
+#define AUTOPEDAL_TAP_TIME            0.25    //s
+
 //Auto-pedal on the wheels (TAXI, by the squat switch), on the air's loops: the heading held under NTT_SPD,
-//the nose on the direction of travel above it. A held pedal asks one steady rate, no tap; held through lift-off
-//it blends into the air's by AUTOTAXI_BLEND_FT. FOOT_GAIN goes by weight on wheels, the value at static load to
+//the nose on the direction of travel above it. A held pedal asks one steady rate, the pack's autoPedalTaxiRate,
+//no tap; held through lift-off it blends into the air's by AUTOTAXI_BLEND_FT. FOOT_GAIN goes by weight on wheels, the value at static load to
 //the air's as the squat strut unloads: the pedal turns the UH-60 107 deg/s2 per pedal in the hover, 37 on its
 //wheels, with no yaw damping there (2026-12-11 flight logs).
 //The heading held is the one a released turn stops on: the foot on the pedal it eases to AND the yaw
 //stopped, where the hover takes either.
-#define AUTOPEDAL_TAXI_RATE           20.0    //deg/s a held pedal asks for on the wheels
 #define AUTOPEDAL_TAXI_FOOT_GAIN      3.0     //the foot's loops, ease and pace at static load, times the air's
 #define AUTOPEDAL_TAXI_SPD            1.0     //m/s ground speed - below it the aircraft is stopped
 #define AUTOPEDAL_TAXI_STOP_TIME      2.0     //s after release - a turn still going is held where it is
@@ -360,13 +363,14 @@
 #define RIGID_BODY_RATE_MAX_ROLL      240.0   //deg/s
 #define RIGID_BODY_RATE_MAX_YAW       240.0    //deg/s
 #define RIGID_BODY_SPEED_MAX          128.6   //m/s, 250 kt - the rotor and drag tables stop at 180 kt
+//A control's hand-off (inputScheme): the travel, of -1..1, a stick, pedal, lever or mouse has to move from where it rested to take
+//its axis from the keys or auto pedal
+#define INPUT_TAKE_TRAVEL             0.01
 //RATE COMMAND, keyboard and mouse cyclic, and the pedal under auto pedal. The control commands a rate and
 //releasing it holds the attitude. It is driven from the error between the commanded rate and the measured body rate.
+//The rates are the pack's rateCommandPitch[] / Roll[] / Yaw[].
 #define RATECMD_TAP_TIME              0.15    //s - a key down no longer than this is a tap
-#define RATECMD_RATE_TAP              15.0    //deg/s while it is a tap
-#define RATECMD_RATE_HOLD_PITCH       60.0    //deg/s once it is a hold, and at full mouse travel
-#define RATECMD_RATE_HOLD_ROLL        120.0   //deg/s
-#define RATECMD_RATE_HOLD_YAW         45.0    //deg/s
+#define RATECMD_EASE_YAW              30.0    //deg/s2 - in the hover a held pedal's rate builds from nothing at this, a pilot easing in
 #define RATECMD_DEADBAND              0.02    //control travel below this is released
 #define RATECMD_HOLD_GAIN             2.0     //deg/s commanded per deg off the held attitude
 #define RATECMD_COAST                 0.2     //s of the rate at release added to the held attitude
@@ -382,6 +386,21 @@
 #define AUTOTAXI_CYCLIC_MAX           0.30    //most cyclic the taxi speed is held with
 #define AUTOTAXI_HAND_TIME            0.25    //s - the hand moves the cyclic over this, but for the takeoff hold's loop
 #define AUTOTAXI_BLEND_FT             50.0    //ft AGL - by here a rolling takeoff's forward key, and a pedal held through lift-off, is all the air's rate
+
+//TRIM SOLVE, an aircraft placed running in the air: Newton's method on the collective and the cyclic and pedal trim
+#define TRIM_SOLVE_ITERATIONS         10      //most steps it takes
+#define TRIM_SOLVE_DELTA              0.001   //control travel a control is moved to find its effect
+#define TRIM_SOLVE_STEP_MAX           0.15    //most control travel one step moves a control
+#define TRIM_SOLVE_DONE               0.0001  //control travel - the largest move of a step under this is trimmed
+#define TRIM_SOLVE_LIFT_TOL           0.001   //of the weight - lift this close to it holds the aircraft up
+#define TRIM_SOLVE_BISECTIONS         14      //halvings to find the collective at the torque limit
+#define TRIM_SEED_KTS_STEP            5.0     //kt - too heavy to hold level, the airspeed is raised by this until it can
+#define TRIM_SEED_KTS_MAX             80.0    //kt - and no further than this
+
+//An aircraft spawned in the air with nobody aboard goes on the ground (bmkhs_fnc_corePlaceEmpty)
+#define PLACE_EMPTY_WAIT              1.0     //s - held where it spawned this long, for a script to put a crew in
+#define PLACE_EMPTY_HEIGHT            0.5     //m - above the surface under it by more than this is in the air
+#define PLACE_EMPTY_RANGE             5000.0  //m - how far below it a roof or a deck is looked for
 
 //Force-vector debug drawing. This was previously #ifdef __A3_DEBUG__, which is dead
 //code under HEMTT - that macro is hardcoded to 0 in a lookup the #ifdef existence

@@ -1,0 +1,24 @@
+Cyclic tables as the pack has them.
+8165 kg, 0 ft. Static: moments in kNm, negative = stable / damped. Flown: degrees off trim, controls held, SAS damping.
+   40 kt | pitch per deg  -0.24, yaw per deg  -1.04 | damping per deg/s: pitch -1.373 roll -1.168 yaw -0.357
+         | pitch, every 4 s: +0.0 +0.4 -0.0 -0.3 -0.4 -0.2 +0.1 +0.3 +0.4 +0.2 -0.2
+         | sideslip, every 2 s: +5.0 +0.5 -0.6 -0.2 -0.1 -0.1 -0.1 -0.1 -0.1 -0.1 -0.1
+   70 kt | pitch per deg  -0.60, yaw per deg  -2.41 | damping per deg/s: pitch -1.756 roll -1.361 yaw -0.614
+         | pitch, every 4 s: +0.0 +0.2 -0.1 -0.3 -0.2 +0.1 +0.3 +0.2 -0.1 -0.3 -0.2
+         | sideslip, every 2 s: +5.0 -0.5 -0.2 -0.3 -0.3 -0.3 -0.2 -0.0 +0.1 +0.1 +0.2
+   90 kt | pitch per deg  -1.04, yaw per deg  -3.32 | damping per deg/s: pitch -2.027 roll -1.513 yaw -0.636
+         | pitch, every 4 s: +0.0 +0.2 -0.0 -0.2 -0.2 -0.1 +0.1 +0.2 +0.2 +0.0 -0.1
+         | sideslip, every 2 s: +5.0 -0.1 -0.1 -0.2 -0.2 -0.2 -0.2 -0.2 -0.2 -0.1 -0.0
+  100 kt | pitch per deg  -1.20, yaw per deg  -3.99 | damping per deg/s: pitch -2.168 roll -1.592 yaw -0.691
+         | pitch, every 4 s: +0.0 +0.2 -0.0 -0.2 -0.2 -0.1 +0.1 +0.2 +0.1 -0.0 -0.1
+         | sideslip, every 2 s: +5.0 -0.6 -0.1 -0.2 -0.2 -0.2 -0.1 -0.1 -0.1 -0.0 +0.0
+  120 kt | pitch per deg  -1.47, yaw per deg  -5.53 | damping per deg/s: pitch -2.385 roll -1.693 yaw -0.811
+         | pitch, every 4 s: +0.0 +0.1 +0.0 -0.1 -0.1 -0.1 -0.0 +0.1 +0.1 +0.1 -0.0
+         | sideslip, every 2 s: +5.0 -0.3 -0.1 -0.1 -0.1 -0.1 -0.1 -0.1 -0.0 -0.0 +0.0
+  130 kt | pitch per deg  -1.65, yaw per deg  -6.40 | damping per deg/s: pitch -2.433 roll -1.676 yaw -0.882
+         | pitch, every 4 s: +0.0 +0.1 -0.0 -0.1 -0.1 -0.0 +0.1 +0.1 +0.1 -0.0 -0.1
+         | sideslip, every 2 s: +5.0 -0.2 -0.1 -0.1 -0.1 -0.1 -0.1 -0.0 -0.0 +0.0 +0.0
+  140 kt | pitch per deg  -1.73, yaw per deg  -7.45 | damping per deg/s: pitch -2.431 roll -1.639 yaw -0.967
+         | pitch, every 4 s: -0.0 +0.1 -0.1 -0.1 -0.1 +0.0 +0.1 +0.1 +0.0 -0.0 -0.1
+         | sideslip, every 2 s: +5.0 -0.1 -0.0 -0.0 -0.0 -0.0 -0.0 -0.0 -0.0 -0.0 +0.0
+Flown stable at every speed checked.

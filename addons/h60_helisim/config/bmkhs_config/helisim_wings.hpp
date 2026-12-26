@@ -42,9 +42,9 @@
         };
     };
 
-    //Stabilator incidence, deg TE down negative - by airspeed (kts). One row: no collective term.
+    //Stabilator incidence, deg TE down negative - first row airspeed, kt. One row under it: no collective term.
     //Placard: 40 at 45, 30 at 60, 20 at 80, 10 at 100, 0 at 150.
-    //-----------------------Coll-     30     40     50   57.5     80   82.5    100    115    120    140    150    160    165    180
     heliSimStabTable[] =    {
-                         {0.00, -40.00, -40.00, -36.67, -32.50, -20.00, -18.75, -10.00,  -7.00,  -6.00,  -2.00,   0.00,   0.00,   0.00,   0.00}
+                         {"A/S", 30.00,  40.00,  50.00,  57.50,  80.00,  82.50, 100.00, 115.00, 120.00, 140.00, 150.00, 160.00, 165.00, 180.00}
+                        ,{0.00, -40.00, -40.00, -36.67, -32.50, -20.00, -18.75, -10.00,  -7.00,  -6.00,  -2.00,   0.00,   0.00,   0.00,   0.00}
                         };

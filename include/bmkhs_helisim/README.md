@@ -4,7 +4,7 @@ A copy of the HeliSim Core headers `h60_helisim` includes, committed so the H-60
 with nothing but `hemtt build` - no submodule, no junction, no setup step. HEMTT resolves
 `\bmkhs_helisim\...` from this `include\` folder, beside `x\cba` and `z\ace`.
 
-**Matches HeliSim Core 1.6.0.0.**
+**Matches HeliSim Core 1.6.2.0,** and requires it: the cyclic's lift tables, the stabilator table's speeds, the keys' rates and the hub's ground effect are read by 1.6.2.0 and not before.
 
 **Do not edit these files here.** Change them in HeliSim Core, then copy them back over.
 The procedure is in HeliSim Core's `docs/AIRCRAFT_GUIDE.md` under

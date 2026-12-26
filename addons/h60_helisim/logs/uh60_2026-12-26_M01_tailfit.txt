@@ -1,0 +1,55 @@
+8165 kg, 0 ft. Full left pedal for 60 deg/s in the hover: lift 0.5828, the pack had 0.5859. Zero pedal on the ground: 0.0618. The hover needs 0.2613: pedal -0.186.
+Level flight on the targets file's pedalCurve:
+   kt | pedal  | full left  zero       full right
+    0 | -0.186 | +0.6649    +0.2407    -0.1834
+   20 | -0.101 | +0.5939    +0.2319    -0.1301
+   40 | -0.030 | +0.8311    +0.3549    -0.1213
+   70 | +0.022 | +0.6968    +0.2405    -0.2159
+   90 | +0.000 | +0.9059    +0.2219    -0.4622
+  100 | -0.032 | +0.5556    +0.1307    -0.2941
+  120 | -0.129 | +0.5112    +0.0625    -0.3863
+  130 | -0.188 | +0.4782    +0.0213    -0.4357
+  140 | -0.250 | +0.4533    -0.0145    -0.4822
+
+            liftCoefTable[] =
+            {
+             {"A/S",       0,      20,      40,      70,      90,     100,     120,     130,     140}
+            ,{-1.00,  0.6649,  0.5939,  0.8311,  0.6968,  0.9059,  0.5556,  0.5112,  0.4782,  0.4533}
+            ,{ 0.00,  0.2407,  0.2319,  0.3549,  0.2405,  0.2219,  0.1307,  0.0625,  0.0213, -0.0145}
+            ,{ 1.00, -0.1834, -0.1301, -0.1213, -0.2159, -0.4622, -0.2941, -0.3863, -0.4357, -0.4822}
+            };
+
+            dragCoefTable[] =
+            {
+             {"A/S",      0,     20,     40,     70,     90,    100,    120,    130,    140}
+            ,{-1.00, 0.0455, 0.0391, 0.0466, 0.0386, 0.0435, 0.0311, 0.0284, 0.0261, 0.0252}
+            ,{ 0.00, 0.0259, 0.0239, 0.0288, 0.0238, 0.0238, 0.0197, 0.0189, 0.0189, 0.0195}
+            ,{ 1.00, 0.0163, 0.0193, 0.0203, 0.0181, 0.0173, 0.0162, 0.0171, 0.0188, 0.0198}
+            };
+helisim_simpleRotor.hpp: liftCoefTable[] (type tail) written, 27 cells changed, logged to G:/H-60/addons/h60_helisim/logs/uh60_fit_2026-12-26.log
+helisim_simpleRotor.hpp: dragCoefTable[] (type tail) written, 7 cells changed, logged to G:/H-60/addons/h60_helisim/logs/uh60_fit_2026-12-26.log
+
+Check, the new rows in place:
+On the ground, the collective full down, the rotor at operating speed, 8165 kg, zero pedal: the main rotor -13.88 kNm, the tail 13.87, -0.007 left over, + nose left.
+   kt | pedal, the curve's | sideslip | torque
+    0 | -0.186   -0.186   |  +0.0    |  80.9% 
+   20 | -0.101   -0.101   |  +0.0    |  63.1% 
+   40 | -0.031   -0.030   | +21.0    |  48.2% 
+   70 | +0.022   +0.022   |  +2.5    |  45.0% 
+   90 | +0.000   +0.000   |  -0.5    |  46.8% 
+  100 | -0.032   -0.032   |  -0.5    |  50.7% 
+  120 | -0.129   -0.129   |  -0.5    |  62.6% 
+  130 | -0.188   -0.188   |  -0.5    |  70.7% 
+  140 | -0.250   -0.250   |  -0.5    |  82.0% 
+Hover, trim pedal -0.186, the most yaw rate held 2.5 s, deg/s, left / right by pilot input (full left sets 60):
+  0.25:  18 /  25 | 0.50:  41 /  77 | 0.75:  57 / 140 | 1.00:  69 / 190
+Yaw, the most reached in 1.5 s from the trim, left / right deg/s, by pilot input. Read, not fitted:
+   kt |      0.25 |      0.50 |      0.75 |      1.00
+   20 |  10 /  14 |  25 /  44 |  35 /  81 |  44 /  95
+   40 |   8 /   9 |  16 /  28 |  23 /  64 |  28 /  78
+   70 |   7 /   8 |  14 /  31 |  21 /  42 |  27 /  45
+   90 |   9 /  11 |  19 /  27 |  27 /  37 |  33 /  41
+  100 |   6 /   7 |  12 /  16 |  18 /  25 |  23 /  31
+  120 |   6 /   6 |  11 /  13 |  16 /  20 |  21 /  26
+  130 |   5 /   6 |  11 /  12 |  16 /  19 |  20 /  24
+  140 |   5 /   6 |  10 /  12 |  15 /  18 |  20 /  23
