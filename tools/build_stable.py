@@ -12,7 +12,7 @@ What it does, in order:
   3. runs `hemtt release` - unsigned and archived per .hemtt/project.toml;
      the version is read from addons/h60_main/script_version.hpp at <ref>, so a
      Stable build needs the release PR merged first (BUILD must be 0)
-  4. verifies: 25 fresh PBOs, every PBO header stamped with that version,
+  4. verifies: one fresh PBO per addon folder, every PBO header stamped with that version,
      no .bisign (signing is done by hand), the repo-root Stable mod.cpp
   5. copies the mod folder to <dest>\\@H-60 and the versioned zip beside it,
      then prints the signing checklist
