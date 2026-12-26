@@ -70,6 +70,11 @@ jobs:
           fetch-depth: 1
       - name: Set up HEMTT
         uses: arma-actions/hemtt@v1
+        with:
+          # Pinned: a new HEMTT release can add lints, and with the tree kept at zero
+          # warnings that fails every PR on the day it ships (1.25.0 did, 2026-12-26).
+          # Raise this in its own PR together with whatever the new version asks for.
+          version: 'v1.24.0'
         env:
           # the action downloads HEMTT through the GitHub API; authenticated
           # requests avoid the shared unauthenticated rate limit
