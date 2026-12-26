@@ -84,7 +84,7 @@
             stateAbove   = 2000;          //psi
             networked    = 1;
         };
-        //The accumulator hand pump, worked from outside - hct_h60_misc_fnc_pumpAccumulator.
+        //The accumulator hand pump, worked from a cabin seat - hct_h60_misc_fnc_pumpAccumulator.
         //It feeds the accumulator the way the backup pump does, so it refills it as fast.
         class AccHandPump {
             variableName = "accHandPumpPsi";

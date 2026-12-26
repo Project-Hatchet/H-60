@@ -1,0 +1,2 @@
+- Add the Check Accumulator Pressure ACE interaction: shows the APU accumulator pressure, from outside the aircraft or from any cabin seat
+- The Hand Pump APU Accumulator interaction moved into the cabin, where the pump is: it is now a self interaction from any cabin seat (not the pilot seats), and stops if you leave the aircraft

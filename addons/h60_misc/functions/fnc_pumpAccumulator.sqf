@@ -1,6 +1,6 @@
 /*
  * Author: Riverman
- * Works the APU accumulator's hand pump from outside the aircraft, behind an ACE progress
+ * Works the APU accumulator's hand pump from a cabin seat, behind an ACE progress
  * bar. The pressure rises while the bar runs (the pump is the AccHandPump component in
  * hct_h60_helisim, run on the aircraft's owner from the name set here), so stopping early
  * keeps what was pumped.
@@ -45,10 +45,11 @@ private _stop = {
     {
         params ["_args"];
         _args params ["_vehicle", "_unit"];
-        // Stops if someone switches the power on
-        alive _vehicle && {(_unit distance _vehicle) < 15}
+        // Stops if they leave their seat or someone switches the power on
+        alive _vehicle && {_unit in _vehicle}
         && {!(_vehicle getVariable ["bmkhs_battBusOn", false])}
         && {!(_vehicle getVariable ["bmkhs_dcBusOn", false])}
         && {!(_vehicle getVariable ["bmkhs_acBusOn", false])}
-    }
+    },
+    ["isNotInside"] // ACE stops a progress bar started from inside a vehicle without it
 ] call ace_common_fnc_progressBar;

@@ -11,7 +11,7 @@ Description:
     pressure.
 
     The hand pump, hct_h60_helisim_handPumpOn, works while the person named in
-    hct_h60_helisim_handPumper is alive and beside the aircraft.
+    hct_h60_helisim_handPumper is alive and aboard the aircraft.
 
     Also opens the accumulator into an APU start it has too little pressure for (its gate,
     hct_h60_helisim_accDump): Core spends the charge only on a start that works, so this
@@ -27,7 +27,6 @@ Returns:
 #define ACCUM_FULL_PSI 2995   //recharged - the pump stops
 #define HYD_LOW_PSI   2000    //the transfer modules' pressure switches
 #define ACCUM_DUMP_SEC 3      //longer than the accumulator's emerDischarge takes to empty it
-#define HAND_PUMP_RANGE 15    //m, how far the person pumping may be from the aircraft
 
 params ["_heli"];
 
@@ -69,7 +68,7 @@ if (_cmd isNotEqualTo (_heli getVariable ["hct_h60_helisim_backupPumpCmd", false
 
 //Someone working the hand pump. Read from the person, so it stops if they die or disconnect
 private _pumper   = _heli getVariable ["hct_h60_helisim_handPumper", objNull];
-private _handPump = alive _pumper && {(_pumper distance _heli) < HAND_PUMP_RANGE};
+private _handPump = alive _pumper && {_pumper in _heli};
 if (_handPump isNotEqualTo (_heli getVariable ["hct_h60_helisim_handPumpOn", false])) then {
     _heli setVariable ["hct_h60_helisim_handPumpOn", _handPump];
 };

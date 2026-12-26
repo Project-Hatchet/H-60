@@ -237,9 +237,11 @@ _action = ["hct_skis_add",(localize "STR_hct_h60_misc_InstallSkis"), "", {(_targ
 _action = ["hct_skis_remove",(localize "STR_hct_h60_misc_UninstallSkis"), "", {(_target) animateSource ["skis_show", 0];}, {((_target) animationSourcePhase "skis_show") > 0.9}, nil, [parameters], [1.33319,2.8541,-1.6735]] call ace_interact_menu_fnc_createAction;
 [QBASE_CLASS, 0, [], _action, true] call ace_interact_menu_fnc_addActionToClass;
 
-// The APU accumulator's hand pump: offered while APU ACCUM LOW is latched (below 2600 psi
-// until full again - fn_updateBackupPump), the aircraft has no electrical power at all (battery, DC and AC buses dead) and
-// nobody else is pumping. No tools needed.
+// The APU accumulator's hand pump, in the aft cabin ceiling: offered from a cabin seat (not
+// the two pilot seats) while APU ACCUM LOW is latched (below 2600 psi until full again -
+// fn_updateBackupPump), the aircraft has no electrical power at all (battery, DC and AC
+// buses dead) and nobody else is pumping. No tools needed. A player aboard also keeps
+// HeliSim solving the systems, which a shut-down aircraft with nobody in it does not.
 _action = [
     "hct_h60_pumpAccumulator",
     (localize "STR_hct_h60_misc_HandPumpAccumulator"),
@@ -247,13 +249,39 @@ _action = [
     {[_target, _player] call hct_h60_misc_fnc_pumpAccumulator},
     {
         (_target getVariable ["hct_h60_helisim_accRecharge", false])
+        && {_player in _target}
+        && {_player isNotEqualTo (driver _target)}
+        && {_player isNotEqualTo (_target turretUnit [0])}
         && {!(_target getVariable ["bmkhs_battBusOn", false])}
         && {!(_target getVariable ["bmkhs_dcBusOn", false])}
         && {!(_target getVariable ["bmkhs_acBusOn", false])}
         && {!alive (_target getVariable ["hct_h60_helisim_handPumper", objNull])}
     }
 ] call ace_interact_menu_fnc_createAction;
+[QBASE_CLASS, 1, ["ACE_SelfActions"], _action, true] call ace_interact_menu_fnc_addActionToClass;
+
+// The APU accumulator's pressure gauge, read at any time from outside or, like the hand
+// pump, from a cabin seat
+_action = [
+    "hct_h60_checkAccumulator",
+    (localize "STR_hct_h60_misc_CheckAccumulatorPressure"),
+    "",
+    {[_target] call hct_h60_misc_fnc_checkAccumulator},
+    {true}
+] call ace_interact_menu_fnc_createAction;
 [QBASE_CLASS, 0, ["ACE_MainActions"], _action, true] call ace_interact_menu_fnc_addActionToClass;
+_action = [
+    "hct_h60_checkAccumulatorCabin",
+    (localize "STR_hct_h60_misc_CheckAccumulatorPressure"),
+    "",
+    {[_target] call hct_h60_misc_fnc_checkAccumulator},
+    {
+        _player in _target
+        && {_player isNotEqualTo (driver _target)}
+        && {_player isNotEqualTo (_target turretUnit [0])}
+    }
+] call ace_interact_menu_fnc_createAction;
+[QBASE_CLASS, 1, ["ACE_SelfActions"], _action, true] call ace_interact_menu_fnc_addActionToClass;
 
 private _modifierFunc = {
   params ["_target", "_player", "_params", "_actionData"];
