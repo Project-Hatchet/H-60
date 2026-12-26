@@ -7,7 +7,7 @@ The pack is built with [HEMTT](https://hemtt.dev). One command builds it, one sc
 ```
 python tools/validate_tree.py   # include case, empty files, BOMs, PREP parity, HEMTT portability rules; the CI validate job
 hemtt check            # lints and parses every config, script and stringtable; the CI gate
-hemtt build            # .hemttout/build - the mod folder, 29 PBOs
+hemtt build            # .hemttout/build - the mod folder, 32 PBOs
 hemtt launch           # .hemtt/launch.toml profiles (when they exist)
 ```
 

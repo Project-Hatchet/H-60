@@ -18,7 +18,7 @@ h60_config          the common base: hct_H60_base, crew, shared turrets/parts/an
 h60_hatchet         the cockpit: every Hatchet interaction point of the base aircraft (pilot
    │                seats and cabin), calling the systems' functions by name
    │
-systems             h60_mfd, h60_fms, h60_flir, h60_weapons, h60_cas, h60_misc,
+systems             h60_mfd, h60_fms, h60_flir, h60_weapons (+ h60_cannon, h60_hellfire, h60_hydra), h60_cas, h60_misc,
    │                h60_ground, h60_hoist, h60_doorguns, h60_anvishud, h60_jvmf, h60_ui,
    │                h60_sounds, h60_ace_viv, h60_stretcher
    │                → extend hct_H60_base only
