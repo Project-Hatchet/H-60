@@ -70,6 +70,7 @@ if (!isNull _targetObject) then {
 } else {
   hct_vehicle setPilotCameraTarget _target;
 };
+hct_h60_flir_heldDir = nil;
 hct_h60_flir_pilotCameraTarget = getPilotCameraTarget hct_vehicle;
 if (hct_h60_flir_pilotCameraTarget # 0) then {
   hct_h60_flir_pilotCameraTarget set [2, _targetObject];

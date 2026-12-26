@@ -47,6 +47,12 @@ hct_h60_flir_isSlewing = _keySlew || {hct_h60_flir_isInScriptedCamera && {_mouse
 // deadzone so an accidental mouselook twitch cannot demote a vehicle follow
 private _hasSlewInput = hct_h60_flir_isSlewing && {_keySlew || {(abs _inputX + abs _inputY) > hct_h60_flir_setting_SlewDeadzone}};
 
+private _otherHasControl = _hasSlewInput call hct_h60_flir_otherPilotHasControl;
+if (_otherHasControl) then {
+  hct_h60_flir_isSlewing = false;
+  _hasSlewInput = false;
+};
+
 // Tracking state machine (per design spec):
 //   FREE    - camera moves freely
 //   GEOLOCK - holds a ground point; slew input DRAGS the point, which stays
@@ -104,6 +110,19 @@ if (!_hasSlewInput) then {
       };
     };
   };
+};
+
+if (
+  _otherHasControl
+  && {_inNativeGunnerView}
+  && {isNull _trackedObj}
+  && {!(hct_h60_flir_pilotCameraTarget param [0, false])}
+  && {!(_vehicle getVariable ["hct_h60_flir_stowed", true])}
+) then {
+  if (isNil "hct_h60_flir_heldDir") then {hct_h60_flir_heldDir = getPilotCameraDirection _vehicle};
+  _vehicle setPilotCameraDirection hct_h60_flir_heldDir;
+} else {
+  hct_h60_flir_heldDir = nil;
 };
 
 if (hct_h60_flir_isSlewing) then {

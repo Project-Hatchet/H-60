@@ -105,12 +105,14 @@ switch (_action) do {
         _message call hct_h60_jvmf_fnc_attemptSendMessage;
     };
     case "slew_flir_waypt": {
+        if (call hct_h60_flir_otherPilotHasControl) exitWith {};
         private _wayPoint = [group player, currentWaypoint group player];
         private _position = waypointPosition _wayPoint;
         _vehicle setPilotCameraTarget (AGLToASL (_position));
         [getPilotCameraDirection _vehicle, AGLToASL _position] call hct_h60_flir_fnc_syncPilotCamera;
     };
     case "slew_flir": {
+        if (call hct_h60_flir_otherPilotHasControl) exitWith {};
         if (isNil "fms_locations_selected") exitWith {};
         private _location = fms_locations_selected;
         _vehicle setPilotCameraTarget (AGLToASL (locationPosition _location));

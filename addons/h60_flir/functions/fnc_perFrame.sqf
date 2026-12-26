@@ -12,6 +12,17 @@
 params ["_vehicle", "_frameTime"];
 
 private _inFullScreenCam = (hct_h60_flir_isInScriptedCamera || cameraView == "GUNNER");
+
+if (player in [driver _vehicle, _vehicle turretUnit [0]]) then {
+  private _hadControl = player getVariable ["hct_h60_flir_hasControl", false];
+  private _hasControl = _inFullScreenCam && {
+    !(false call hct_h60_flir_otherPilotHasControl) || {_hadControl && {player == driver _vehicle}}
+  };
+  if (_hasControl isNotEqualTo _hadControl) then {
+    player setVariable ["hct_h60_flir_hasControl", _hasControl, true];
+  };
+};
+
 // post-process effects are switched only when their state changes
 private _grainOn = _inFullScreenCam && {(_vehicle getHitPointDamage "FlirHit") > 0.5};
 if (isNil "hct_h60_flir_grainOn" || {hct_h60_flir_grainOn isNotEqualTo _grainOn}) then {
