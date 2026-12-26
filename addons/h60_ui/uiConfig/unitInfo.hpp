@@ -112,7 +112,7 @@ class RscInGameUI
                 {
                     idc = 12;
                     y = 0.13;
-                    text = "Full manual at http://uh-60m.gitbook.io";
+                    text = "Full manual at project-hatchet.github.io/H60-Manual";
                 };
             };
         };

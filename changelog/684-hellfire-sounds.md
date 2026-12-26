@@ -1,1 +1,0 @@
-- The Hellfire has new sounds from the AH-64D: launch sounds at every distance, an in-flight sound, and its own explosion with debris and echo

@@ -11,7 +11,7 @@ class CfgPatches {
     requiredAddons[] = {"A3_Data_F_Decade_Loadorder", "ace_main", "hct_core"};
     author = "";
     authors[] = {"Yax", "Riverx"};
-    authorUrl = "https://uh-60m.gitbook.io/workspace/guides/getting-started";
+    authorUrl = "https://project-hatchet.github.io/H60-Manual/";
     VERSION_CONFIG;
     };
 };
