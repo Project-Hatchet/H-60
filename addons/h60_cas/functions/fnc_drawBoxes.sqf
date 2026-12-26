@@ -30,19 +30,20 @@ if (missionNamespace getVariable ["hct_h60_cas_boxTest", false]) exitWith {};
 private _texts  = getUserMFDText _vehicle;
 private _values = getUserMFDValue _vehicle;
 
-// Writes one box: its lines from _entries (text only), blanks the rest
+// Writes one box: its lines from _entries (text only), blanks the rest. The slots are read
+// with a default: on a crew machine that has written none yet the lists come back empty
 private _writeLines = {
     params ["_firstSlot", "_lines", "_shown"];
     for "_i" from 0 to (_lines - 1) do {
         private _text = _shown param [_i, ""];
-        if ((_texts # (_firstSlot + _i)) isNotEqualTo _text) then {
+        if ((_texts param [_firstSlot + _i, ""]) isNotEqualTo _text) then {
             _vehicle setUserMFDText [_firstSlot + _i, _text];
         };
     };
 };
 private _writeValue = {
     params ["_slot", "_value"];
-    if ((_values # _slot) != _value) then { _vehicle setUserMFDValue [_slot, _value] };
+    if ((_values param [_slot, 0]) != _value) then { _vehicle setUserMFDValue [_slot, _value] };
 };
 
 // Active cautions as [state, sequence, text, box, time]: sorted descending this is

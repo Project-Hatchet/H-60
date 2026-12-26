@@ -28,7 +28,7 @@ private _values = getUserMFDValue _vehicle;
 {
     _x params ["_slot", "_on"];
     private _value = parseNumber _on;
-    if ((_values # _slot) != _value) then { _vehicle setUserMFDValue [_slot, _value] };
+    if ((_values param [_slot, 0]) != _value) then { _vehicle setUserMFDValue [_slot, _value] };
 } forEach [
     [USERMFDV_CMWSFAIL,  (_vehicle getHitPointDamage "hitRWR") > 0.5],
     [USERMFDV_FLIRFAIL,  (_vehicle getHitPointDamage "FlirHit") > 0.5],

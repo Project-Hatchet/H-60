@@ -18,7 +18,7 @@ params ["_vehicle", ["_canOpen", false], ["_hide", false]];
 private _values = getUserMFDValue _vehicle;
 private _writeValue = {
     params ["_slot", "_value"];
-    if ((_values # _slot) != _value) then { _vehicle setUserMFDValue [_slot, _value] };
+    if ((_values param [_slot, 0]) != _value) then { _vehicle setUserMFDValue [_slot, _value] };
 };
 
 if (_hide) exitWith { [USERMFDV_CAS, 0] call _writeValue };
@@ -37,7 +37,7 @@ if (_lines isEqualTo []) exitWith { [USERMFDV_CAS, 0] call _writeValue };
 private _texts = getUserMFDText _vehicle;
 for "_i" from 0 to 5 do {
     private _text = _lines param [_i, ""];
-    if ((_texts # (USERMFDT_OVERLAY1 + _i)) isNotEqualTo _text) then {
+    if ((_texts param [USERMFDT_OVERLAY1 + _i, ""]) isNotEqualTo _text) then {
         _vehicle setUserMFDText [USERMFDT_OVERLAY1 + _i, _text];
     };
 };
@@ -45,6 +45,6 @@ for "_i" from 0 to 5 do {
 // How many lines from the top are cautions (yellow; the rest are white), and the window
 // itself: 0 closed, otherwise 1 + how many lines from the top are unacknowledged
 [USERMFDV_ADVISORIES, count _cautions] call _writeValue;
-if (_canOpen || {(_values # USERMFDV_CAS) != 0}) then {
+if (_canOpen || {(_values param [USERMFDV_CAS, 0]) != 0}) then {
     [USERMFDV_CAS, 1 + ({(_x # 0) == 2} count _cautions)] call _writeValue;
 };
