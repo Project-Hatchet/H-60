@@ -24,9 +24,14 @@ hct_h60_weapons_isKeyUp = !_isKeyDown;
 if (hct_h60_weapons_isKeyUp) exitWith {};
 
 private _currentWeapon = currentWeapon _vehicle;
+// Guns, and any fire mode set to automatic fire (the rocket pod's Ripple), keep firing while
+// the key is held. Everything else fires once per press.
+(weaponState [_vehicle, [-1]]) params ["", "", ["_currentMode", ""]];
+private _isAutomatic = getNumber (configFile >> "CfgWeapons" >> _currentWeapon >> _currentMode >> "autoFire") == 1;
 if !(
-  _currentWeapon isKindOf ["MGunCore", configFile >> "CfgWeapons"] ||
-  _currentWeapon isKindOf ["CannonCore", configFile >> "CfgWeapons"]
+  _isAutomatic ||
+  {_currentWeapon isKindOf ["MGunCore", configFile >> "CfgWeapons"]} ||
+  {_currentWeapon isKindOf ["CannonCore", configFile >> "CfgWeapons"]}
 ) exitWith {
   _vehicle fireAtTarget [objNull];
 };

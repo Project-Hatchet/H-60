@@ -1,0 +1,1 @@
+- Add the Hydra 70 M264 smoke pod: the rocket bursts 100 m short of the ground along its line of fire and drops canisters that lay a white smoke screen for about two minutes

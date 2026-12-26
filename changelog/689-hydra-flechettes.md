@@ -1,0 +1,2 @@
+- Add the Hydra 70 M255A1 flechette pod, from the AH-64D: the rocket bursts 400 m short of its target and throws 1,179 steel darts forward in a narrow cone; a puff of red smoke marks the burst
+- The flechette rocket is set for the ground along its line of fire, so aim the aircraft at the target. It can be set from 800 m to 7.5 km
