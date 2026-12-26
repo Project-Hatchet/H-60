@@ -1,5 +1,5 @@
 // The parts of the caution / advisory boxes that are not their lines (boxes_lines.hpp): the
-// paging arrows of the two lower boxes and the CAS flag. Included inside the EICAS page of
+// paging arrows of the two lower boxes. Included inside the EICAS page of
 // pages\bold.hpp.
 //
 // The page's background picture, data\EICAS.paa, has the borders of the two lower boxes and,
@@ -41,19 +41,6 @@ class casBoxExtras {
 				width = 2;
 				points[] = { {{0.968,0.726},1}, {{0.991,0.726},1}, {{0.991,0.840},1}, {{0.968,0.840},1}, {{0.968,0.726},1} };
 			};
-		};
-	};
-
-	// CAS flag under the overflow box: the caution / advisory data is suspect
-	class casFlag {
-		condition = USER_GT(USERMFDV_CASFLAG,0);
-		class red {
-			color[] = common_red;
-			CASBOX_RECT(Polygon,CASBOX_LR_X,CASBOX_BOTTOM(CASBOX_LR_Y,6)+0.015,CASBOX_LR_X+0.047,CASBOX_BOTTOM(CASBOX_LR_Y,6)+0.047)
-		};
-		class black {
-			color[] = common_black;
-			TEXT_LEFT_SCALED(Text,CASBOX_LR_X+0.004,CASBOX_BOTTOM(CASBOX_LR_Y,6)+0.011,"CAS",0.035)
 		};
 	};
 };

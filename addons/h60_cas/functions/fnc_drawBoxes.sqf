@@ -5,8 +5,8 @@
  * Writes the seven EICAS caution / advisory boxes (TM 1-1520-280-10, 2-79) from what is
  * active now. Called whenever a caution or an advisory comes, goes or is acknowledged.
  *
- * Cautions come from the vehicle's hct_h60_cas_cautions (fnc_updateCautions), each with the
- * box it belongs to. A box lists its newest caution first. What does not fit moves to the
+ * Cautions are the ones the aircraft's owner published, as this machine last took them
+ * (fnc_syncCautions), each with the box it belongs to. A box lists its newest caution first. What does not fit moves to the
  * lower right box, the overflow box, which also has cautions of its own. Unacknowledged
  * cautions sort above acknowledged ones, so each box needs one value for its yellow bars:
  * how many lines from the top are unacknowledged.
@@ -30,24 +30,25 @@ if (missionNamespace getVariable ["hct_h60_cas_boxTest", false]) exitWith {};
 private _texts  = getUserMFDText _vehicle;
 private _values = getUserMFDValue _vehicle;
 
-// Writes one box: its lines from _entries (text only), blanks the rest
+// Writes one box: its lines from _entries (text only), blanks the rest. The slots are read
+// with a default: on a crew machine that has written none yet the lists come back empty
 private _writeLines = {
     params ["_firstSlot", "_lines", "_shown"];
     for "_i" from 0 to (_lines - 1) do {
         private _text = _shown param [_i, ""];
-        if ((_texts # (_firstSlot + _i)) isNotEqualTo _text) then {
+        if ((_texts param [_firstSlot + _i, ""]) isNotEqualTo _text) then {
             _vehicle setUserMFDText [_firstSlot + _i, _text];
         };
     };
 };
 private _writeValue = {
     params ["_slot", "_value"];
-    if ((_values # _slot) != _value) then { _vehicle setUserMFDValue [_slot, _value] };
+    if ((_values param [_slot, 0]) != _value) then { _vehicle setUserMFDValue [_slot, _value] };
 };
 
-// Active cautions as [state, sequence, text, box]: sorted descending this is unacknowledged
-// (state 2) before acknowledged (1), and the newest first within each
-private _active = +((values (_vehicle getVariable ["hct_h60_cas_cautions", createHashMap])) select {(_x # 0) > 0});
+// Active cautions as [state, sequence, text, box, time]: sorted descending this is
+// unacknowledged (state 2) before acknowledged (1), and the newest first within each
+private _active = +((_vehicle getVariable ["hct_h60_cas_shown", [-1, [], []]]) # 1);
 _active sort false;
 
 private _writeCautionBox = {

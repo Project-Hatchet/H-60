@@ -74,10 +74,9 @@ class eicas {
         };
     };
     MFD_BTN(MFD_3,QUOTE(Test))
-        // Fills every caution / advisory box while held. On release the cautions are forgotten,
-        // so those still active come back as new
-        buttonDown ="hct_h60_mfd_eicas_testing = true;[_this select 0, 2] call hct_h60_cas_fnc_testBoxes;";
-        buttonUp   ="[_this select 0, 0] call hct_h60_cas_fnc_testBoxes;[_this select 0, false, true] call hct_h60_cas_fnc_setMasterCaution;hct_h60_mfd_eicas_testing = false;";
+        // Fills every caution / advisory box while held, on this screen's machine only
+        buttonDown ="[_this select 0, 2] call hct_h60_cas_fnc_testBoxes;";
+        buttonUp   ="[_this select 0, 0] call hct_h60_cas_fnc_testBoxes;";
     };
     // The paging keys of the two lower boxes, L5/L6 and R5/R6: there only while the box has
     // more than one page
