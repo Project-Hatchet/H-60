@@ -2,12 +2,10 @@
     "hct_h60_anvishud_defaultMode", "LIST",
     [localize LSTRING(HMDDefaultMode), LSTRING(HMDDefaultMode_Description)],
     ["STR_hct_h60_main_Category", "STR_hct_h60_anvishud_SettingsCategory"],
-    [[-1, 1, 2, 3, 4], [
+    [[-1, 1, 3], [
         "STR_3DEN_Attributes_Radar_RadarOff_text",
-        LSTRING(ImperialFull),
-        LSTRING(ImperialDecluttered),
-        LSTRING(MetricFull),
-        LSTRING(MetricDecluttered)
+        LSTRING(Imperial),
+        LSTRING(Metric)
     ], 0],
     false // isGlobal
 ] call CBA_settings_fnc_init;

@@ -148,7 +148,7 @@ class MSN {
     buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_RDR)],true)] call hct_h60_fms_fnc_interaction_pageChange);
   };
   FMS_BTN(FMS_8,"HUD")
-    buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_HMD)],true)] call hct_h60_fms_fnc_interaction_pageChange);
+    buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_HUD)],true)] call hct_h60_fms_fnc_interaction_pageChange);
   };
   FMS_BTN(FMS_10,"Main Menu")
     buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_MENU)],true)] call hct_h60_fms_fnc_interaction_pageChange);
@@ -179,44 +179,16 @@ class FLIR {
   };
 };
 
-class hmd {
-  condition=USERVAL_EQ(FMS_PAGE_INDEX,FMS_PAGE_HMD);
-  FMS_BTN(FMS_6,"OFF")
-    buttonUp = "[-1] call hct_h60_anvishud_fnc_toggleHud;";
-  };
-  FMS_BTN(FMS_7,"IMPERIAL ON")
-    buttonUp = "[1] call hct_h60_anvishud_fnc_toggleHud;";
-  };
-  FMS_BTN(FMS_8,"IMPERIAL DCLT")
-    buttonUp = "[2] call hct_h60_anvishud_fnc_toggleHud;";
-  };
-  FMS_BTN(FMS_2,"METRIC ON")
-    buttonUp = "[3] call hct_h60_anvishud_fnc_toggleHud;";
-  };
-  FMS_BTN(FMS_3,"METRIC DCLT")
-    buttonUp = "[4] call hct_h60_anvishud_fnc_toggleHud;";
-  };
-  FMS_BTN(FMS_4,"BRT")
-    buttonUp = QUOTE([ARR_2((_this select 0),1)] call hct_h60_anvishud_fnc_changeBrightness);
-  };
-  FMS_BTN(FMS_9,"DIM")
-    buttonUp = QUOTE([ARR_2((_this select 0),-1)] call hct_h60_anvishud_fnc_changeBrightness);
-  };
-  FMS_BTN(FMS_10,"Mission Systems")
-    buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_MSN)],true)] call hct_h60_fms_fnc_interaction_pageChange);
-  };
-};
-
 class hud {
   condition=USERVAL_EQ(FMS_PAGE_INDEX,FMS_PAGE_HUD);
   FMS_BTN(FMS_6,"OFF")
     buttonUp = "[-1] call hct_h60_anvishud_fnc_toggleHud;";
   };
   FMS_BTN(FMS_7,"IMPERIAL ON")
-    buttonUp = "[5] call hct_h60_anvishud_fnc_toggleHud;";
+    buttonUp = "[1] call hct_h60_anvishud_fnc_toggleHud;";
   };
   FMS_BTN(FMS_2,"METRIC ON")
-    buttonUp = "[6] call hct_h60_anvishud_fnc_toggleHud;";
+    buttonUp = "[3] call hct_h60_anvishud_fnc_toggleHud;";
   };
   FMS_BTN(FMS_4,"BRT")
     buttonUp = QUOTE([ARR_2((_this select 0),1)] call hct_h60_anvishud_fnc_changeBrightness);

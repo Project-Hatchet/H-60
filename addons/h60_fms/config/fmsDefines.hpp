@@ -94,7 +94,7 @@
 #define FMS_PAGE_FLIR 15
 #define FMS_PAGE_SKR 16
 #define FMS_PAGE_RDR 17
-#define FMS_PAGE_HMD 18
+// 18 was the MH-60M helmet display's own page; every variant uses FMS_PAGE_HUD now
 #define FMS_PAGE_HUD 19
 #define FMS_PAGE_PERFPLAN 20
 #define FMS_PAGE_COMM 21

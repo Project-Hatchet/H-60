@@ -4,7 +4,9 @@ borderRight = 0;
 borderTop = 0;
 //color[] = {0.082,0.608,0.039,1};
 enableParallax = 0;
+#ifdef HMD_SIZE
 #undef HMD_SIZE
+#endif
 #define HMD_SIZE 0.055
 helmetDown[] = {0,-HMD_SIZE,0};
 helmetMountedDisplay = 1;
@@ -18,6 +20,6 @@ class Bones {
 	#include "bones\base.hpp"
 }; // Bones
 class Draw {
-	condition="(user15>4)";
+	condition="(user15>0)";
 	#include "draw\base.hpp"
 }; // Draw

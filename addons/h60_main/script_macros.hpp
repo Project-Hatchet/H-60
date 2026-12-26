@@ -116,6 +116,8 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 #define USERMFDV_TAC_ALIGN 55
 #define USERMFDV_TAC_ZOOM 56
 #define USERMFDV_TAC_MOVE 57
+// FLIR deployed, 1 / 0 - draws the FLIR line of sight on the HMD
+#define USERMFDV_HMD_FLIRCUE 62
 // 8)   //HMD Color R
 #define USERMFDV_HMD_R 58
 // 9)   //HMD Color G
