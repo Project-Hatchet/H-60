@@ -25,11 +25,14 @@ private _turnOn = if (_state == -1) then { !_isOn } else { _state == 1 };
 
 if (_turnOn isEqualTo _isOn) exitWith {};
 
-private _currentWeapon = currentWeapon hct_vehicle;
+// Weapon, muzzle and fire mode to go back to: selectWeapon alone resets the fire mode.
+private _weaponState = weaponState [hct_vehicle, [-1]];
 driver hct_vehicle forceWeaponFire ["Laserdesignator_pilotCamera", "Laserdesignator_pilotCamera"];
 
 [{
-  params ["_vehicle", "_weapon"];
+  params ["_vehicle", "_weaponState"];
   if (isNull _vehicle) exitWith {};
-  _vehicle selectWeapon _weapon;
-}, [hct_vehicle, _currentWeapon]] call CBA_fnc_execNextFrame;
+  _weaponState params ["_weapon", "_muzzle", "_mode"];
+  if (_weapon == "") exitWith {};
+  _vehicle selectWeaponTurret [_weapon, [-1], _muzzle, _mode];
+}, [hct_vehicle, _weaponState]] call CBA_fnc_execNextFrame;
