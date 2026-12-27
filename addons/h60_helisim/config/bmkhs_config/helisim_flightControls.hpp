@@ -36,26 +36,26 @@
             target  = "pitch";
             table[] = {
                 { 0.0,  0.000},
-                { 1.0, -0.5650}
+                { 1.0, -0.6684}
             };
             airspeed[] = {
                 { 0, 1.00},
-                {20, 0.87},
-                {40, 0.86},
-                {60, 0.60},
-                {80, 0.26},
+                {20, 0.84},
+                {40, 0.83},
+                {60, 0.51},
+                {80, 0.13},
                 {90, 0.00}
             };
         };
         //Tail rotor pitch 7.0 deg + 16 deg per collective - 14.9 deg per pedal, on the 36.5 / 4.5 deg
         //stops: the base and the collective part. The pedal's part is the pedal plus PedalToYaw.
-        //Centered pedals hold an OGE hover at 18,250 lb, solved in the rig: 1.06 from down to full, the mixing unit's 1.00 ({0, 0.844}, {1, -0.156}). Flown 2026-12-27.
+        //Centered pedals hold an OGE hover at 18,250 lb, solved in the rig: 1.07 from down to full, the mixing unit's 1.00 ({0, 0.844}, {1, -0.156}). Flown 2026-12-27.
         class CollectiveToYaw {
             source  = "collective";
             target  = "yaw";
             table[] = {
                 { 0.0,  0.422},
-                { 1.0, -0.6409}
+                { 1.0, -0.6442}
             };
         };
         //-0.16 deg A1s per deg of collective pitch: left cyclic with collective
@@ -119,8 +119,8 @@
 // FMC              /////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////
 //Field reference: \bmkhs_helisim\fmc.hpp. PID gains {kp, ki, kd, limit}, the AH-64D's - retune.
-//kp, ki, kd are HeliSim 1.6.2's scaled by old over new turn rate for this stick and these pedals: pitch x0.577,
-//roll x0.551, yaw x0.642. The pitch and roll keys further down are scaled the same. Flown 2026-12-27.
+//kp, ki, kd are HeliSim 1.6.2's scaled by old over new turn rate for this stick and these pedals: pitch x0.827,
+//roll x0.783, yaw x0.642. The pitch and roll keys further down are scaled the same. Flown 2026-12-27.
 //kp, ki, kd scaled for the 2026-12-10 refit's control power (guide step 9, fits/uh60.txt), from the 12-05
 //gains: yaw x1.0996, roll x0.9333, pitch x1.0151.
 //Every feature works through the pilot-assist servos on the No. 2 (utility) system, and the
@@ -128,18 +128,18 @@
     class FMC {
         class Sas {
             gate[]      = {{"UTIL_HYD", 1260}, "bmkhs_dcBusOn"};
-            pitch[]     = {0.002241, 0.0000, 0.00003016, 0.00};
-            roll[]      = {0.00228, 0.0000, 0.00004693, 0.00};
+            pitch[]     = {0.003214, 0.0000, 0.00004325, 0.00};
+            roll[]      = {0.00324, 0.0000, 0.00006669, 0.00};
             yaw[]       = {0.01562, 0.002615, 0.001323, 0.002523};
         };
         class AttitudeHold {
             gate[]      = {{"UTIL_HYD", 1260}, "bmkhs_dcBusOn"};
             subModes[]  = {"att"};
             alwaysOn    = 1;
-            posPitch[]  = {0.03965, 0.003102, 0.03188, 0.1};  //FD HVR. 0.6x - it went unstable climbing at high power
-            posRoll[]   = {0.0228, 0.004827, 0.03754, 0.1};
-            attPitch[]  = {0.07969, 0.002154, 0.03877, 0.1};
-            attRoll[]   = {0.05362, 0.002011, 0.02414, 0.1};
+            posPitch[]  = {0.05686, 0.004448, 0.04572, 0.1};  //FD HVR. 0.6x - it went unstable climbing at high power
+            posRoll[]   = {0.0324, 0.006859, 0.05334, 0.1};
+            attPitch[]  = {0.1143, 0.003089, 0.0556, 0.1};
+            attRoll[]   = {0.07619, 0.002858, 0.0343, 0.1};
             trimGain[]  = {10, 10};         //deg per unit of beep trim
         };
         class AltitudeHold {
@@ -172,8 +172,8 @@
             cycAuthority  = 0.8;
             vs[]          = {0.0002, 0.0001, 0.0000, 1.0};      //fpm; integral reaches full collective
             ias[]         = {0.5000, 0.0500, 0.0000, 5};      //kt to deg
-            pitch[]       = {0.07969, 0.002154, 0.03877, 0.1};
-            roll[]        = {0.05362, 0.002011, 0.02414, 0.03};    //integral trims out a standing bank
+            pitch[]       = {0.1143, 0.003089, 0.0556, 0.1};
+            roll[]        = {0.07619, 0.002858, 0.0343, 0.03};    //integral trims out a standing bank
             yaw[]         = {0.2254, 0.06009, 0.01502, 0.1};
             hvrPitch[]    = {1.0000, 0.2000, 0.0000, 5};      //kt to deg
             hvrRoll[]     = {1.0000, 0.2000, 0.0000, 5};
@@ -181,8 +181,8 @@
     };
 
     //Keyboard and mouse rate command: control per deg/s of rate error
-    pidRateCommandPitch[] = {0.02583, 0.1292, 0.0002583, 1.0};
-    pidRateCommandRoll[]  = {0.02012, 0.1006, 0.0002012, 1.0};
+    pidRateCommandPitch[] = {0.03704, 0.1853, 0.0003704, 1.0};
+    pidRateCommandRoll[]  = {0.02859, 0.143, 0.0002859, 1.0};
     //Yaw: a held key turns the nose at the same rate either way in the hover. A small ki closes the gap kp leaves: without it a
     //held key stuck at 33 of its 45 deg/s, flown 2026-12-27. The hover is centered, so both ways have the travel. Flown 2026-12-27.
     pidRateCommandYaw[]   = {0.0491, 0.025, 0.04067, 1.0};
@@ -192,6 +192,6 @@
     pidAutoPedalNtt[]   = {0.03274, 0.008184, 0.0491, 1.00};   //damped for a foot that moves 1 pedal/s: kd is 1.5 s of kp. Flown 2026-12-27
     pidAutoPedalAero[]  = {1.637, 4.91, 0.0491, 0.50};      //Flown 2026-12-27
     //Auto taxi: cyclic per kt of taxi speed error
-    pidAutoTaxi[]       = {0.04433, 0.008872, 0.0000, 0.15};
+    pidAutoTaxi[]       = {0.06357, 0.01272, 0.0000, 0.15};
     //Its roll, rolling on the wheels: cyclic per deg/s of roll rate, the limit the most cyclic
-    pidAutoTaxiRoll[]   = {0.0000, 0.1341, 0.0000, 0.30};
+    pidAutoTaxiRoll[]   = {0.0000, 0.1906, 0.0000, 0.30};
