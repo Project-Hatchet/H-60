@@ -1,3 +1,19 @@
+**0.8.1**
+
+  - REQUIRES:
+    - BradMick's HeliSim 1.6.1 or later, the same as 0.8.0
+  - CHANGES/IMPROVEMENTS:
+    - Softer pitch and roll response, and the pedals answer about the same at every airspeed #696
+    - Centered pedals hold the hover at 18,250 lb, in place of about a third left pedal #696
+    - Auto pedal swings the nose less in a quick stop #696
+    - The MH-60M, MH-60M DAP and HH-60 spawn with full main tanks and an empty ERFS tank, about 1,340 lb lighter. Refuel to fill the ERFS #697
+  - FIXED:
+    - The nose no longer pitches down at lift-off #696
+    - The flight controls take over as the main wheels lift, instead of waiting for the tail wheel #696
+    - A held pedal key turns the nose at the same rate left and right in the hover #696
+    - Fitting or removing the ERFS tank no longer changes the fuel in the main tanks #697
+
+
 **0.8.0**
 
   - REQUIRES:
