@@ -20,8 +20,20 @@ params ["_heli"];
 private _erfs = (_heli animationSourcePhase "ERFS_show") >= 0.5;
 if ((_heli getVariable ["bmkhs_erfsTankInstalled", false]) isNotEqualTo _erfs) then {
     _heli setVariable ["bmkhs_erfsTankInstalled", _erfs, true];
-    //Re-share the fuel over the tanks now fitted - Core only re-syncs on a fuel change
-    [_heli] call bmkhs_fnc_fuelSet;
+    //A tank comes aboard empty, and one taken off takes only its own fuel - the mains keep theirs
+    [_heli] call hct_h60_helisim_fnc_erfsEmpty;
+};
+
+//An aircraft that spawns with the ERFS fitted starts with full mains and an empty ERFS, not at its
+//heaviest. On the first frame, not at init: the editor's fuel setting arrives after init, and
+//doing this at init left the aircraft full (tested 2026-12-27). Once per aircraft, whoever owns it
+//then - the flag goes to every machine. Only from a full load: fuel a mission has already set is
+//the mission's. A mission that wants the ERFS full sets hct_h60_helisim_spawnFuelSet true at init.
+if !(_heli getVariable ["hct_h60_helisim_spawnFuelSet", false]) then {
+    _heli setVariable ["hct_h60_helisim_spawnFuelSet", true, true];
+    if (_erfs && {fuel _heli > 0.99}) then {
+        [_heli] call hct_h60_helisim_fnc_erfsEmpty;
+    };
 };
 
 //The ERFS transfers to both mains on its own while installed, until it is empty
