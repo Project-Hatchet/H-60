@@ -3,7 +3,7 @@
 **Prepared:** 2026-08-16 · **Basis:** deep dives of the AH-64D Official Project repo (local clone @ `6babb893`, 2026-07-01) and the PGS MH-47G tree, plus a full audit of H-60 @ `Main` (`ceef447`, v0.7.7.4).
 **Companion doc:** the "Snow game plan" (base-class consolidation) is folded in as Phase 1 *with corrections* — see §Phase 1; do not implement that file as written.
 **Updated:** 2026-10-08 — status sweep after HeliSim arrived early.
-**Updated:** 2026-12-26 — Stable 0.8.0 release. Last status sweep 2026-12-12 at Main `4e09ccf`. Phases 0 to 3 are complete, HeliSim is on Main, and Phase 4's structural work is done. The status table, the HeliSim note, and the Phase 2, 3 and 4 sections are refreshed; Phase 5 and 6 keep their original text with a status note.
+**Updated:** 2026-12-27 — Stable 0.8.1 release. Last status sweep 2026-12-12 at Main `4e09ccf`. Phases 0 to 3 are complete, HeliSim is on Main, and Phase 4's structural work is done. The status table, the HeliSim note, and the Phase 2, 3 and 4 sections are refreshed; Phase 5 and 6 keep their original text with a status note.
 
 **Reading older sections.** Sections written before 2026-11 use the names of their time. The `vtx` to `hct` rename (#668, ruled 2026-11-15) changed every identifier, and the addon folders were renamed: `vtx_H60_base` is now `hct_H60_base`, `uh60_config` is `h60_config`, `UH60` is `uh60`, `H60_SFX` is `h60_sounds`, `uh60_<x>` is `h60_<x>`. File paths inside the PBOs still read `z\vtx\addons\...`. `docs/ARCHITECTURE.md` describes the tree as it is now.
 
@@ -22,7 +22,7 @@
 | 5 — Systems | **Planning.** 5.1 superseded by HeliSim Core; 5.3 largely superseded; 5.4 half-shipped (hoist operator role #627/#630) | No detailed plan yet |
 | 6 — Process & docs | Partly delivered along the way: `docs/ARCHITECTURE.md`, `docs/RELEASE.md`, changelog fragments, CI validators | The rest not started |
 
-**Release state.** The last Stable is 0.8.0 (2026-12), which carries HeliSim, the Phase 2 to 4 work, the `vtx` to `hct` rename, the CAS rework, the single helmet display and the Hydra rocket types. It requires HeliSim Core 1.6.1. The next Dev builds are 0.8.1.x unless `tools/devbuild.json` names another number.
+**Release state.** The last Stable is 0.8.1 (2026-12), a hotfix on 0.8.0: the lift-off and hover handling refit (#696) and an empty ERFS at spawn (#697). 0.8.0 (2026-12) carries HeliSim, the Phase 2 to 4 work, the `vtx` to `hct` rename, the CAS rework, the single helmet display and the Hydra rocket types. It requires HeliSim Core 1.6.1. The next Dev builds are 0.8.2.x unless `tools/devbuild.json` names another number.
 
 **Branching.** One track: branches cut from Main, one small PR each, a changelog fragment on every PR that touches `addons/`. Docs and tooling may be pushed directly by an admin. The two-track arrangement of the 0.8 cycle ended when #632 merged.
 
@@ -337,7 +337,7 @@ Phase 2 (deletions)     — DONE (2026-10-09). The mfdDefines reconcile moved to
 Phase 3 (HEMTT/CI)      — DONE (#651-#662, #667, #668). Every later phase is lint-guarded.
 Phase 4 (conventions)   — DONE except remoteExec -> CBA events, which is optional and
                           needs its own multiplayer wave.
-Stable 0.8.0            — on hold for the Core 1.6 release; one release/0.8.0 PR.
+Stable 0.8.0            — DONE (2026-12-26, #695). Hotfix 0.8.1 follows it.
 Phase 5 (systems)       — NEXT, planning. 5.1 is Core's; our items are consumers:
                           5.5 slot ledger, 5.2 cautions, the HMD unification, 5.4 hoist
                           motion, 5.6 MH-60S, the weapons pass, AFCS and flight director.
