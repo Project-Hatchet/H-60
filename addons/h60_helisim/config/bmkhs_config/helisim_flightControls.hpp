@@ -29,16 +29,35 @@
                 { 1.0,  0.328}
             };
         };
+        //Aft cyclic with collective, against the canted tail rotor's nose-down push (22.5 kNm in the hover): collective to yaw carries that
+        //tail thrust, so its pitch has to follow the collective too. Solved in the rig: a centered stick holds an OGE hover at 18,250 lb.
+        //It fades as the tail unloads, gone by 90 kt. Not the mixing unit's: the author, 2026-12-26. NOT FLOWN.
+        class CollectiveTailCantToPitch {
+            source  = "collective";
+            target  = "pitch";
+            table[] = {
+                { 0.0,  0.000},
+                { 1.0, -0.7715}
+            };
+            airspeed[] = {
+                { 0, 1.00},
+                {20, 0.81},
+                {40, 0.72},
+                {60, 0.46},
+                {80, 0.13},
+                {90, 0.00}
+            };
+        };
         //Tail rotor pitch 7.0 deg + 16 deg per collective - 14.9 deg per pedal, on the 36.5 / 4.5 deg
         //stops: the base and the collective part. The pedal's part is the pedal plus PedalToYaw.
         //The full collective end is solved in the rig: pedals centered hold an OGE hover at 18,250 lb (the author, 2026-12-26). It moves
-        //1.01 from down to full, the mixing unit's 1.00 ({0, 0.844}, {1, -0.156}). Collective down, centered pedals hold the ground. Flown 2026-12-26.
+        //1.43 from down to full, the mixing unit's 1.00 ({0, 0.844}, {1, -0.156}). Collective down, centered pedals hold the ground. NOT FLOWN.
         class CollectiveToYaw {
             source  = "collective";
             target  = "yaw";
             table[] = {
                 { 0.0,  0.422},
-                { 1.0, -0.5922}
+                { 1.0, -1.0077}
             };
         };
         //-0.16 deg A1s per deg of collective pitch: left cyclic with collective
@@ -103,7 +122,7 @@
 /////////////////////////////////////////////////////////////////////////////////////////////
 //Field reference: \bmkhs_helisim\fmc.hpp. PID gains {kp, ki, kd, limit}, the AH-64D's - retune.
 //kp, ki, kd scaled for the 2026-12-26 refit's control power (guide step 9, fits/uh60.txt), from the gains
-//before it: pitch x1.470, roll x2.608, yaw x0.9737. Flown 2026-12-26 on the stick; the holds, keys and auto pedal not flown.
+//before it: pitch x1.470, roll x2.608, yaw x0.9737; yaw again x1.46 for the tail that leaves 20% at 22,000 lb, NOT FLOWN. Flown 2026-12-26 on the stick; the holds, keys and auto pedal not flown.
 //Every feature works through the pilot-assist servos on the No. 2 (utility) system, and the
 //computer needs DC.
     class FMC {
@@ -111,7 +130,7 @@
             gate[]      = {{"UTIL_HYD", 1260}, "bmkhs_dcBusOn"};
             pitch[]     = {0.00388, 0.0000, 0.00005223, 0.00};
             roll[]      = {0.004139, 0.0000, 0.0000852, 0.00};
-            yaw[]       = {0.0167, 0.002795, 0.001414, 0.002523};
+            yaw[]       = {0.02435, 0.004076, 0.002061, 0.002523};
         };
         class AttitudeHold {
             gate[]      = {{"UTIL_HYD", 1260}, "bmkhs_dcBusOn"};
@@ -134,8 +153,8 @@
             blendToKts  = 50;
             trnEnterBankDeg = 0;
             trnExit[]   = {2, 2, 2};
-            hdg[]       = {0.2409, 0.06424, 0.01606, 0.1};
-            trn[]       = {0.803, 0.1927, 0.9637, 0.1};      //integral holds the pedal that centres the ball
+            hdg[]       = {0.3513, 0.09366, 0.02341, 0.1};
+            trn[]       = {1.171, 0.2809, 1.405, 0.1};      //integral holds the pedal that centres the ball
         };
         //The FD panel: RALT, ALTP, ALT, IAS, HDG, FMS (nav) and HVR. Gains are a first cut - tune.
         class FlightDirector {
@@ -155,29 +174,29 @@
             ias[]         = {0.5000, 0.0500, 0.0000, 5};      //kt to deg
             pitch[]       = {0.138, 0.003731, 0.06715, 0.1};
             roll[]        = {0.09735, 0.003651, 0.04381, 0.03};    //integral trims out a standing bank
-            yaw[]         = {0.2409, 0.06424, 0.01606, 0.1};
+            yaw[]         = {0.3513, 0.09366, 0.02341, 0.1};
             hvrPitch[]    = {1.0000, 0.2000, 0.0000, 5};      //kt to deg
             hvrRoll[]     = {1.0000, 0.2000, 0.0000, 5};
         };
     };
 
     //What the keys and the mouse ask, {tap, held} deg/s: held is three quarters of the least full control gives,
-    //33 in pitch, 37 in roll, 60 on the pedals in the hover. NOT FLOWN
+    //33 in pitch, 37 in roll, 30 on the pedals against the torque in the hover. NOT FLOWN
     rateCommandPitch[]    = {15, 25};
     rateCommandRoll[]     = {15, 27};
-    rateCommandYaw[]      = {15, 45};
+    rateCommandYaw[]      = {15, 22};
     autoPedalTaxiRate     = 20;       //deg/s a held pedal asks on the wheels
     //Keyboard and mouse rate command: control per deg/s of rate error
     pidRateCommandPitch[] = {0.04476, 0.2239, 0.0004476, 1.0};
     pidRateCommandRoll[]  = {0.03651, 0.1826, 0.0003651, 1.0};
     //Yaw: a held key turns the nose at the same rate either way in the hover, the AH-64D's row. No ki: it only
     //builds on the side with the travel left.
-    pidRateCommandYaw[]   = {0.02921, 0, 0.03408, 1.0};
+    pidRateCommandYaw[]   = {0.04259, 0, 0.04969, 1.0};
     //Auto-pedal - the pilot's feet: the limit is the whole pedal (the hover is centered on the mixing, 140 kt takes 0.25 left). Aero: its
     //third value is pedal per deg/s of yaw rate, its limit keeps a full-power acceleration off the pedal stop
-    pidAutoPedalHdg[]   = {0.04283, 0.008566, 0.04283, 1.00};
-    pidAutoPedalNtt[]   = {0.06424, 0.03426, 0.04283, 1.00};   //kp half the AH-64D's - hitched into NTT
-    pidAutoPedalAero[]  = {2.57, 8.566, 0.03212, 0.50};
+    pidAutoPedalHdg[]   = {0.06245, 0.01249, 0.06245, 1.00};
+    pidAutoPedalNtt[]   = {0.09366, 0.04995, 0.06245, 1.00};   //kp half the AH-64D's - hitched into NTT
+    pidAutoPedalAero[]  = {3.748, 12.49, 0.04683, 0.50};
     //Auto taxi: cyclic per kt of taxi speed error
     pidAutoTaxi[]       = {0.07677, 0.01536, 0.0000, 0.15};
     //Its roll, rolling on the wheels: cyclic per deg/s of roll rate, the limit the most cyclic
