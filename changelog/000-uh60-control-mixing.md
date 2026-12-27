@@ -3,3 +3,4 @@
 - UH-60: the stick is calmer in roll than before, and the pedals answer about the same at every airspeed
 - UH-60: a held pedal key turns the nose at the same rate either way in the hover
 - UH-60: auto pedal swings the nose less in a quick stop
+- UH-60: the squat switch is on the left main wheel, so the controls take over as the main wheels lift instead of waiting for the tail wheel
