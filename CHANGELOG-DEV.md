@@ -1,3 +1,14 @@
+**0.8.1**
+
+ - Fix the UH-60 pitching nose down as it lifts off: the control mixing now holds the nose level against the canted tail rotor, so a centered stick holds the hover
+ - UH-60: centered pedals hold the hover at 18,250 lb, in place of about a third left pedal
+ - UH-60: the stick is calmer than before, roll most of all, and the pedals answer about the same at every airspeed
+ - UH-60: a held pedal key turns the nose at the same rate either way in the hover
+ - UH-60: auto pedal swings the nose less in a quick stop
+ - UH-60: the squat switch is on the left main wheel, so the controls take over as the main wheels lift instead of waiting for the tail wheel
+ - MH-60M, MH-60M DAP and HH-60: a freshly spawned aircraft starts with full main tanks and an empty ERFS tank, about 1,340 lb lighter than before. Refuel to fill the ERFS
+ - Fix the main tanks losing or gaining fuel when the ERFS tank is fitted or removed: a tank is fitted empty, and removing one takes only its own fuel
+
 **0.8.0**
 
  - Requires HeliSim Core 1.6.0.0. Keyboard and mouse now fly the cyclic and pedals through HeliSim's rate command: a key or the mouse asks for a rate, and the aircraft holds its attitude on release
