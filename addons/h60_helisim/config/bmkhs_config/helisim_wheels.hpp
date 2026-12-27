@@ -9,6 +9,7 @@
 
     class Wheels {
         brakeControl  = "parkBrake";
+        weightOnWheels = "left main";   //the squat switch's wheel, by name. Flown on HeliSim 1.6.1 2026-12-27
         muRoll        = 0.015;
         muBrake       = 0.8;
         muSide        = 0.7;

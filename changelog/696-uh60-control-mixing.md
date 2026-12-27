@@ -1,0 +1,6 @@
+- Fix the UH-60 pitching nose down as it lifts off: the control mixing now holds the nose level against the canted tail rotor, so a centered stick holds the hover
+- UH-60: centered pedals hold the hover at 18,250 lb, in place of about a third left pedal
+- UH-60: the stick is calmer than before, roll most of all, and the pedals answer about the same at every airspeed
+- UH-60: a held pedal key turns the nose at the same rate either way in the hover
+- UH-60: auto pedal swings the nose less in a quick stop
+- UH-60: the squat switch is on the left main wheel, so the controls take over as the main wheels lift instead of waiting for the tail wheel
