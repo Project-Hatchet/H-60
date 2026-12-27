@@ -1,7 +1,7 @@
-- UH-60 refit: full stick turns it at the same rate at every airspeed, 41 deg/s in pitch and 42 in roll, softer than before
+- UH-60 refit: full stick turns it at the same rate at every airspeed, 80 deg/s in pitch and 80 in roll
 - UH-60: a centered stick holds the hover. The canted tail rotor pushed the nose down as the collective came up, and it could pitch over at lift-off
-- UH-60: a hover at 22,000 lb leaves 20% of the tail rotor, and the pedals answer the same at every airspeed
+- UH-60: full pedal turns the hover at 60 deg/s against the torque, and the response eases off by 60 kt
 - UH-60: the collective-to-yaw mixing holds a hover with the pedals centered, set at 18,250 lb
-- UH-60: held keys ask for 25 deg/s in pitch and 27 in roll, from 60 and 120, and 22 on the pedals, from 45. The SAS, hold and auto pedal gains are resized to match
+- UH-60: held keys ask for 60 deg/s in pitch and roll, as before in pitch and from 120 in roll, and 45 on the pedals, as before. The SAS, hold and auto pedal gains are resized to match
 - UH-60: the squat switch is on the left main wheel, so the controls take over as the main wheels lift instead of waiting for the tail wheel
 - Needs HeliSim Core 1.6.2

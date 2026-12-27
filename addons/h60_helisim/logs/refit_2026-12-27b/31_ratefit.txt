@@ -1,0 +1,67 @@
+﻿8165 kg, 0 ft. pitch: 100 deg/s at full stick; roll: 100 deg/s at full stick.
+
+As written:
+   kt | fwd stick (real) | left stick (real)
+    0 | -0.000    (     ) | -0.111     (     )
+   20 | -0.002    (-0.05) | -0.079     (     )
+   40 | -0.010    (-0.11) | -0.077     (     )
+   70 | -0.013    (+0.02) | -0.065     (     )
+   90 | +0.002    (+0.12) | -0.078     (     )
+  100 | +0.049    (+0.17) | -0.091     (     )
+  120 | +0.180    (+0.26) | -0.122     (     )
+  130 | +0.278    (+0.25) | -0.138     (     )
+  140 | +0.393    (+0.25) | -0.152     (     )
+Turn rate at full stick, deg/s, the SAS off:
+   kt | forward | aft | left | right | aft, the collective on the floor
+    0 |      44 |  44 |   80 |    81 |   49
+   20 |      44 |  44 |   79 |    81 |   50
+   40 |      45 |  44 |   78 |    80 |   48
+   70 |      46 |  43 |   79 |    81 |   45
+   90 |      43 |  45 |   79 |    81 |   42
+  100 |      43 |  45 |   79 |    81 |   43
+  120 |      43 |  45 |   78 |    81 |   41
+  130 |      44 |  44 |   79 |    81 |   39
+  140 |      44 |  44 |   79 |    81 |   36
+
+The fit. Solved at 0, 20, 40, 70, 90, 100, 120, 130, 140 kt.
+
+Pass 1. Turn rate at full stick, deg/s, for 100 in pitch, 100 in roll, and the trim it starts from:
+   kt | forward / aft            | left / right             |  coll  | fwd stick | left stick | pedal  |  nose  | torque
+    0 |  44.0 / 44.0 on 0.0977     |  79.6 / 80.6 on 0.0859     |  0.603 |  -0.000   |   -0.111   | +0.006 |  +0.33 |   81.0%
+   20 |  43.9 / 44.1 on 0.1016     |  79.4 / 80.9 on 0.0869     |  0.471 |  -0.002   |   -0.079   | +0.035 |  +0.97 |   63.0%
+   40 |  44.5 / 43.6 on 0.1044     |  77.9 / 80.4 on 0.0882     |  0.355 |  -0.010   |   -0.077   | +0.054 |  +0.51 |   48.0%
+   70 |  46.0 / 42.6 on 0.1097     |  78.7 / 81.1 on 0.1071     |  0.331 |  -0.013   |   -0.065   | +0.045 |  -0.96 |   43.9%
+   90 |  43.4 / 44.7 on 0.1139     |  78.7 / 81.3 on 0.1215     |  0.348 |  +0.002   |   -0.078   | +0.000 |  -1.51 |   45.9%
+  100 |  43.4 / 44.6 on 0.1202     |  78.5 / 81.1 on 0.1288     |  0.386 |  +0.049   |   -0.091   | -0.038 |  -1.94 |   49.9%
+  120 |  43.2 / 44.7 on 0.1281     |  78.4 / 80.9 on 0.1383     |  0.486 |  +0.180   |   -0.122   | -0.135 |  -2.52 |   61.9%
+  130 |  43.5 / 44.3 on 0.1290     |  78.6 / 81.0 on 0.1361     |  0.550 |  +0.278   |   -0.138   | -0.192 |  -2.42 |   70.0%
+  140 |  43.8 / 43.8 on 0.1279     |  79.1 / 81.5 on 0.1333     |  0.612 |  +0.393   |   -0.152   | -0.250 |  -2.15 |   81.0%
+Pass 1: the worst miss is -56 deg/s at 140 kt, pitch, 685 in all.
+
+Pass 2. Turn rate at full stick, deg/s, for 100 in pitch, 100 in roll, and the trim it starts from:
+   kt | forward / aft            | left / right             |  coll  | fwd stick | left stick | pedal  |  nose  | torque
+    0 |  62.4 / 62.4 on 0.1458     |  96.8 / 98.4 on 0.1072     |  0.603 |  +0.072   |   -0.125   | +0.007 |  +1.02 |   81.0%
+   20 |  62.9 / 62.7 on 0.1516     |  96.9 / 99.1 on 0.1084     |  0.469 |  +0.034   |   -0.091   | +0.036 |  +1.33 |   62.7%
+   40 |  64.2 / 61.8 on 0.1557     |  96.4 / 99.0 on 0.1115     |  0.352 |  +0.013   |   -0.083   | +0.052 |  +0.73 |   47.7%
+   70 |  62.9 / 59.3 on 0.1637     |  95.6 / 98.2 on 0.1340     |  0.335 |  -0.020   |   -0.073   | +0.021 |  -1.12 |   44.4%
+   90 |  59.1 / 60.5 on 0.1699     |  93.2 / 95.9 on 0.1519     |  0.363 |  -0.025   |   -0.087   | -0.043 |  -2.05 |   47.8%
+  100 |  59.2 / 60.9 on 0.1793     |  91.8 / 94.3 on 0.1614     |  0.410 |  +0.010   |   -0.103   | -0.095 |  -2.71 |   52.9%
+  120 |  60.0 / 61.0 on 0.1911     |  88.8 / 91.1 on 0.1736     |  0.535 |  +0.112   |   -0.140   | -0.223 |  -3.82 |   67.9%
+  130 |  60.2 / 61.5 on 0.1924     |  87.0 / 89.2 on 0.1706     |  0.619 |  +0.191   |   -0.162   | -0.308 |  -4.10 |   78.6%
+  140 |  59.8 / 61.4 on 0.1908     |  85.0 / 87.0 on 0.1660     |  0.706 |  +0.287   |   -0.182   | -0.440 |  -4.28 |   94.9%
+Pass 2: the worst miss is -40 deg/s at 90 kt, pitch, 407 in all.
+
+140 KT HAS NO TRIM ON PASS 3: it does not balance, with 1372 N of aft force, 5678 N of force down, 6633 Nm of nose up moment, 1487 Nm of roll left moment, 8648 Nm of nose right moment left over.
+   Its cells, pass 2 to pass 3: pitch 0.1908 to 0.2846, roll 0.1660 to 0.2059
+   The trim on the way from the one to the other:
+   of the way |  coll  | fwd stick | left stick | pedal  |  nose  | torque
+        0%     |  0.706 |  +0.287   |   -0.182   | -0.440 |  -4.28 |   94.9%
+       10%     |  0.715 |  +0.276   |   -0.186   | -0.464 |  -4.51 |   96.3%
+       20%     |  0.725 |  +0.265   |   -0.189   | -0.490 |  -4.73 |   97.7%
+       30%     |  0.734 |  +0.255   |   -0.192   | -0.517 |  -4.94 |   99.1%
+       40%     |  0.744 |  +0.244   |   -0.196   | -0.544 |  -5.16 |  100.5%
+       50%     |  0.753 |  +0.233   |   -0.199   | -0.565 |  -5.38 |  101.9%  NO: it does not balance, with 56 N of force to the left, 199 Nm of nose up moment, 75 Nm of roll left moment, 545 Nm of nose right moment left over
+
+140 kt HELD at the last it trims at, pitch 0.2239, roll 0.1809; the other speeds go on.
+
+STOPPED: held at the last it trims at, 140 kt still has no trim. Nothing written to the pack.
