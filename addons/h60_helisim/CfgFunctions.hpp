@@ -24,6 +24,7 @@ class CfgFunctions
             class updateVisuals   {R;};
             class updateLimits    {R;};
             class updateBackupPump {R;};
+            class erfsEmpty       {R;};
         };
     };
 };

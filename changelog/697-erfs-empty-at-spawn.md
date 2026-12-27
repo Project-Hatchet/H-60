@@ -1,0 +1,2 @@
+- MH-60M, MH-60M DAP and HH-60: a freshly spawned aircraft starts with full main tanks and an empty ERFS tank, about 1,340 lb lighter than before. Refuel to fill the ERFS
+- Fix the main tanks losing or gaining fuel when the ERFS tank is fitted or removed: a tank is fitted empty, and removing one takes only its own fuel
