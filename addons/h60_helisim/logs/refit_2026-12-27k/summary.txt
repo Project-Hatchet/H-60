@@ -1,0 +1,19 @@
+31 ratefit exit 0, largest move 0.0757, 7 s
+32 rotortables exit 0, largest move 0.1155, 6 s
+33 ratefit exit 0, largest move 0 , 5 s
+34 rotortables exit 0, largest move 0 , 6 s
+41 sidefit exit 0, largest move 0.00059     row 140, column 1: 0.1046 -> 0.10519, 1 s
+42 tailfit exit 0, largest move 0.008     row -1, column 40: 1.4855 -> 1.4775, 5 s
+43 sidefit exit 0, largest move 0 , 0 s
+44 tailfit exit 0, largest move 0.0002     row 1, column 70: -0.3144 -> -0.3146, 4 s
+mix 1 : 18,250 lb pedal 0 stick -0.075 coll 0.613
+51 tailfit exit 0, largest move 0.0002     row 1, column 70: -0.3146 -> -0.3144, 4 s
+mix 2 : 18,250 lb pedal 0 stick 0 coll 0.613
+811 ratefit exit 0, largest move 0 , 5 s
+812 rotortables exit 0, largest move 0.0009 row 0.85, column 180: 0.3677 -> 0.3668, 6 s
+813 sidefit exit 0, largest move 0.0001 row 140, column 1: 0.10519 -> 0.10529, 1 s
+814 tailfit exit 0, largest move 0.0006 row 1, column 140: -0.4884 -> -0.4878, 5 s
+821 ratefit exit 0, largest move 0, from writes.log
+822 rotortables exit 0, largest move 0.0002, from writes.log
+823 sidefit exit 0, largest move 0.00001, from writes.log
+824 tailfit exit 0, largest move 0.0001, from writes.log

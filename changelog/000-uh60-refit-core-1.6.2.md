@@ -1,6 +1,6 @@
-- UH-60 refit: full stick turns it at the same rate at every airspeed, 80 deg/s in pitch and 80 in roll
+- UH-60 refit: full stick has it turning about 80 deg/s in pitch and in roll one second later, at every airspeed
 - UH-60: a centered stick holds the hover. The canted tail rotor pushed the nose down as the collective came up, and it could pitch over at lift-off
-- UH-60: full pedal has the hover turning at 80 deg/s against the torque in one second, and the response fades with speed
+- UH-60: full pedal has the hover turning at 80 deg/s against the torque one second later, and the response fades with speed
 - UH-60: the collective-to-yaw mixing holds a hover with the pedals centered, set at 18,250 lb
 - UH-60: held keys ask for the same rates, 80 deg/s on every axis, and a tap a quarter of them. The SAS, hold and auto pedal gains are resized to match
 - UH-60: the squat switch is on the left main wheel, so the controls take over as the main wheels lift instead of waiting for the tail wheel
