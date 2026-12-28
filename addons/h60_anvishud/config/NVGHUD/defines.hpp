@@ -165,11 +165,11 @@
 #define ANGLE(DEG,RADIUS) {ANGLEX(DEG,RADIUS), ANGLEY(DEG,RADIUS)}
 #endif
 
-#ifndef KMH_TO_KMH
-#define KMH_TO_KMH 1
+#ifndef MPS_TO_KMH
+#define MPS_TO_KMH 3.6
 #endif
-#ifndef KMH_TO_KTS
-#define KMH_TO_KTS 1.8519
+#ifndef MPS_TO_KTS
+#define MPS_TO_KTS 1.94384
 #endif
 
 #ifndef M_TO_NM
