@@ -1,0 +1,7 @@
+- Add rocket pod zones to the DAP and MH-60S: each M261 pod can be loaded by zone (A 12, B 4, E 3 rockets) with a different rocket type in each
+- Remove the full 19-round pods from the DAP's and MH-60S's loadout options, as rockets now load by zone; missions or scripts that fit a 19-round pod need changing to the zone pods
+- Replace the DAP's loadout presets with Default (M151), Escort A (M151, flechettes, IR illumination), Escort B (flechettes, M151) and Anti-Tank (AGM-114K), all with the M230 on the left; the DAP now spawns with the Default loadout
+- Each unguided rocket type is now its own weapon, so the crew can choose between the types carried
+- Fire Rockets keybind fires the rocket type selected, or the first type with rounds left when another weapon is selected
+- Show each zone's rocket type and rounds left on the DAP's weapons page and FMS weapons page
+- Fix M229, M278, M255A1 and M264 rockets sticking out of the back of the M261 pod

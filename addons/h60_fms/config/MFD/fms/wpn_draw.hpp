@@ -49,7 +49,7 @@ TEXT_FMS_L(CM_2_AMMO,FMS_X_AMMO,FMS_Y4)
 }; // CMW2_AMMO
 class CMW2_sel {
   #ifdef FMS_PYLONS_2
-    condition = "1 - pylonSelected1 - pylonSelected2 - mgun";
+    condition = "1 - pylonSelected1 - pylonSelected2 - pylonSelected3 - pylonSelected4 - pylonSelected5 - pylonSelected6 - mgun";
   #endif
   #ifdef FMS_PYLONS_0
     condition = "0";
@@ -83,7 +83,7 @@ TEXT_FMS_L(CM_3_AMMO,FMS_X_AMMO,FMS_Y42)
 }; // CMW3_AMMO
 class CMW3_sel {
   #ifdef FMS_PYLONS_2
-    condition = "1 - pylonSelected1 - pylonSelected2 - mgun";
+    condition = "1 - pylonSelected1 - pylonSelected2 - pylonSelected3 - pylonSelected4 - pylonSelected5 - pylonSelected6 - mgun";
   #endif
   #ifdef FMS_PYLONS_0
     condition = "0";

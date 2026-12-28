@@ -34,6 +34,33 @@
         <Key ID="STR_hct_h60_hydra_Hydra70M282">
             <English>Hydra 70 M282</English>
         </Key>
+        <Key ID="STR_hct_h60_hydra_M151">
+            <English>M151</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_M151Ripple">
+            <English>M151/Ripple</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_M151Single">
+            <English>M151/Single</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_M229">
+            <English>M229</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_M229Ripple">
+            <English>M229/Ripple</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_M229Single">
+            <English>M229/Single</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_M255A1">
+            <English>M255A1</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_M255A1Ripple">
+            <English>M255A1/Ripple</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_M255A1Single">
+            <English>M255A1/Single</English>
+        </Key>
         <Key ID="STR_hct_h60_hydra_M261">
             <English>M261</English>
         </Key>
@@ -42,6 +69,33 @@
         </Key>
         <Key ID="STR_hct_h60_hydra_M261Single">
             <English>M261/Single</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_M264">
+            <English>M264</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_M264Ripple">
+            <English>M264/Ripple</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_M264Single">
+            <English>M264/Single</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_M278">
+            <English>M278</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_M278Ripple">
+            <English>M278/Ripple</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_M278Single">
+            <English>M278/Single</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_M282">
+            <English>M282</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_M282Ripple">
+            <English>M282/Ripple</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_M282Single">
+            <English>M282/Single</English>
         </Key>
         <Key ID="STR_hct_h60_hydra_N19xAPKWSH60">
             <English>19x APKWS [H60]</English>
@@ -87,6 +141,72 @@
         </Key>
         <Key ID="STR_hct_h60_hydra_TooltipM282">
             <English>Unguided 70 mm rocket with the M282 multi-purpose penetrator warhead. High explosive incendiary, for light armour, bunkers and buildings.</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneAAPKWS">
+            <English>Zone A: 12x APKWS</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneAM151">
+            <English>Zone A: 12x M151 HE</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneAM229">
+            <English>Zone A: 12x M229 HE</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneAM255A1">
+            <English>Zone A: 12x M255A1 Flechette</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneAM264">
+            <English>Zone A: 12x M264 Smoke</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneAM278">
+            <English>Zone A: 12x M278 IR Illumination</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneAM282">
+            <English>Zone A: 12x M282 HEI</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneBAPKWS">
+            <English>Zone B: 4x APKWS</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneBM151">
+            <English>Zone B: 4x M151 HE</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneBM229">
+            <English>Zone B: 4x M229 HE</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneBM255A1">
+            <English>Zone B: 4x M255A1 Flechette</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneBM264">
+            <English>Zone B: 4x M264 Smoke</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneBM278">
+            <English>Zone B: 4x M278 IR Illumination</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneBM282">
+            <English>Zone B: 4x M282 HEI</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneEAPKWS">
+            <English>Zone E: 3x APKWS</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneEM151">
+            <English>Zone E: 3x M151 HE</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneEM229">
+            <English>Zone E: 3x M229 HE</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneEM255A1">
+            <English>Zone E: 3x M255A1 Flechette</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneEM264">
+            <English>Zone E: 3x M264 Smoke</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneEM278">
+            <English>Zone E: 3x M278 IR Illumination</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZoneEM282">
+            <English>Zone E: 3x M282 HEI</English>
+        </Key>
+        <Key ID="STR_hct_h60_hydra_ZonesCleared">
+            <English>Rocket zones B and E need a zone A pod on the same station. They have been emptied.</English>
         </Key>
     </Package>
 </Project>

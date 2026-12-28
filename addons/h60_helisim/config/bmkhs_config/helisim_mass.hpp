@@ -332,14 +332,13 @@
         };
     };
 
-    //Pylon stations, one pylon each, at the jettison offsets (h60_weapons fnc_jettisonAll).
-    //Pylons 3 and 4 are MLASS only.
-    numStations = 4;
+    //Pylon stations at the jettison offsets (h60_weapons fnc_jettisonAll). A station's pylons are
+    //rocket zones A, B and E (DAP); other stores use the first. Core weighs every round on a
+    //station as the first pylon's store, so a mixed pod is off by a few kg per zone B/E rocket.
+    numStations = 2;
     class Stations {
-        class Station01 { arm[] = {-2.000, 2.400, -1.400}; pylons[] = {1}; };
-        class Station02 { arm[] = { 2.000, 2.400, -1.400}; pylons[] = {2}; };
-        class Station03 { arm[] = {-2.800, 2.300, -1.400}; pylons[] = {3}; };
-        class Station04 { arm[] = { 2.800, 2.300, -1.400}; pylons[] = {4}; };
+        class Station01 { arm[] = {-2.000, 2.400, -1.400}; pylons[] = {1,3,5}; };
+        class Station02 { arm[] = { 2.000, 2.400, -1.400}; pylons[] = {2,4,6}; };
     };
 
     //Pylon stores, matched against the pylon magazine. First match wins.

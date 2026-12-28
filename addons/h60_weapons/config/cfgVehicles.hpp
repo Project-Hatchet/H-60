@@ -79,7 +79,7 @@ class CfgVehicles {
                     class pylons1 {
                         attachment = "";
                         bay = -1;
-                        hardpoints[] = {"HCT_ST_L", "HCT_ST_R", "HCT_ST_OUTBOARD"};
+                        hardpoints[] = {"HCT_ST_L", "HCT_ST_R", "HCT_ST_OUTBOARD", "HCT_ST_POD", "HCT_ST_ZONE_A"};
                         maxweight = 1000;
                         mirroredMissilePos = 0;
                         priority = 1;
