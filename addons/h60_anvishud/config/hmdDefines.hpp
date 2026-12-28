@@ -72,10 +72,11 @@
     -1 - off
      1 - imperial
      3 - metric
+    The pilot turns it on or off; imperial or metric is the addon option (initSettings.inc.sqf).
 
     2, 4, 5 and 6 are still read as imperial (2, 5) and metric (4, 6): they were the MH-60M
     display's declutter modes and the HUD-24T's own pair before the two displays became one,
-    and a saved setting may still hold one.
+    and another mod's script may still set one.
 */
 #define hud_is_imperial QUOTE(((user15>0)*(user15<3))+((user15>4)*(user15<6)))
 #define hud_is_metric QUOTE(((user15>2)*(user15<5))+(user15>5))

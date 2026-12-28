@@ -9,7 +9,8 @@
 
 params ["_vehicle"];
 
-_vehicle setUserMFDValue [USERMFDV_ANVISHUDMODE, hct_h60_anvishud_defaultMode];
+private _mode = [-1, hct_h60_anvishud_settingUnits] select (hct_h60_anvishud_defaultMode > 0);
+_vehicle setUserMFDValue [USERMFDV_ANVISHUDMODE, _mode];
 
 [_vehicle] call hct_h60_anvishud_fnc_configureHMD;
 
