@@ -51,7 +51,7 @@
         //Tail rotor pitch 7.0 deg + 16 deg per collective - 14.9 deg per pedal, on the 36.5 / 4.5 deg
         //stops: the base and the collective part. The pedal's part is the pedal plus PedalToYaw.
         //The full collective end is solved in the rig: pedals centered hold an OGE hover at 18,250 lb (the author, 2026-12-26), again 2026-12-27. It moves
-        //1.06 from down to full, the mixing unit's 1.00 ({0, 0.844}, {1, -0.156}). Collective down, centered pedals hold the ground. Flown 2026-12-27.
+        //0.47 from down to full, the mixing unit's 1.00 ({0, 0.844}, {1, -0.156}). Collective down, centered pedals hold the ground. Flown 2026-12-27.
         class CollectiveToYaw {
             source  = "collective";
             target  = "yaw";
@@ -120,9 +120,8 @@
 /////////////////////////////////////////////////////////////////////////////////////////////
 // FMC              /////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////
-//Field reference: \bmkhs_helisim\fmc.hpp. PID gains {kp, ki, kd, limit}, the AH-64D's - retune.
-//kp, ki, kd scaled for the 2026-12-26 refit's control power (guide step 9, fits/uh60.txt), from the gains
-//before it: pitch x1.470, roll x2.608, yaw x0.9737; yaw again x1.46. For the quicker rates of 2026-12-27: pitch x0.9232, roll x0.5271, yaw x0.8209, flown; then pitch x0.5556, roll x1.013, yaw x0.8933; then x0.9924 and x0.9834 on Core's new rotor damping, flown.
+//Field reference: \bmkhs_helisim\fmc.hpp. PID gains {kp, ki, kd, limit}, sized to the aircraft's control power:
+//Core's guide, "The order", step 9. Flown 2026-12-27.
 //Every feature works through the pilot-assist servos on the No. 2 (utility) system, and the
 //computer needs DC.
     class FMC {
