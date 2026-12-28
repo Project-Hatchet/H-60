@@ -5,3 +5,4 @@
 - Fire Rockets keybind fires the rocket type selected, or the first type with rounds left when another weapon is selected
 - Show each zone's rocket type and rounds left on the DAP's weapons page and FMS weapons page
 - Fix M229, M278, M255A1 and M264 rockets sticking out of the back of the M261 pod
+- Fix the weapon names overlapping on the FMS weapons page; rockets now show only their type, such as M229

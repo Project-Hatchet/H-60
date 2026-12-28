@@ -7,7 +7,7 @@ class CfgMagazines {
 		author = "Ampersand";
 		count = 19;
     displayName = "$STR_hct_h60_hydra_N19xHydra70M229H60";
-    displayNameShort = "$STR_hct_h60_hydra_Hydra70M229";
+    displayNameShort = "$STR_hct_h60_hydra_M229";
     descriptionShort = "$STR_hct_h60_hydra_TooltipM229";
     ammo = "HCT_Hydra_M229";
     mass = 300.4; // 36.3 kg launcher, 6.2 per motor, 7.7 per warhead
@@ -26,7 +26,7 @@ class CfgMagazines {
     ammo = QUOTE(HCT_Hydra_##NAME); \
     pylonWeapon = QUOTE(hct_hydra_##NAME); \
     displayName = QUOTE($STR_hct_h60_hydra_N19xHydra70##NAME##H60); \
-    displayNameShort = QUOTE($STR_hct_h60_hydra_Hydra70##NAME); \
+    displayNameShort = QUOTE($STR_hct_h60_hydra_##NAME); \
     descriptionShort = QUOTE($STR_hct_h60_hydra_Tooltip##NAME); \
     mass = MASS; \
     class mfdElements { \
