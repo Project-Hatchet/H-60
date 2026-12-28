@@ -184,7 +184,7 @@
     //Keyboard and mouse rate command: control per deg/s of rate error
     pidRateCommandPitch[] = {0.02278, 0.1139, 0.0002278, 1.0};
     pidRateCommandRoll[]  = {0.01919, 0.09592, 0.0001919, 1.0};
-    //Yaw: a held key builds to the tail's yawRate over a second and holds it, either way in the hover. The yaw rows are x0.443 of what flew, for the stronger tail, but the heading hold, tuned for it on loopbench.py. Flown 2026-12-27
+    //Yaw: a held key builds to the tail's yawRate over a second and holds it, either way in the hover. This row and pidAutoPedalHdg[] are tuned on loopbench.py; the other yaw rows are x0.443 of what flew, for the stronger tail. Flown 2026-12-27
     pidRateCommandYaw[]   = {0.05, 0.02, 0.01, 1.0};
     //Auto-pedal - the pilot's feet: the limit is the whole pedal (the hover is centered on the mixing, 140 kt takes 0.25 left). Aero: its
     //third value is pedal per deg/s of yaw rate, its limit keeps a full-power acceleration off the pedal stop
