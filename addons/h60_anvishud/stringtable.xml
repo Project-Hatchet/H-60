@@ -33,6 +33,18 @@
             <English>Metric</English>
             <Chinesesimp>公制</Chinesesimp>
         </Key>
+        <Key ID="STR_hct_h60_ANVISHUD_On">
+            <English>On</English>
+            <Chinesesimp>开</Chinesesimp>
+        </Key>
+        <Key ID="STR_hct_h60_ANVISHUD_Units">
+            <English>HMD Units</English>
+            <Chinesesimp>HMD单位</Chinesesimp>
+        </Key>
+        <Key ID="STR_hct_h60_ANVISHUD_Units_Description">
+            <English>Imperial shows knots, feet and nautical miles. Metric shows km/h, metres and kilometres. Default: Imperial</English>
+            <Chinesesimp>英制:节、英尺、海里。公制:公里/小时、米、公里。默认值:英制</Chinesesimp>
+        </Key>
         <Key ID="STR_hct_h60_anvishud_SettingsCategory">
             <English>HMD</English>
         </Key>

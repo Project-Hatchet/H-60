@@ -1,0 +1,4 @@
+- Add an HMD Units addon option (Imperial or Metric); the FMS HUD page now only turns the HMD on or off and sets its brightness
+- Change the HMD Default Mode addon option to Off or On; if yours was Metric, set HMD Units to Metric and HMD Default Mode to On
+- Fix the HMD's metric ground speed showing metres per second instead of km/h
+- Fix the HMD's ground speed in knots reading about 5% low
