@@ -15,9 +15,16 @@
     cyclicFade[]       = {0.5, 0.20, 0.30};
     //Gross mass the main rotor tables were fitted at - 18,000 lb. Core adjusts lift for weight from it.
     fitGrossMass       = 8165; //kg
+    //The turn rates, deg/s at full control, the SAS off, at fitGrossMass: pitchRate and rollRate in the main rotor, yawRate, the hover
+    //against the torque, in the tail. The tools tune to them, and a held key asks them, a tap a quarter. A new number needs a refit.
+    //Core writes them to the RPT beside what is typical of the class, pitch / roll / yaw: cargo 10-20 / 20-40 / 20-40,
+    //utility 20-35 / 40-65 / 40-60, light 30-45 / 50-80 / 50-80, attack 35-55+ / 70-110+ / 60-95+.
+    rateClass          = "utility";
     class SimpleRotors {
         class SimpleRotor01 {
             type             = "main";
+            pitchRate        = 80;        //deg/s
+            rollRate         = 80;
             direction        = "ccw";
             damageRole       = "mainRotor";
             numBlades        = 4;
@@ -106,6 +113,7 @@
 
         class SimpleRotor02 {
             type             = "tail";
+            yawRate          = 80;        //deg/s, one second after full pedal
             direction        = "ccw";
             damageRole       = "tailRotor";
             numBlades        = 4;
@@ -132,22 +140,22 @@
             autoTorque       = 0.0;
 
             //The tail rotor command is the table key: pedal and mixes, -1 / +1 the head's 36.5 / 4.5 deg stops
-            //(ControlMixing). Fitted by tailfit.py at 18,000 lb, sea level, 15 C: the pedal held at its stop turns an OGE hover 60 deg/s against the torque, SAS off, the author, 2026-12-27; zero pedal
+            //(ControlMixing). Fitted by tailfit.py at 18,000 lb, sea level, 15 C: the pedal at its stop has an OGE hover turning 80 deg/s against the torque one second later, SAS off, the author, 2026-12-27; zero pedal
             //cancels the fly torque on the ground, the collective full down; an OGE hover at 18,250 lb is centered on CollectiveToYaw,
             //neutral again at 90 kt, 0.25 left at 140. Flown 2026-12-27.
             liftCoefTable[] =
             {
              {"A/S",       0,      10,      20,      30,      40,      50,      60,      70,      80,      90,     100,     110,     120,     130,     140}
-            ,{-1.00,  0.5098,  0.5057,  0.4835,  0.4499,  0.6948,  0.5475,  0.4753,  0.4418,  0.3890,  0.3603,  0.3505,  0.3281,  0.3159,  0.2891,  0.2627}
-            ,{ 0.00,  0.1947,  0.1926,  0.1833,  0.1713,  0.3033,  0.2208,  0.1752,  0.1450,  0.1005,  0.0660,  0.0370, -0.0033, -0.0458, -0.1016, -0.1577}
-            ,{ 1.00, -0.1203, -0.1205, -0.1169, -0.1072, -0.0881, -0.1059, -0.1250, -0.1518, -0.1879, -0.2283, -0.2765, -0.3347, -0.4075, -0.4924, -0.5781}
+            ,{-1.00,  1.0730,  1.0644,  1.0182,  0.9483,  1.4855,  1.1608,  0.9993,  0.9199,  0.7963,  0.7250,  0.6947,  0.6359,  0.5989,  0.5305,  0.4659}
+            ,{ 0.00,  0.3620,  0.3636,  0.3511,  0.3303,  0.5512,  0.4179,  0.3459,  0.3022,  0.2364,  0.1892,  0.1552,  0.1088,  0.0695,  0.0237, -0.0110}
+            ,{ 1.00, -0.3489, -0.3371, -0.3160, -0.2877, -0.3831, -0.3250, -0.3074, -0.3156, -0.3236, -0.3466, -0.3843, -0.4184, -0.4599, -0.4832, -0.4879}
             };
             dragCoefTable[] =
             {
              {"A/S",      0,     10,     20,     30,     40,     50,     60,     70,     80,     90,    100,    110,    120,    130,    140}
-            ,{-1.00, 0.0384, 0.0366, 0.0346, 0.0334, 0.0416, 0.0360, 0.0328, 0.0312, 0.0296, 0.0295, 0.0261, 0.0255, 0.0249, 0.0237, 0.0234}
-            ,{ 0.00, 0.0255, 0.0251, 0.0244, 0.0251, 0.0295, 0.0266, 0.0246, 0.0235, 0.0232, 0.0234, 0.0202, 0.0202, 0.0202, 0.0206, 0.0213}
-            ,{ 1.00, 0.0191, 0.0198, 0.0205, 0.0210, 0.0228, 0.0219, 0.0209, 0.0198, 0.0204, 0.0206, 0.0174, 0.0178, 0.0180, 0.0193, 0.0203}
+            ,{-1.00, 0.0615, 0.0571, 0.0528, 0.0482, 0.0660, 0.0536, 0.0471, 0.0436, 0.0386, 0.0371, 0.0326, 0.0304, 0.0286, 0.0256, 0.0244}
+            ,{ 0.00, 0.0323, 0.0314, 0.0301, 0.0298, 0.0372, 0.0323, 0.0293, 0.0276, 0.0262, 0.0260, 0.0224, 0.0220, 0.0217, 0.0216, 0.0220}
+            ,{ 1.00, 0.0191, 0.0198, 0.0205, 0.0210, 0.0228, 0.0219, 0.0209, 0.0198, 0.0204, 0.0206, 0.0174, 0.0178, 0.0180, 0.0193, 0.0205}
             };
         };
     };

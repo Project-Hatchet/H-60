@@ -1,0 +1,2 @@
+hold    ease  80 foot 2.00 pack/pack                  rate .5/1/1.5/2/3 s:   12   54   75   80   82 | pedal .5/.75/1: 0.58 0.91 1.00 | after up 1/2/3 s:  -38   +4   +0 | most 82
+hold    ease  80 foot 2.00 0.05,0.02,0.01,1/pack      rate .5/1/1.5/2/3 s:   12   54   73   77   80 | pedal .5/.75/1: 0.58 0.91 0.99 | after up 1/2/3 s:  -37   -4   -1 | most 80

@@ -1,0 +1,16 @@
+From t 202.0: 82 kt, 376 ft, 8667 kg, torque 0%. foot / ball / sideslip / yaw rate (deg/s, + nose right)
+      t  coll torque    ft | flight                    | logged foot on rig       
+   202.0 0.02    0%   376 | -0.11 -0.0560  +3.5  -0.2 | -0.11 -0.0554  +4.2  -0.2
+   202.2 0.02    0%   363 | -0.11 -0.0560  +3.6  -0.2 | -0.11 -0.0515  +4.4  -1.0
+   202.5 0.02    0%   343 | -0.11 -0.0560  +3.6  -0.2 | -0.11 -0.0534  +4.6  -1.2
+   202.8 0.02    0%   331 | -0.11 -0.0580  +3.6  -0.2 | -0.11 -0.0652  +4.8  -1.1
+   203.0 0.02    0%   318 | -0.11 -0.0620  +3.6  -0.2 | -0.11 -0.0783  +5.0  -1.5
+The logged cyclic. pitch / pitch rate / roll rate / yaw rate (deg, deg/s: + nose up, + roll right, + nose right) / kt
+      t  cyc fwd left | flight                          | logged foot on rig             
+   202.0   -0.14 +0.03 |   -1.5   +0.0   +0.3   -0.2   82 |   -1.5   +0.0   +0.3   -0.2   82
+   202.2   -0.28 +0.03 |   -1.4   +1.0   +0.2   -0.2   82 |   -0.9   +5.3   -0.3   -1.0   82
+   202.5   -0.32 +0.04 |   +0.1   +7.4   -0.1   -0.2   80 |   +1.9  +15.7   -0.8   -1.2   81
+   202.8   -0.29 +0.06 |   +2.2  +10.7   -0.0   -0.2   78 |   +6.8  +22.4   -0.3   -1.1   79
+   203.0   -0.23 +0.06 |   +4.7  +11.8   -0.1   -0.2   76 |  +12.6  +22.6   -0.2   -1.5   74
+largest yaw rate deg/s | largest sideslip deg | largest ball g | seconds the ball is outside 0.006 | foot range | fastest stroke pedal/s
+  logged foot on rig            1 |   5.0 | 0.078 |   1.2 | -0.11 .. -0.11 | 0.00

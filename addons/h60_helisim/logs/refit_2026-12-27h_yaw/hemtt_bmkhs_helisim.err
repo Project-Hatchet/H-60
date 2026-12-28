@@ -1,0 +1,740 @@
+help[L-S27]: Using `select` with `count`
+   ┌─ addons/helisim/functions/engDisplay/fn_engDisplayUpdate.sqf:86:24
+   │
+86 │     [(_lims # 0) # 0, (_lims # ((count _lims) - 1)) # 0]
+   │                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   = try: _lims select -1
+
+
+help[L-S40]: String concatenation inside a loop can become slow; use an array and joinString instead
+    ┌─ addons/helisim/functions/systems/fn_systemsDebug.sqf:156:9
+    │  
+148 │       _txt = _txt + "<br/><t color='#88ccff'>CONTROLS</t><br/>";
+    │       --------------------------------------------------------- accumulator declaration
+    ·  
+156 │ ╭         _txt = _txt + format ["%1 = %2 (%3) val %4%5%6<br/>",
+157 │ │             _v select [6],
+158 │ │             _i,
+159 │ │             if (_i >= 0 && {_i < (count _poss)}) then {(_poss select _i) get "name"} else {"?"},
+160 │ │             [_heli getVariable [_v + "Val", 0]] call _fmt,
+161 │ │             ["", " HELD"] select ((_heli getVariable [_v + "Held", -1]) >= 0),
+162 │ │             if (_why == "") then {""} else {format [" <t color='#ff7070'>shut: %1</t>", _why]}];
+    │ ╰───────────────────────────────────────────────────────────────────────────────────────────────^ string concatenation in loop
+    │  
+    = note: If the array being iterated is large, this can become slow
+    = help: use an array of fragments and `joinString` after the loop
+
+
+help[L-S47]: code can be replaced with `isEqualTypeAny`
+   ┌─ addons/helisim/functions/math/fn_mathIsNan.sqf:21:5
+   │
+21 │ if (_val isEqualType "SCALAR" || _val isEqualType "NAN") exitWith { true };
+   │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `isEqualTypeAny`
+   │
+   = try: _val isEqualTypeAny ["SCALAR", "NAN"]
+
+
+help[L-S48]: code can be replaced with `isEqualTypeAll`
+   ┌─ addons/helisim/functions/math/fn_mathBuildInterpGrid.sqf:83:32
+   │
+83 │     if (_err isEqualTo "" && {(_row findIf {!(_x isEqualType 0)}) > -1}) then {
+   │                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `isEqualTypeAll`
+   │
+   = note: `isEqualTypeAll` returns false for an empty array, so this suggestion returns true where the original returns false
+   = try: !(_row isEqualTypeAll 0)
+
+
+help[L-S38]: Use `private _l = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternionNormalize.sqf:12:1
+   │
+10 │ private ["_l","_result"];
+   │          ---- declaration
+11 │ 
+12 │ _l = sqrt ( (_Q select 0)*(_Q select 0) + (_Q select 1)*(_Q select 1) + (_Q select 2)*(_Q select 2) + (_Q select 3)*(_Q select 3) );
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _l = <value>
+
+
+help[L-S38]: Use `private _result = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternionNormalize.sqf:14:1
+   │
+10 │ private ["_l","_result"];
+   │               --------- declaration
+   ·
+14 │ _result = [0,0,0,0];
+   │ ^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _result = <value>
+
+
+help[L-S38]: Use `private _x = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternionConjugate.sqf:12:1
+   │
+10 │ private ["_x","_y","_z","_w"];
+   │          ---- declaration
+11 │ 
+12 │ _x = -(_Q select 0);
+   │ ^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _x = <value>
+
+
+help[L-S38]: Use `private _y = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternionConjugate.sqf:13:1
+   │
+10 │ private ["_x","_y","_z","_w"];
+   │               ---- declaration
+   ·
+13 │ _y = -(_Q select 1);
+   │ ^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _y = <value>
+
+
+help[L-S38]: Use `private _z = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternionConjugate.sqf:14:1
+   │
+10 │ private ["_x","_y","_z","_w"];
+   │                    ---- declaration
+   ·
+14 │ _z = -(_Q select 2);
+   │ ^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _z = <value>
+
+
+help[L-S38]: Use `private _w = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternionConjugate.sqf:15:1
+   │
+10 │ private ["_x","_y","_z","_w"];
+   │                         ---- declaration
+   ·
+15 │ _w =  (_Q select 3);
+   │ ^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _w = <value>
+
+
+help[L-S38]: Use `private _origQ = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternion.sqf:16:1
+   │
+14 │ private ["_origQ","_rotAxisQ","_rotAxisNormQ","_sinAD","_rotAxisTransQ","_rotAxisConjQ","_preResultQ","_resultQ"];
+   │          -------- declaration
+15 │ 
+16 │ _origQ         = [_origV] call bmkhs_fnc_quaternionFromVec3;
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _origQ = <value>
+
+
+help[L-S38]: Use `private _rotAxisQ = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternion.sqf:17:1
+   │
+14 │ private ["_origQ","_rotAxisQ","_rotAxisNormQ","_sinAD","_rotAxisTransQ","_rotAxisConjQ","_preResultQ","_resultQ"];
+   │                   ----------- declaration
+   ·
+17 │ _rotAxisQ      = [_rotAxis] call bmkhs_fnc_quaternionFromVec3;
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _rotAxisQ = <value>
+
+
+help[L-S38]: Use `private _rotAxisNormQ = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternion.sqf:19:1
+   │
+14 │ private ["_origQ","_rotAxisQ","_rotAxisNormQ","_sinAD","_rotAxisTransQ","_rotAxisConjQ","_preResultQ","_resultQ"];
+   │                               --------------- declaration
+   ·
+19 │ _rotAxisNormQ  = [_rotAxisQ] call bmkhs_fnc_quaternionNormalize;
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _rotAxisNormQ = <value>
+
+
+help[L-S38]: Use `private _sinAD = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternion.sqf:20:1
+   │
+14 │ private ["_origQ","_rotAxisQ","_rotAxisNormQ","_sinAD","_rotAxisTransQ","_rotAxisConjQ","_preResultQ","_resultQ"];
+   │                                               -------- declaration
+   ·
+20 │ _sinAD         = sin(_rotAng/2);
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _sinAD = <value>
+
+
+help[L-S38]: Use `private _rotAxisTransQ = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternion.sqf:21:1
+   │
+14 │ private ["_origQ","_rotAxisQ","_rotAxisNormQ","_sinAD","_rotAxisTransQ","_rotAxisConjQ","_preResultQ","_resultQ"];
+   │                                                        ---------------- declaration
+   ·
+21 │ _rotAxisTransQ = [ (_rotAxisNormQ select 0)*_sinAD, (_rotAxisNormQ select 1)*_sinAD, (_rotAxisNormQ select 2)*_sinAD, cos(_rotAng/2) ];
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _rotAxisTransQ = <value>
+
+
+help[L-S38]: Use `private _rotAxisConjQ = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternion.sqf:22:1
+   │
+14 │ private ["_origQ","_rotAxisQ","_rotAxisNormQ","_sinAD","_rotAxisTransQ","_rotAxisConjQ","_preResultQ","_resultQ"];
+   │                                                                         --------------- declaration
+   ·
+22 │ _rotAxisConjQ  = [_rotAxisTransQ] call bmkhs_fnc_quaternionConjugate;
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _rotAxisConjQ = <value>
+
+
+help[L-S38]: Use `private _preResultQ = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternion.sqf:24:1
+   │
+14 │ private ["_origQ","_rotAxisQ","_rotAxisNormQ","_sinAD","_rotAxisTransQ","_rotAxisConjQ","_preResultQ","_resultQ"];
+   │                                                                                         ------------- declaration
+   ·
+24 │ _preResultQ    = [_rotAxisTransQ, _origQ] call bmkhs_fnc_quaternionMultiply;
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _preResultQ = <value>
+
+
+help[L-S38]: Use `private _resultQ = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternion.sqf:25:1
+   │
+14 │ private ["_origQ","_rotAxisQ","_rotAxisNormQ","_sinAD","_rotAxisTransQ","_rotAxisConjQ","_preResultQ","_resultQ"];
+   │                                                                                                       ---------- declaration
+   ·
+25 │ _resultQ       = [_preResultQ, _rotAxisConjQ] call bmkhs_fnc_quaternionMultiply;
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _resultQ = <value>
+
+
+help[L-S38]: Use `private _x = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternionMultiply.sqf:12:1
+   │
+10 │ private ["_x","_y","_z","_w"];
+   │          ---- declaration
+11 │ 
+12 │ _x = (_qA select 3)*(_qB select 0) + (_qA select 0)*(_qB select 3) + (_qA select 1)*(_qB select 2) - (_qA select 2)*(_qB select 1);
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _x = <value>
+
+
+help[L-S38]: Use `private _y = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternionMultiply.sqf:13:1
+   │
+10 │ private ["_x","_y","_z","_w"];
+   │               ---- declaration
+   ·
+13 │ _y = (_qA select 3)*(_qB select 1) - (_qA select 0)*(_qB select 2) + (_qA select 1)*(_qB select 3) + (_qA select 2)*(_qB select 0);
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _y = <value>
+
+
+help[L-S38]: Use `private _z = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternionMultiply.sqf:14:1
+   │
+10 │ private ["_x","_y","_z","_w"];
+   │                    ---- declaration
+   ·
+14 │ _z = (_qA select 3)*(_qB select 2) + (_qA select 0)*(_qB select 1) - (_qA select 1)*(_qB select 0) + (_qA select 2)*(_qB select 3);
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _z = <value>
+
+
+help[L-S38]: Use `private _w = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternionMultiply.sqf:15:1
+   │
+10 │ private ["_x","_y","_z","_w"];
+   │                         ---- declaration
+   ·
+15 │ _w = (_qA select 3)*(_qB select 3) - (_qA select 0)*(_qB select 0) - (_qA select 1)*(_qB select 1) - (_qA select 2)*(_qB select 2);
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _w = <value>
+
+
+warning[FNL]: File `\addons\helisim\functions\dll\fn_dllApply.sqf` is missing a newline at the end
+ = help: Run `hemtt utils fnl` to insert newlines at the end of files
+
+
+warning[FNL]: File `\addons\helisim\functions\dll\fn_dllNames.sqf` is missing a newline at the end
+ = help: Run `hemtt utils fnl` to insert newlines at the end of files
+
+
+warning[FNL]: File `\addons\helisim\functions\dll\fn_dllStart.sqf` is missing a newline at the end
+ = help: Run `hemtt utils fnl` to insert newlines at the end of files
+
+
+warning[FNL]: File `\addons\helisim\functions\dll\fn_dllSwitch.sqf` is missing a newline at the end
+ = help: Run `hemtt utils fnl` to insert newlines at the end of files
+
+
+warning[FNL]: File `\addons\helisim\functions\dll\fn_dllTell.sqf` is missing a newline at the end
+ = help: Run `hemtt utils fnl` to insert newlines at the end of files
+
+
+warning[FNL]: File `\addons\helisim\functions\dll\fn_dllUpdate.sqf` is missing a newline at the end
+ = help: Run `hemtt utils fnl` to insert newlines at the end of files
+
+
+warning[PW4]: on disk: `/addons/helisim/cfgFunctions.hpp`
+   ┌─ addons/helisim/config.cpp:14:11
+   │
+14 │ #include "CfgFunctions.hpp"
+   │           ^^^^^^^^^^^^^^^^ on disk: `/addons/helisim/cfgFunctions.hpp`
+   │
+   = note: HEMTT ignores the case, but other tools on case-sensitive filesystems will not find the file
+
+
+warning[L-S39]: Function has been replaced by command: `param`
+    ┌─ addons/helisim/functions/engDisplay/fn_engDisplayUpdate.sqf:142:19
+    │
+142 │     private _st = [_state, _i, "OFF"] call BIS_fnc_param;
+    │                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `param`
+
+
+warning[L-S39]: Function has been replaced by command: `param`
+    ┌─ addons/helisim/functions/engDisplay/fn_engDisplayUpdate.sqf:144:11
+    │
+144 │     if ((([_ng, _i, 0.0] call BIS_fnc_param) < ((_engines # _i) get "ngMin") && {_st == "ON"})
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `param`
+
+
+warning[L-S39]: Function has been replaced by command: `param`
+    ┌─ addons/helisim/functions/engDisplay/fn_engDisplayUpdate.sqf:148:9
+    │
+148 │     if ([_ovsp, _i, false] call BIS_fnc_param) then { _warn pushBack ("ENG" + _e + " OVSP") };
+    │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `param`
+
+
+warning[L-S39]: Function has been replaced by command: `param`
+    ┌─ addons/helisim/functions/engDisplay/fn_engDisplayUpdate.sqf:149:10
+    │
+149 │     if (([_tgt, _i, 0.0] call BIS_fnc_param) > (([_engines # _i, _tgtKey] call _band) # 1)) then {
+    │          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `param`
+
+
+warning[L-S39]: Function has been replaced by command: `param`
+    ┌─ addons/helisim/functions/engDisplay/fn_engDisplayUpdate.sqf:309:25
+    │
+309 │         private _tqV  = [_tq,  _i, 0.0] call BIS_fnc_param;
+    │                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `param`
+
+
+warning[L-S39]: Function has been replaced by command: `param`
+    ┌─ addons/helisim/functions/engDisplay/fn_engDisplayUpdate.sqf:310:25
+    │
+310 │         private _npV  = [_np,  _i, 0.0] call BIS_fnc_param;
+    │                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `param`
+
+
+warning[L-S39]: Function has been replaced by command: `param`
+    ┌─ addons/helisim/functions/engDisplay/fn_engDisplayUpdate.sqf:311:25
+    │
+311 │         private _tgV  = [_tgt, _i, 0.0] call BIS_fnc_param;
+    │                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `param`
+
+
+warning[L-S39]: Function has been replaced by command: `param`
+    ┌─ addons/helisim/functions/engDisplay/fn_engDisplayUpdate.sqf:390:20
+    │
+390 │     private _ngV = [_ng, _i, 0.0] call BIS_fnc_param;
+    │                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `param`
+
+
+warning[L-S39]: Function has been replaced by command: `param`
+    ┌─ addons/helisim/functions/engDisplay/fn_engDisplayUpdate.sqf:395:20
+    │
+395 │     [5420 + _i, ((([_oil, _i, 0.0] call BIS_fnc_param) * 100) toFixed 0),
+    │                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `param`
+
+
+warning[L-S17]: Variable should not be all caps: RTR_LOG
+    ┌─ addons/helisim/functions/fmDebug/fn_fmDebugUpdate.sqf:128:13
+    │
+128 │ if (!isNil "RTR_LOG" && {RTR_LOG}) then {
+    │             ^^^^^^^      ^^^^^^^ used in macro here
+    │             │             
+    │             all caps variable
+    │
+    = note: All caps variables are usually reserved for macros
+
+
+help[L-S40]: String concatenation inside a loop can become slow; use an array and joinString instead
+    ┌─ addons/helisim/functions/systems/fn_systemsDebug.sqf:156:9
+    │  
+148 │       _txt = _txt + "<br/><t color='#88ccff'>CONTROLS</t><br/>";
+    │       --------------------------------------------------------- accumulator declaration
+    ·  
+156 │ ╭         _txt = _txt + format ["%1 = %2 (%3) val %4%5%6<br/>",
+157 │ │             _v select [6],
+158 │ │             _i,
+159 │ │             if (_i >= 0 && {_i < (count _poss)}) then {(_poss select _i) get "name"} else {"?"},
+160 │ │             [_heli getVariable [_v + "Val", 0]] call _fmt,
+161 │ │             ["", " HELD"] select ((_heli getVariable [_v + "Held", -1]) >= 0),
+162 │ │             if (_why == "") then {""} else {format [" <t color='#ff7070'>shut: %1</t>", _why]}];
+    │ ╰───────────────────────────────────────────────────────────────────────────────────────────────^ string concatenation in loop
+    │  
+    = note: If the array being iterated is large, this can become slow
+    = help: use an array of fragments and `joinString` after the loop
+
+
+help[L-S27]: Using `select` with `count`
+   ┌─ addons/helisim/functions/engDisplay/fn_engDisplayUpdate.sqf:86:24
+   │
+86 │     [(_lims # 0) # 0, (_lims # ((count _lims) - 1)) # 0]
+   │                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   │
+   = try: _lims select -1
+
+
+help[L-S47]: code can be replaced with `isEqualTypeAny`
+   ┌─ addons/helisim/functions/math/fn_mathIsNan.sqf:21:5
+   │
+21 │ if (_val isEqualType "SCALAR" || _val isEqualType "NAN") exitWith { true };
+   │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `isEqualTypeAny`
+   │
+   = try: _val isEqualTypeAny ["SCALAR", "NAN"]
+
+
+help[L-S48]: code can be replaced with `isEqualTypeAll`
+   ┌─ addons/helisim/functions/math/fn_mathBuildInterpGrid.sqf:83:32
+   │
+83 │     if (_err isEqualTo "" && {(_row findIf {!(_x isEqualType 0)}) > -1}) then {
+   │                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `isEqualTypeAll`
+   │
+   = note: `isEqualTypeAll` returns false for an empty array, so this suggestion returns true where the original returns false
+   = try: !(_row isEqualTypeAll 0)
+
+
+help[L-S38]: Use `private _x = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternionConjugate.sqf:12:1
+   │
+10 │ private ["_x","_y","_z","_w"];
+   │          ---- declaration
+11 │ 
+12 │ _x = -(_Q select 0);
+   │ ^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _x = <value>
+
+
+help[L-S38]: Use `private _y = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternionConjugate.sqf:13:1
+   │
+10 │ private ["_x","_y","_z","_w"];
+   │               ---- declaration
+   ·
+13 │ _y = -(_Q select 1);
+   │ ^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _y = <value>
+
+
+help[L-S38]: Use `private _z = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternionConjugate.sqf:14:1
+   │
+10 │ private ["_x","_y","_z","_w"];
+   │                    ---- declaration
+   ·
+14 │ _z = -(_Q select 2);
+   │ ^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _z = <value>
+
+
+help[L-S38]: Use `private _w = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternionConjugate.sqf:15:1
+   │
+10 │ private ["_x","_y","_z","_w"];
+   │                         ---- declaration
+   ·
+15 │ _w =  (_Q select 3);
+   │ ^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _w = <value>
+
+
+help[L-S38]: Use `private _l = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternionNormalize.sqf:12:1
+   │
+10 │ private ["_l","_result"];
+   │          ---- declaration
+11 │ 
+12 │ _l = sqrt ( (_Q select 0)*(_Q select 0) + (_Q select 1)*(_Q select 1) + (_Q select 2)*(_Q select 2) + (_Q select 3)*(_Q select 3) );
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _l = <value>
+
+
+help[L-S38]: Use `private _result = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternionNormalize.sqf:14:1
+   │
+10 │ private ["_l","_result"];
+   │               --------- declaration
+   ·
+14 │ _result = [0,0,0,0];
+   │ ^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _result = <value>
+
+
+help[L-S38]: Use `private _x = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternionMultiply.sqf:12:1
+   │
+10 │ private ["_x","_y","_z","_w"];
+   │          ---- declaration
+11 │ 
+12 │ _x = (_qA select 3)*(_qB select 0) + (_qA select 0)*(_qB select 3) + (_qA select 1)*(_qB select 2) - (_qA select 2)*(_qB select 1);
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _x = <value>
+
+
+help[L-S38]: Use `private _y = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternionMultiply.sqf:13:1
+   │
+10 │ private ["_x","_y","_z","_w"];
+   │               ---- declaration
+   ·
+13 │ _y = (_qA select 3)*(_qB select 1) - (_qA select 0)*(_qB select 2) + (_qA select 1)*(_qB select 3) + (_qA select 2)*(_qB select 0);
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _y = <value>
+
+
+help[L-S38]: Use `private _z = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternionMultiply.sqf:14:1
+   │
+10 │ private ["_x","_y","_z","_w"];
+   │                    ---- declaration
+   ·
+14 │ _z = (_qA select 3)*(_qB select 2) + (_qA select 0)*(_qB select 1) - (_qA select 1)*(_qB select 0) + (_qA select 2)*(_qB select 3);
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _z = <value>
+
+
+help[L-S38]: Use `private _w = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternionMultiply.sqf:15:1
+   │
+10 │ private ["_x","_y","_z","_w"];
+   │                         ---- declaration
+   ·
+15 │ _w = (_qA select 3)*(_qB select 3) - (_qA select 0)*(_qB select 0) - (_qA select 1)*(_qB select 1) - (_qA select 2)*(_qB select 2);
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _w = <value>
+
+
+help[L-S38]: Use `private _origQ = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternion.sqf:16:1
+   │
+14 │ private ["_origQ","_rotAxisQ","_rotAxisNormQ","_sinAD","_rotAxisTransQ","_rotAxisConjQ","_preResultQ","_resultQ"];
+   │          -------- declaration
+15 │ 
+16 │ _origQ         = [_origV] call bmkhs_fnc_quaternionFromVec3;
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _origQ = <value>
+
+
+help[L-S38]: Use `private _rotAxisQ = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternion.sqf:17:1
+   │
+14 │ private ["_origQ","_rotAxisQ","_rotAxisNormQ","_sinAD","_rotAxisTransQ","_rotAxisConjQ","_preResultQ","_resultQ"];
+   │                   ----------- declaration
+   ·
+17 │ _rotAxisQ      = [_rotAxis] call bmkhs_fnc_quaternionFromVec3;
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _rotAxisQ = <value>
+
+
+help[L-S38]: Use `private _rotAxisNormQ = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternion.sqf:19:1
+   │
+14 │ private ["_origQ","_rotAxisQ","_rotAxisNormQ","_sinAD","_rotAxisTransQ","_rotAxisConjQ","_preResultQ","_resultQ"];
+   │                               --------------- declaration
+   ·
+19 │ _rotAxisNormQ  = [_rotAxisQ] call bmkhs_fnc_quaternionNormalize;
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _rotAxisNormQ = <value>
+
+
+help[L-S38]: Use `private _sinAD = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternion.sqf:20:1
+   │
+14 │ private ["_origQ","_rotAxisQ","_rotAxisNormQ","_sinAD","_rotAxisTransQ","_rotAxisConjQ","_preResultQ","_resultQ"];
+   │                                               -------- declaration
+   ·
+20 │ _sinAD         = sin(_rotAng/2);
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _sinAD = <value>
+
+
+help[L-S38]: Use `private _rotAxisTransQ = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternion.sqf:21:1
+   │
+14 │ private ["_origQ","_rotAxisQ","_rotAxisNormQ","_sinAD","_rotAxisTransQ","_rotAxisConjQ","_preResultQ","_resultQ"];
+   │                                                        ---------------- declaration
+   ·
+21 │ _rotAxisTransQ = [ (_rotAxisNormQ select 0)*_sinAD, (_rotAxisNormQ select 1)*_sinAD, (_rotAxisNormQ select 2)*_sinAD, cos(_rotAng/2) ];
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _rotAxisTransQ = <value>
+
+
+help[L-S38]: Use `private _rotAxisConjQ = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternion.sqf:22:1
+   │
+14 │ private ["_origQ","_rotAxisQ","_rotAxisNormQ","_sinAD","_rotAxisTransQ","_rotAxisConjQ","_preResultQ","_resultQ"];
+   │                                                                         --------------- declaration
+   ·
+22 │ _rotAxisConjQ  = [_rotAxisTransQ] call bmkhs_fnc_quaternionConjugate;
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _rotAxisConjQ = <value>
+
+
+help[L-S38]: Use `private _preResultQ = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternion.sqf:24:1
+   │
+14 │ private ["_origQ","_rotAxisQ","_rotAxisNormQ","_sinAD","_rotAxisTransQ","_rotAxisConjQ","_preResultQ","_resultQ"];
+   │                                                                                         ------------- declaration
+   ·
+24 │ _preResultQ    = [_rotAxisTransQ, _origQ] call bmkhs_fnc_quaternionMultiply;
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _preResultQ = <value>
+
+
+help[L-S38]: Use `private _resultQ = <value>` instead of declaring then assigning
+   ┌─ addons/helisim/functions/math/quaternion/fn_quaternion.sqf:25:1
+   │
+14 │ private ["_origQ","_rotAxisQ","_rotAxisNormQ","_sinAD","_rotAxisTransQ","_rotAxisConjQ","_preResultQ","_resultQ"];
+   │                                                                                                       ---------- declaration
+   ·
+25 │ _resultQ       = [_preResultQ, _rotAxisConjQ] call bmkhs_fnc_quaternionMultiply;
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ assignment
+   │
+   = try: private _resultQ = <value>
+
+
+warning[FNL]: File `\addons\helisim\functions\dll\fn_dllApply.sqf` is missing a newline at the end
+ = help: Run `hemtt utils fnl` to insert newlines at the end of files
+
+
+warning[FNL]: File `\addons\helisim\functions\dll\fn_dllNames.sqf` is missing a newline at the end
+ = help: Run `hemtt utils fnl` to insert newlines at the end of files
+
+
+warning[FNL]: File `\addons\helisim\functions\dll\fn_dllStart.sqf` is missing a newline at the end
+ = help: Run `hemtt utils fnl` to insert newlines at the end of files
+
+
+warning[FNL]: File `\addons\helisim\functions\dll\fn_dllSwitch.sqf` is missing a newline at the end
+ = help: Run `hemtt utils fnl` to insert newlines at the end of files
+
+
+warning[FNL]: File `\addons\helisim\functions\dll\fn_dllTell.sqf` is missing a newline at the end
+ = help: Run `hemtt utils fnl` to insert newlines at the end of files
+
+
+warning[FNL]: File `\addons\helisim\functions\dll\fn_dllUpdate.sqf` is missing a newline at the end
+ = help: Run `hemtt utils fnl` to insert newlines at the end of files
+
+
+warning[PW4]: on disk: `/addons/helisim/cfgFunctions.hpp`
+   ┌─ addons/helisim/config.cpp:14:11
+   │
+14 │ #include "CfgFunctions.hpp"
+   │           ^^^^^^^^^^^^^^^^ on disk: `/addons/helisim/cfgFunctions.hpp`
+   │
+   = note: HEMTT ignores the case, but other tools on case-sensitive filesystems will not find the file
+
+
+warning[L-S39]: Function has been replaced by command: `param`
+    ┌─ addons/helisim/functions/engDisplay/fn_engDisplayUpdate.sqf:142:19
+    │
+142 │     private _st = [_state, _i, "OFF"] call BIS_fnc_param;
+    │                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `param`
+
+
+warning[L-S39]: Function has been replaced by command: `param`
+    ┌─ addons/helisim/functions/engDisplay/fn_engDisplayUpdate.sqf:144:11
+    │
+144 │     if ((([_ng, _i, 0.0] call BIS_fnc_param) < ((_engines # _i) get "ngMin") && {_st == "ON"})
+    │           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `param`
+
+
+warning[L-S39]: Function has been replaced by command: `param`
+    ┌─ addons/helisim/functions/engDisplay/fn_engDisplayUpdate.sqf:148:9
+    │
+148 │     if ([_ovsp, _i, false] call BIS_fnc_param) then { _warn pushBack ("ENG" + _e + " OVSP") };
+    │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `param`
+
+
+warning[L-S39]: Function has been replaced by command: `param`
+    ┌─ addons/helisim/functions/engDisplay/fn_engDisplayUpdate.sqf:149:10
+    │
+149 │     if (([_tgt, _i, 0.0] call BIS_fnc_param) > (([_engines # _i, _tgtKey] call _band) # 1)) then {
+    │          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `param`
+
+
+warning[L-S39]: Function has been replaced by command: `param`
+    ┌─ addons/helisim/functions/engDisplay/fn_engDisplayUpdate.sqf:309:25
+    │
+309 │         private _tqV  = [_tq,  _i, 0.0] call BIS_fnc_param;
+    │                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `param`
+
+
+warning[L-S39]: Function has been replaced by command: `param`
+    ┌─ addons/helisim/functions/engDisplay/fn_engDisplayUpdate.sqf:310:25
+    │
+310 │         private _npV  = [_np,  _i, 0.0] call BIS_fnc_param;
+    │                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `param`
+
+
+warning[L-S39]: Function has been replaced by command: `param`
+    ┌─ addons/helisim/functions/engDisplay/fn_engDisplayUpdate.sqf:311:25
+    │
+311 │         private _tgV  = [_tgt, _i, 0.0] call BIS_fnc_param;
+    │                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `param`
+
+
+warning[L-S39]: Function has been replaced by command: `param`
+    ┌─ addons/helisim/functions/engDisplay/fn_engDisplayUpdate.sqf:390:20
+    │
+390 │     private _ngV = [_ng, _i, 0.0] call BIS_fnc_param;
+    │                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `param`
+
+
+warning[L-S39]: Function has been replaced by command: `param`
+    ┌─ addons/helisim/functions/engDisplay/fn_engDisplayUpdate.sqf:395:20
+    │
+395 │     [5420 + _i, ((([_oil, _i, 0.0] call BIS_fnc_param) * 100) toFixed 0),
+    │                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `param`
+
+
+warning[L-S17]: Variable should not be all caps: RTR_LOG
+    ┌─ addons/helisim/functions/fmDebug/fn_fmDebugUpdate.sqf:128:13
+    │
+128 │ if (!isNil "RTR_LOG" && {RTR_LOG}) then {
+    │             ^^^^^^^      ^^^^^^^ used in macro here
+    │             │             
+    │             all caps variable
+    │
+    = note: All caps variables are usually reserved for macros
+
+

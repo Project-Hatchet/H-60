@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>UH-60 dig in against g</title>
+<style>
+.viz-root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--s1:#257de0;--s2:#f47230;--s3:#00b894}
+@media (prefers-color-scheme:dark){.viz-root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--s1:#338ced;--s2:#e76624;--s3:#00a888}}
+body{margin:0;background:var(--page);color:var(--ink);font:15px system-ui,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:24px}
+h1{font-size:22px;margin:0 0 4px}p{margin:0 0 14px;color:var(--ink2)}
+.legend{display:flex;gap:22px;margin:0 0 14px}.legend i{display:inline-block;width:20px;height:0;border-top:3px solid;vertical-align:middle;margin-right:7px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:820px){.row{grid-template-columns:1fr}}
+.card{background:var(--surface);border-radius:8px;padding:16px;position:relative}h2{font-size:16px;margin:0 0 2px}.card p{font-size:13px;margin:0 0 6px}
+svg{width:100%;height:auto;display:block}text{fill:var(--ink2);font-size:13px}.lab{fill:var(--ink);font-size:13px}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:6px 9px;font-size:13px;display:none;white-space:nowrap}
+details{margin-top:16px;color:var(--ink2)}table{border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}td,th{padding:3px 14px 3px 0;text-align:right;font-size:13px}
+</style></head><body class="viz-root"><main>
+<h1>Rise, then fall off, gets closest to the curve you drew</h1>
+<p>UH-60 in the rig at 100 kt, 18,000 lb, SAS off. Not flown.</p>
+<div class="legend"><span><i style="border-color:var(--s1)"></i>Rise, then fall off</span><span><i style="border-color:var(--s2)"></i>Your left curve</span><span><i style="border-color:var(--s3);border-top-style:dashed"></i>Your right curve, read off your picture</span></div>
+<div class="row">
+<div class="card" id="a"><h2>How hard the rotor resists the turn</h2><p>Damping, times normal, by rotor g</p></div>
+<div class="card" id="b"><h2>How much the nose keeps coming</h2><p>Nose-up deg/s, half a second after the stick is back, by most g pulled</p></div>
+</div>
+<details><summary>The numbers</summary><table id="t"></table></details>
+</main><script>
+const lim=[[1.8,0,.2],[2.0,-1,.3],[2.4,1,.4],[2.9,4,.5],[3.5,8,.6],[4.2,12,.7],[4.9,16,.8],[5.7,22,.9],[6.3,28,1]];
+const left=[[1.9,1,.2],[2.2,2,.3],[2.8,9,.4],[3.6,16,.5],[4.5,21,.6],[5.3,27,.7],[5.9,32,.8],[6.2,37,.9],[6.6,42,1]];
+const want=[[1.8,1],[2.1,0],[2.5,1],[3.2,5],[4,12],[4.8,19],[5.5,26],[6.4,35]];
+const cv=f=>{const p=[[0,1]];for(let g=1;g<=6.51;g+=.1)p.push([+g.toFixed(1),+f(g).toFixed(2)]);return p};
+const hump=cv(g=>1+.8*((g-1)/2.5)*Math.exp(1-(g-1)/2.5)),drawn=cv(g=>1+.5*((g-1)/5.5)**1.7);const NS='http://www.w3.org/2000/svg',W=540,H=360,L=44,R=16,T=20,B=44;
+function chart(id,y0,y1,ticks,series,fmt){
+ const c=document.getElementById(id),s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const X=g=>L+g/7*(W-L-R),Y=v=>T+(y1-v)/(y1-y0)*(H-T-B),add=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;s.append(e);return e};
+ ticks.forEach(v=>{add('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:v===0?'var(--axis)':'var(--grid)'});add('text',{x:L-8,y:Y(v)+4,'text-anchor':'end'},fmt(v))});
+ for(let g=0;g<=7;g++)add('text',{x:X(g),y:H-B+20,'text-anchor':'middle'},g+(g===7?' g':''));
+ add('line',{x1:X(2.5),x2:X(2.5),y1:T,y2:H-B,stroke:'var(--ink2)','stroke-width':1.5,'stroke-dasharray':'6 4'});add('text',{x:X(2.5)-6,y:T+10,'text-anchor':'end'},'2.5 g');
+ const tip=document.createElement('div');tip.className='tip';
+ series.forEach(q=>{add('polyline',{points:q.p.map(p=>X(p[0])+','+Y(p[1])).join(' '),fill:'none',stroke:q.c,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':q.dash||'none'});
+  q.p.forEach(p=>{if(q.dots)add('circle',{cx:X(p[0]),cy:Y(p[1]),r:4.5,fill:q.c,stroke:'var(--surface)','stroke-width':2});
+   const h=add('circle',{cx:X(p[0]),cy:Y(p[1]),r:13,fill:'transparent'});h.onmouseenter=()=>{tip.textContent=q.n+': '+p[0]+' g, '+fmt(p[1])+(p[2]?', '+Math.round(p[2]*100)+'% aft stick':'');tip.style.display='block';const k=c.clientWidth/W;tip.style.left=Math.min(X(p[0])*k,c.clientWidth-270)+'px';tip.style.top=(Y(p[1])*k+30)+'px'};h.onmouseleave=()=>tip.style.display='none'});
+  const e=q.at;add('text',{x:X(e[0]),y:Y(e[1]),'text-anchor':e[2],class:'lab'},q.lab)});
+ c.append(s,tip)}
+chart('a',0,2.5,[0,.5,1,1.5,2,2.5],[
+ {n:'Your left curve',c:'var(--s2)',p:drawn,lab:'your left curve',at:[5,1.12,'start']},
+ {n:'Rise, then fall off',c:'var(--s1)',p:hump,lab:'most at 3.5 g, then falls off',at:[3.6,1.88,'start']}],v=>v+'×');
+chart('b',-5,45,[0,10,20,30,40],[
+ {n:'Your left curve',c:'var(--s2)',p:left,dots:1,lab:'what your left curve gives',at:[4.3,24,'end']},
+ {n:'Your right curve',c:'var(--s3)',p:want,dash:'7 5',lab:'',at:[0,0,'end']},
+ {n:'Rise, then fall off',c:'var(--s1)',p:lim,dots:1,lab:'rise, then fall off',at:[5.15,14,'start']}],v=>v);
+document.getElementById('t').innerHTML='<tr><th>Aft stick</th><th>Rise then fall, g</th><th>deg/s</th><th>Your left curve, g</th><th>deg/s</th></tr>'+lim.map((n,i)=>`<tr><td>${Math.round(n[2]*100)}%</td><td>${n[0].toFixed(1)}</td><td>${n[1]}</td><td>${left[i][0].toFixed(1)}</td><td>${left[i][1]}</td></tr>`).join('');</script></body></html>

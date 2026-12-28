@@ -57,7 +57,7 @@
             target  = "yaw";
             table[] = {
                 { 0.0,  0.422},
-                { 1.0, -0.6371}
+                { 1.0, -0.0468}
             };
         };
         //-0.16 deg A1s per deg of collective pitch: left cyclic with collective
@@ -130,7 +130,7 @@
             gate[]      = {{"UTIL_HYD", 1260}, "bmkhs_dcBusOn"};
             pitch[]     = {0.001975, 0, 0.00002659, 0.00};
             roll[]      = {0.002174, 0, 0.00004475, 0.00};
-            yaw[]       = {0.01786, 0.002989, 0.001512, 0.002523};
+            yaw[]       = {0.007912, 0.001324, 0.0006698, 0.002523};
         };
         class AttitudeHold {
             gate[]      = {{"UTIL_HYD", 1260}, "bmkhs_dcBusOn"};
@@ -153,8 +153,8 @@
             blendToKts  = 50;
             trnEnterBankDeg = 0;
             trnExit[]   = {2, 2, 2};
-            hdg[]       = {0.2576, 0.06869, 0.01717, 0.1};
-            trn[]       = {0.8588, 0.2060, 1.030, 0.1};      //integral holds the pedal that centres the ball
+            hdg[]       = {0.1141, 0.03043, 0.007606, 0.1};
+            trn[]       = {0.3804, 0.09126, 0.4563, 0.1};      //integral holds the pedal that centres the ball
         };
         //The FD panel: RALT, ALTP, ALT, IAS, HDG, FMS (nav) and HVR. Gains are a first cut - tune.
         class FlightDirector {
@@ -174,28 +174,24 @@
             ias[]         = {0.5000, 0.0500, 0.0000, 5};      //kt to deg
             pitch[]       = {0.07025, 0.001899, 0.03418, 0.1};
             roll[]        = {0.05114, 0.001919, 0.02301, 0.03};    //integral trims out a standing bank
-            yaw[]         = {0.2576, 0.06869, 0.01717, 0.1};
+            yaw[]         = {0.1141, 0.03043, 0.007606, 0.1};
             hvrPitch[]    = {1.0000, 0.2000, 0.0000, 5};      //kt to deg
             hvrRoll[]     = {1.0000, 0.2000, 0.0000, 5};
         };
     };
 
-    //What the keys and the mouse ask, {tap, held} deg/s: held is three quarters of full control, 80 / 80 / 60. Flown 2026-12-27
-    rateCommandPitch[]    = {15, 60};
-    rateCommandRoll[]     = {15, 60};
-    rateCommandYaw[]      = {15, 45};
+    //A held key and full mouse travel ask the rotors' pitchRate, rollRate and yawRate, a tap a quarter of it: helisim_simpleRotor.hpp
     autoPedalTaxiRate     = 20;       //deg/s a held pedal asks on the wheels
     //Keyboard and mouse rate command: control per deg/s of rate error
     pidRateCommandPitch[] = {0.02278, 0.1139, 0.0002278, 1.0};
     pidRateCommandRoll[]  = {0.01919, 0.09592, 0.0001919, 1.0};
-    //Yaw: a held key turns the nose at the same rate either way in the hover, the AH-64D's row. No ki: it only
-    //builds on the side with the travel left.
-    pidRateCommandYaw[]   = {0.03123, 0, 0.03644, 1.0};
+    //Yaw: a held key builds to the tail's yawRate over a second and holds it, either way in the hover. The yaw rows are x0.443 of what flew, for the stronger tail, but the heading hold, tuned for it on loopbench.py. Flown 2026-12-27
+    pidRateCommandYaw[]   = {0.05, 0.02, 0.01, 1.0};
     //Auto-pedal - the pilot's feet: the limit is the whole pedal (the hover is centered on the mixing, 140 kt takes 0.25 left). Aero: its
     //third value is pedal per deg/s of yaw rate, its limit keeps a full-power acceleration off the pedal stop
-    pidAutoPedalHdg[]   = {0.04579, 0.009157, 0.04579, 1.00};
-    pidAutoPedalNtt[]   = {0.06869, 0.03663, 0.04579, 1.00};   //kp half the AH-64D's - hitched into NTT
-    pidAutoPedalAero[]  = {2.749, 9.157, 0.03434, 0.50};
+    pidAutoPedalHdg[]   = {0.04, 0.01, 0.025, 1.00};
+    pidAutoPedalNtt[]   = {0.03043, 0.01623, 0.02028, 1.00};   //kp half the AH-64D's - hitched into NTT
+    pidAutoPedalAero[]  = {1.218, 4.057, 0.01521, 0.50};
     //Auto taxi: cyclic per kt of taxi speed error
     pidAutoTaxi[]       = {0.03908, 0.007819, 0, 0.15};
     //Its roll, rolling on the wheels: cyclic per deg/s of roll rate, the limit the most cyclic

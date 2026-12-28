@@ -1,0 +1,26 @@
+ INFO Config loaded for Hatchet H-60 Pack 0.8.1.0
+ INFO Running checks
+ INFO Validated 0 files for binarization
+ INFO Rapified 85 addon configs
+ INFO Auto-added 33 units
+ INFO Auto-added 11 weapons
+ INFO Compiled 353 sqf files
+ INFO Checked 23 stringtables
+ INFO HEMTT 1.25.0 is available, please update
+ INFO Config loaded for Hatchet H-60 Pack 0.8.1.0
+ INFO Creating `build` version
+ INFO Validated 0 files for binarization
+ INFO Generated 13 texture headers
+ INFO Rapified 85 addon configs
+ INFO Auto-added 33 units
+ INFO Auto-added 11 weapons
+ INFO Compiled 353 sqf files
+ INFO Checked 23 stringtables
+ INFO Built 32 PBOs
+ INFO Copied 6 files
+Build Summary:
+  PBOs  : 748.67 MB
+  Files : 23.99 KB
+  Total : 748.70 MB (↑87.00 B from last build)
+
+ INFO HEMTT 1.25.0 is available, please update

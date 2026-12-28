@@ -1,0 +1,73 @@
+
+  aeroSurfaceAddForce.cpp
+  armaConfig.cpp
+  coreSettings.cpp
+  coreUpdate.cpp
+  repair.cpp
+  dcsDebugWatch.cpp
+  dcsSim.cpp
+  debugFlightLog.cpp
+  engineFuelAvail.cpp
+  engineUpdate.cpp
+  engineVariables.cpp
+  gasTurbineCompressor.cpp
+  gasTurbineCompressorTurbine.cpp
+  turboShaftEngine.cpp
+  turboShaftEngineSteadyState.cpp
+  turboShaftPowerTurbine.cpp
+  environment.cpp
+  environmentDewPoint.cpp
+  environmentGiven.cpp
+  environmentGusts.cpp
+  Compiling...
+  environmentPressure.cpp
+  environmentVariables.cpp
+  environmentWeather.cpp
+  environmentWetBulb.cpp
+  fmcAltitudeHold.cpp
+  fmcAltitudeHoldEnable.cpp
+  fmcAttitudeHold.cpp
+  fmcCarry.cpp
+  fmcControlMixing.cpp
+  fmcFdMode.cpp
+  fmcFdSync.cpp
+  fmcFlightDirector.cpp
+  fmcHeadingHold.cpp
+  fmcVariables.cpp
+  fuelMgmtUpdate.cpp
+  inputAutoTaxi.cpp
+  inputCenterTrimMode.cpp
+  inputScheme.cpp
+  inputVariables.cpp
+  inputWrite.cpp
+  Compiling...
+  inputAutoPedal.cpp
+  inputProportionalCollective.cpp
+  inputRateCommand.cpp
+  rigidBodyUpdate.cpp
+  simpleRotor.cpp
+  simpleRotorControl.cpp
+  simpleRotorUpdate.cpp
+  simpleRotorVariables.cpp
+  stateAccelerations.cpp
+  stateAeroValues.cpp
+  stateDeltaTime.cpp
+  stateVelocities.cpp
+  suspensionUpdate.cpp
+  suspensionWheel.cpp
+  apuUpdate.cpp
+  systemsComponents.cpp
+  transmissionUpdate.cpp
+  trimSeedRunning.cpp
+  trimSolve.cpp
+  wing.cpp
+  Compiling...
+  wingUpdate.cpp
+  wingVariables.cpp
+     Creating library D:\bmkhs_helisim\helisim_dll\x64\Release\bmkhs_helisim_core.lib and object D:\bmkhs_helisim\helisim_dll\x64\Release\bmkhs_helisim_core.exp
+  Generating code
+  4 of 11120 functions (<0.1%) were compiled, the rest were copied from previous compilation.
+    0 functions were new in current compilation
+    22 functions had inline decision re-evaluated but remain unchanged
+  Finished generating code
+  bmkhs_helisim_core.vcxproj -> D:\bmkhs_helisim\helisim_dll\x64\Release\bmkhs_helisim_core.dll

@@ -1,0 +1,4 @@
+relL  pack/0.04,0.005,0.04,1                         rate at 1/2/3/4 s after:  -35  +12   -0   -1 | worst 2-4 s  12, 4-6   1, 7-9   0 | nose past release: 3 s  -48, end  -49 | stops
+relL  pack/0.04,0.005,0.06,1                         rate at 1/2/3/4 s after:  -34  +15   -2   -1 | worst 2-4 s  15, 4-6   1, 7-9   0 | nose past release: 3 s  -47, end  -49 | stops
+relL  pack/0.05,0.005,0.075,1                        rate at 1/2/3/4 s after:  -35  +20  -10   -2 | worst 2-4 s  20, 4-6   2, 7-9   0 | nose past release: 3 s  -46, end  -50 | stops
+relL  pack/0.06,0.005,0.1,1                          rate at 1/2/3/4 s after:  -36  +23  -16   -4 | worst 2-4 s  23, 4-6   6, 7-9   0 | nose past release: 3 s  -46, end  -51 | stops

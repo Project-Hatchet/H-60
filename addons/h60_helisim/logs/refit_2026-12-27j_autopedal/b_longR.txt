@@ -1,0 +1,5 @@
+longR pack/0.03,0.004,0.03,1                         rate at 1/2/3/4 s after:   -3   +4   +0   +0 | worst 2-4 s   4, 4-6   0, 7-9   0 | nose past release: 3 s  +43, end  +42 | stops
+longR pack/0.04,0.008,0.03,1                         rate at 1/2/3/4 s after:   -4   +5   +0   -0 | worst 2-4 s   5, 4-6   0, 7-9   0 | nose past release: 3 s  +43, end  +41 | stops
+longR pack/0.05,0.01,0.04,1                          rate at 1/2/3/4 s after:  +12   +1   +0   -0 | worst 2-4 s   1, 4-6   0, 7-9   0 | nose past release: 3 s  +55, end  +54 | stops
+longR pack/0.05,0.01,0.05,1                          rate at 1/2/3/4 s after:   -5   +4   -0   +0 | worst 2-4 s  12, 4-6   0, 7-9   0 | nose past release: 3 s  +41, end  +42 | stops
+longR pack/0.04,0.01,0.025,1                         rate at 1/2/3/4 s after:   -3   +3   -0   -0 | worst 2-4 s   3, 4-6   0, 7-9   0 | nose past release: 3 s  +42, end  +41 | stops

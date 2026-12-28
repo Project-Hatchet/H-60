@@ -1,0 +1,21 @@
+##### 4_none
+fit: NOT SOLVED in 14 passes, best shown 
+kt              0     20     40     70     90    100    120    130    140
+aft coef    0.155  0.182  0.143  0.147  0.113  0.105  0.057  0.029  0.017
+mid coef    0.193  0.197  0.201  0.210  0.215  0.217  0.219  0.218  0.215
+fwd coef    0.118  0.140  0.171  0.201  0.264  0.258  0.132  0.157  0.152
+fwd deg/s     100    100    100    100    100    100    100    100    100
+aft deg/s     100    100    100    100    100    100    100    105    110
+moves, SAS off: most nose-up deg/s | deg/s 0.5 s and 1 s after the stick is back | most nose-up deg | most g
+   70 kt collective down only        0 |   -3   -5 |  -1 | 1.0
+   70 kt half aft 1 s, power on     52 |   25   11 |  60 | 2.2
+   70 kt half aft 1 s, coll down    47 |   21    7 |  54 | 1.9
+   70 kt full aft 1 s, coll down    92 |   47   24 |  89 | 3.0
+  100 kt collective down only        0 |   -2   -5 |  -3 | 1.0
+  100 kt half aft 1 s, power on     50 |   17    1 |  48 | 3.5
+  100 kt half aft 1 s, coll down    37 |    9   -4 |  35 | 2.5
+  100 kt full aft 1 s, coll down    76 |   31    9 |  78 | 4.2
+  120 kt collective down only        0 |   -4   -6 |  -4 | 1.0
+  120 kt half aft 1 s, power on     50 |    1  -15 |  40 | 4.6
+  120 kt half aft 1 s, coll down    28 |  -12  -28 |  22 | 1.3
+  120 kt full aft 1 s, coll down    55 |    3  -19 |  45 | 4.3

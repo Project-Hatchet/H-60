@@ -1,0 +1,351 @@
+"""The cyclic's lift tables, so the aircraft turns at the pack author's rate at full stick, the same at every airspeed.
+
+A rate is one thing everywhere: how fast the aircraft is turning one second after full control goes in, deg/s, the SAS off.
+
+pitchLiftCoefTable and rollLiftCoefTable (the main rotor's, helisim_simpleRotor.hpp) are the aircraft's pitch
+and roll control power: the cyclic's coefficient by stick (rows) and airspeed (columns). The stick times it is
+the blades' lift coefficient change, added to whatever lift the collective has them making, so the aircraft keeps
+its control with the collective full down.
+
+Run it:  set BMKHS_CONFIG=<pack>\\config\\bmkhs_config
+         python python/dev/ratefit.py --targets python/dev/fits/<pack>_targets.txt --check
+         python python/dev/ratefit.py --targets python/dev/fits/<pack>_targets.txt --log <file>
+
+It starts from the pack's own tables, numbers that have flown. --check prints the pack as written and stops. Otherwise each
+axis the pack gives a rate for is written into the main rotor's class in helisim_simpleRotor.hpp, logged cell by
+cell (hpp.write_table).
+
+From the pack's main rotor, helisim_simpleRotor.hpp:
+  pitchRate, rollRate     the rates at full stick, both ways at every airspeed: the pack author's. An axis without one is left as the pack has it.
+
+How:
+1. What is flown is what is meant, rate(): from level flight the stick goes a full 1 from its trim and is held, and the rate RATE_SECS later is
+   read, on Core's rigid body (sixdof.py). Nothing is scaled.
+2. Each stop has its own number: forward, aft, left and right are each solved to the rate at every airspeed. The centered row stays
+   as the pack has it. The airframe pushes back harder one way than the other, so one number for both cannot give the rate each way.
+3. Each number is scaled until its own way is within STICK_TOL of the target (tailfit.solve_rates). All are solved together with
+   the whole table in place, trimmed again each time.
+4. It starts from the pack's own stops. The check prints each rate's net torque, inertia x rate / time, beside the target's.
+5. An airspeed past the targets' torque curve is extrapolated: not fitted, it takes the next slower column.
+
+Before trusting an axis, put the rates of --check beside the flight log's. The rig that does not show the flight's
+response cannot fit it.
+
+An airspeed the trim search misses is walked from the last pass's trim and cells to this one's. If it trims there the fit goes
+on from that, and says so. If not, it says what gave out, and that speed is held where the walk last trimmed, listed as a
+problem after the write, exit 1. A fit that runs out of passes writes its best pass, NOT SETTLED. The check ends on full aft
+with the collective dropped, the autorotation check, the pack as written beside the new rows.
+
+These tables move everything else the cyclic touches. After changing them: rotortables.py, then sidefit.py and
+tailfit.py, then trim6.py, windtunnel.py and stability.py. See the guide, "Fitting the whole aircraft". One main
+rotor only. If this file and the SQF ever disagree, the SQF is right.
+"""
+import argparse
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+import engine as E  # noqa: E402 - reads BMKHS_CONFIG at import
+import airframe as A  # noqa: E402
+import trim6 as T  # noqa: E402
+import sixdof as S  # noqa: E402
+import tailfit as TF  # noqa: E402
+import hpp as H  # noqa: E402
+
+#axis, its table, the real trim stick's column in the targets, and what + and - stick do
+AXES = (('pitch', 'pitchLiftCoefTable', 'cycFwd', 'forward', 'aft'), ('roll', 'rollLiftCoefTable', 'cycLeft', 'left', 'right'))
+KEYS = (-1.0, 0.0, 1.0)  # the rows: the stops and the centered stick
+LEAST = 0.002  # the least a stop's cell may be
+WAYS = ((0, 1.0), (0, -1.0), (1, 1.0), (1, -1.0))  # axis and stick: forward, aft, left, right
+RATE_SECS = TF.RATE_SECS  # s after full stick goes in: the rate is read there
+STICK_TOL = 1.0  # deg/s off the rate that counts as solved, each way
+STEPS = 10  # the steps a lost trim is walked to
+TRIM_HEAD = ' coll  | fwd stick | left stick | pedal  |  nose  | torque'
+
+
+def main_rotor(af):
+    mains = [r for r in af.rotors if r['type'].lower() == 'main']
+    if len(mains) != 1:
+        raise SystemExit('ratefit fits one main rotor, this aircraft has %d' % len(mains))
+    return mains[0]
+
+
+# ---------------------------------------------------------------------------------------------
+# The fit
+# ---------------------------------------------------------------------------------------------
+
+def stops(main):
+    """(airspeed columns kt, {(kt, axis, way): the coefficient at that stop}) of the pack's tables."""
+    if not all(main.get(ax[1]) for ax in AXES):
+        raise SystemExit('ratefit starts from the pack\'s tables: give both a number known to fly in every cell')
+    cols = main[AXES[0][1]][0][1:]
+    kts = [round(v * A.MPS_TO_KNOTS, 1) for v in cols]
+    cells = {(kt, ax, s): E.math_linear_interp(TF.rows_at(main[AXES[ax][1]], v), s)[1] for kt, v in zip(kts, cols) for ax in (0, 1) for s in (-1.0, 1.0)}
+    if min(cells.values()) < LEAST:
+        raise SystemExit('The fit has to start from %g or more at every stop' % LEAST)
+    return kts, cells
+
+
+def trim_line(t):
+    return '%6.3f |  %+6.3f   |   %+6.3f   | %+6.3f | %+6.2f | %6.1f%%' % (t['coll'], t['cyc'], t['cycLR'], t['pedal'], t['pitch'], t['tq'] * 100)
+
+
+def way(ax, s):
+    return AXES[ax][3 if s > 0 else 4]
+
+
+def report_pass(n, full, got, trims, want):
+    axes = [ax for ax in (0, 1) if want[ax]]
+    print('\nPass %d. Turn rate one second after full stick, deg/s, for %s, and the trim it starts from:' % (n, ', '.join('%g in %s' % (want[ax], AXES[ax][0]) for ax in axes)))
+    print('   kt | ' + ' | '.join('%-33s' % ('%s / %s' % (way(ax, 1.0), way(ax, -1.0))) for ax in axes) + ' | ' + TRIM_HEAD)
+    for kt, t in trims.items():
+        print('  %3.0f | ' % kt + ' | '.join('%5.1f on %.4f / %5.1f on %.4f' % (got[kt, ax, 1.0], full[kt, ax, 1.0], got[kt, ax, -1.0], full[kt, ax, -1.0]) for ax in axes) + ' | ' + trim_line(t), flush=True)
+
+
+def walk(af, kt, before, now, put, gwt, rho, pa, wingsLevelFrom):
+    """[(cells, trim)] of kt from the last pass's cells and trim to now's cells, STEPS of the way at a time, each trim started
+    from the one before it. It ends on the first that does not trim."""
+    out, x = [], before[1][kt]['x']
+    for i in range(STEPS + 1):
+        cells = {k: v * (now[k] / v) ** (i / STEPS) for k, v in before[0].items()}
+        put(cells)
+        t = T.solve(af, kt, gwt, rho, pa, {'beta': 0.0} if kt < wingsLevelFrom else {'bank': 0.0}, x)
+        out.append((cells, t))
+        if not t['ok']:
+            break
+        x = t['x']
+    return out
+
+
+def report_stop(af, kt, n, now, before, steps, trims):
+    """Says why kt lost its trim on pass n, and the trims on the way there from the last pass. Returns the reason in short."""
+    why = trims[kt]['why']
+    print('\n%.0f KT HAS NO TRIM ON PASS %d: %s.' % (kt, n, why))
+    if before:
+        print('   Its cells, pass %d to pass %d: %s' % (n - 1, n, ', '.join('%s %.4f to %.4f' % (way(*k[1:]), before[0][k], now[k]) for k in now if k[0] == kt)))
+        print('   The trim on the way from the one to the other:\n   of the way | ' + TRIM_HEAD)
+        for i, (_, t) in enumerate(steps):
+            print('      %3.0f%%     | %s%s' % (100.0 * i / STEPS, trim_line(t), '' if t['ok'] else '  NO: ' + t['why']), flush=True)
+        why = steps[-1][1]['why']
+    return why
+
+
+def fit(af, targets, want, gwt, rho, pa, wingsLevelFrom, held=None):
+    """Per axis, its coefficients by row and airspeed: [{kt, coef}], None for an axis not fitted. want is (pitch, roll), deg/s
+    at full stick, None to leave an axis. held, a dict, gets {kt: why} for each speed held at the last it trims at."""
+    main, air = main_rotor(af), (gwt, rho, pa)
+    was = {ax[1]: main.get(ax[1]) for ax in AXES}
+    axes = [ax for ax in (0, 1) if want[ax]]
+    (kts, flown), held = stops(main), {} if held is None else held
+    if kts[0] != 0.0:
+        raise SystemExit('ratefit needs a 0 kt column')
+    top = max(TF.powered(targets))
+    start = T.sweep(af, kts, *air, wingsLevelFrom)
+    fly = [kt for kt, t in start.items() if t['ok'] and kt <= top]
+    if 0.0 not in fly:
+        raise SystemExit('The hover does not trim: ' + start[0.0]['why'])
+    print('\nThe fit. Solved at %s kt.' % ', '.join('%.0f' % kt for kt in fly))
+    for kt in kts:
+        if kt not in fly:
+            print('   %.0f kt is left out and takes the next slower column: %s.' % (
+                kt, 'it is past the targets\' torque curve, extrapolated' if kt > top else 'it has no trim, ' + start[kt]['why']))
+    cells = {(kt, ax, s): flown[kt, ax, s] for kt in fly for ax in axes for s in (1.0, -1.0)}
+    centered = {(kt, ax): E.math_linear_interp(TF.rows_at(was[AXES[ax][1]], kt * A.KNOTS_TO_MPS), 0.0)[1] for kt in fly for ax in axes}  # as it flew
+    floor = {k: LEAST for k in cells}  # the least each cell may be; a speed that loses its trim raises its own
+    trims, got, done = {}, {}, {'n': 0, 'full': None, 'before': None}
+
+    def table(full):
+        """The fitted axes' columns, a number to each stop. One not solved takes the next slower one's."""
+        at = {kt: max(k for k in fly if k <= kt) for kt in kts}
+        return [[dict(kt=kt, coef=[full[at[kt], ax, -1.0], centered[at[kt], ax], full[at[kt], ax, 1.0]]) for kt in kts] if ax in axes else None for ax in (0, 1)]
+
+    def put(full):
+        if done['n']:
+            done['before'] = (done['full'], dict(trims))
+        done['n'], done['full'] = done['n'] + 1, dict(full)
+        got.clear()
+        rig = lambda cells: apply(af, table(cells))
+        rig(full)
+        trims.update(T.sweep(af, fly, *air, wingsLevelFrom))
+        lost, steps = [kt for kt in fly if not trims[kt]['ok']], {}
+        if lost and done['before']:
+            #The search from the slower speed can miss a trim the aircraft has: it is lost only if the walk from the last pass's loses it
+            steps = {kt: walk(af, kt, done['before'], done['full'], rig, *air, wingsLevelFrom) for kt in lost}
+            for kt in [kt for kt in lost if steps[kt][-1][1]['ok']]:
+                print('\n%.0f kt, pass %d: the search from the slower speed missed the trim. Walked from pass %d\'s, it trims, and the fit goes on from that.' % (kt, done['n'], done['n'] - 1))
+                trims[kt] = steps[kt][-1][1]
+                lost.remove(kt)
+            rig(full)
+        if lost:
+            whys = [report_stop(af, kt, done['n'], done['full'], done['before'], steps.get(kt), trims) for kt in lost]
+            if not done['before']:
+                print('\nSTOPPED, the first pass loses its trim. Nothing written to the pack.')
+                raise SystemExit(1)
+            #Each lost speed is held where the walk last trimmed, its cells no lower from here on; the rest go on fitting
+            for kt, why in zip(lost, whys):
+                cells_at = steps[kt][max(i for i, (_, t) in enumerate(steps[kt]) if t['ok'])][0]
+                mine = [k for k in full if k[0] == kt]
+                for k in mine:
+                    full[k] = floor[k] = cells_at[k]
+                held[kt] = why
+                print('\n%.0f kt HELD at the last it trims at, %s; the other speeds go on.' % (kt, ', '.join('%s %.4f' % (way(*k[1:]), full[k]) for k in mine)))
+            done['full'] = dict(full)
+            rig(full)
+            trims.update(T.sweep(af, fly, *air, wingsLevelFrom))
+            still = [kt for kt in fly if not trims[kt]['ok']]
+            if still:
+                print('\nSTOPPED: held at the last it trims at, %s kt still has no trim. Nothing written to the pack.' % ', '.join('%.0f' % kt for kt in still))
+                raise SystemExit(1)
+
+    def reached(k):
+        """The rate at (kt, axis, way)."""
+        kt, ax, s = k
+        got[k] = rate(af, trims[kt], ax, s, *air)
+        if len(got) == len(cells):
+            report_pass(done['n'], done['full'], got, trims, want)
+        return got[k]
+
+    def rounded(full):
+        return [cols and [dict(c, coef=[round(v, 4) for v in c['coef']]) for c in cols] for cols in table(full)]
+
+    try:
+        return rounded(TF.solve_rates(cells, lambda k: want[k[1]], put, reached, lambda k: '%.0f kt, %s' % (k[0], way(*k[1:])), low=lambda k: floor[k], tol=STICK_TOL))
+    except TF.NotSolved as e:
+        e.fitted = rounded(e.best)
+        raise
+    finally:
+        main.update(was)
+
+
+def apply(af, fitted):
+    """The fitted rows set in the rig's main rotor, as they are printed."""
+    main = main_rotor(af)
+    for ax, cols in zip(AXES, fitted):
+        if cols:
+            main[ax[1]] = [['A/S'] + [c['kt'] * A.KNOTS_TO_MPS for c in cols]] + [[k] + [c['coef'][n] for c in cols] for n, k in enumerate(KEYS)]
+
+
+# ---------------------------------------------------------------------------------------------
+# The check
+# ---------------------------------------------------------------------------------------------
+
+def rate(af, t, ax, s, gwt, rho, pa, dropped=False):
+    """How fast the aircraft is turning RATE_SECS after the stick goes a full 1 from the trim t, deg/s the way the stick goes, s + forward or
+    left, everything else held, the SAS off. dropped: with the collective on the floor, what the stick adds to what the nose does by itself."""
+    trimmed, key = S.held(dict(t, coll=0.0) if dropped else t, sas=False), ('pitchRate', 'rollRate')[ax]
+
+    def fly(size):
+        def controls(sec, obs, b):
+            c = list(trimmed(sec, obs, b))
+            c[ax] += s * size
+            return tuple(c)
+        return -s * S.fly(af, S.from_trim(t, t['kt']), controls, gwt, rho, pa, RATE_SECS, every=0.025)[-1][key]
+    return fly(1.0) - (fly(0.0) if dropped else 0.0)
+
+
+def rows_of(cols):
+    """A fitted axis as its table's rows, header first."""
+    return [['A/S'] + [c['kt'] for c in cols]] + [[key] + [c['coef'][n] for c in cols] for n, key in enumerate(KEYS)]
+
+
+def report_fit(fitted):
+    for ax, cols in ((ax, cols) for ax, cols in zip(AXES, fitted) if cols):
+        print('\n' + H.paste(ax[1], rows_of(cols), ('%.2f', '%.4f')))
+
+
+def write(fitted, log):
+    """The fitted tables into the main rotor's class in the pack, logged. {table: cells changed}."""
+    path = os.path.join(E.AH64_CONFIG, 'helisim_simpleRotor.hpp')
+    return {ax[1]: H.write_table(path, ax[1], rows_of(cols), log, ('%.2f', '%.4f'), where=('type', 'main'))
+            for ax, cols in zip(AXES, fitted) if cols}
+
+
+def report_check(af, targets, kts, gwt, rho, pa, wingsLevelFrom):
+    """Prints the trim stick, the turn rates and the net torque each is. Returns {kt: the aft stick's rate with the collective on the floor, deg/s}."""
+    air, aft, got = (gwt, rho, pa), {}, {}
+    trims = T.sweep(af, kts, *air, wingsLevelFrom)
+    print('   kt | fwd stick (real) | left stick (real)')
+    for kt in kts:
+        t, r0 = trims[kt], targets['rows'].get(kt)
+        print('  %3.0f | does not trim: %s' % (kt, t['why']) if not t['ok'] else '  %3.0f | %+.3f    (%s) | %+.3f     (%s)' % (
+            kt, t['cyc'], T._real(r0, 'cycFwd', '%+.2f'), t['cycLR'], T._real(r0, 'cycLeft', '%+.2f')))
+    print('Turn rate one second after full stick, deg/s, the SAS off:')
+    print('   kt | forward | aft | left | right | aft, the collective on the floor')
+    for kt, t in trims.items():
+        if t['ok']:
+            aft[kt] = rate(af, t, 0, -1.0, *air, dropped=True)
+            got[kt] = tuple(rate(af, t, ax, s, *air) for ax, s in WAYS)
+            print('  %3.0f | %7.0f | %3.0f | %4.0f | %5.0f | %4.0f' % ((kt,) + got[kt] + (aft[kt],)))
+    print('Net torque over that second, N m, inertia x rate / time. Asked: pitch %.0f, roll %.0f' % tuple(TF.net_torque(ax, v) for ax, v in enumerate(wanted(targets))))
+    print('   kt | forward |     aft |    left |   right')
+    for kt, v in got.items():
+        print('  %3.0f | %7.0f | %7.0f | %7.0f | %7.0f' % ((kt,) + tuple(TF.net_torque(ax, v[i]) for i, (ax, _) in enumerate(WAYS))))
+    return aft
+
+
+def report_aft(was, now):
+    """Full aft with the collective down, the pack as written against the new rows."""
+    print('\nAft stick with the collective on the floor, deg/s at full stick, as written to now:')
+    for kt in was:
+        print('  %3.0f | ' % kt + ('%3.0f to %3.0f%s' % (was[kt], now[kt], '   LESS' if now[kt] < was[kt] * (1.0 - TF.RATE_TOL) else '') if kt in now else '%3.0f, and no trim now' % was[kt]))
+
+
+def args(ap):
+    """The what-if rates, gone 2026-12-26. windtunnel.py and stability.py still take the options: what_if() says so."""
+    for name in ('--pitch', '--roll', '--stick'):
+        ap.add_argument(name, type=float, default=None, help='gone: fit the pack with ratefit.py and run on it')
+    return ap
+
+
+def wanted(targets):
+    """(pitchRate, rollRate) of the pack's main rotor, deg/s at full stick."""
+    c = targets['cond']
+    for k in ('pitchRate', 'rollRate'):
+        if c.get(k) is None:
+            raise SystemExit('The pack\'s main rotor gives no ' + k)
+    return c['pitchRate'], c['rollRate']
+
+
+def what_if(a, af, targets, gwt, rho, pa):
+    if not (a.pitch is None and a.roll is None and a.stick is None):
+        raise SystemExit('--pitch, --roll and --stick are gone: the cyclic is fitted in the pack, by ratefit.py')
+    print('Cyclic tables as the pack has them.')
+
+
+if __name__ == '__main__':
+    ap = T.args(argparse.ArgumentParser(description=__doc__.split('\n')[0]))
+    ap.add_argument('--check', action='store_true', help='the pack as written, and stop')
+    ap.add_argument('--log', help='the file every write to the pack is logged to; needed unless --check')
+    a = ap.parse_args()
+    if not a.targets:
+        raise SystemExit('ratefit needs --targets: the conditions it is fitted at')
+    if not a.check and not a.log:
+        raise SystemExit('ratefit writes the pack: give --log, the file every write is logged to')
+    af, targets, gwt, pa, rho = T.setup(a)
+    want = tuple(targets['cond'].get(k) for k in ('pitchRate', 'rollRate'))
+    if not a.check and not any(want):
+        raise SystemExit('The pack\'s main rotor gives no pitchRate or rollRate, how fast the aircraft turns at full stick, deg/s')
+    print('%.0f kg, %.0f ft. %s.' % ((gwt, pa) + ('; '.join('%s: %s' % (AXES[ax][0], '%g deg/s at full stick' % want[ax] if want[ax] else 'no number given, left as it is') for ax in (0, 1)),)))
+    kts = stops(main_rotor(af))[0]
+    print('\nAs written:')
+    was = report_check(af, targets, kts, gwt, rho, pa, a.wings_level_from)
+    if a.check:
+        raise SystemExit(0)
+    stopped, held = None, {}
+    try:
+        fitted = fit(af, targets, want, gwt, rho, pa, a.wings_level_from, held)
+    except TF.NotSolved as e:
+        fitted, stopped = e.fitted, e
+        print('\n%s\n\nNOT SETTLED: the best pass\'s rows.' % stopped)
+    report_fit(fitted)
+    for key, n in write(fitted, a.log).items():
+        print('helisim_simpleRotor.hpp: %s[] (type main) written, %d cell%s changed, logged to %s' % (key, n, '' if n == 1 else 's', a.log))
+    apply(af, fitted)
+    print('\nCheck, %s in place:' % ('the best pass\'s rows' if stopped else 'the new rows'))
+    report_aft(was, report_check(af, targets, kts, gwt, rho, pa, a.wings_level_from))
+    if held:
+        print('\n%d PROBLEM%s - written as reached:' % (len(held), '' if len(held) == 1 else 'S'))
+        for kt, why in sorted(held.items()):
+            print('  - %.0f kt held at the last it trims at: %s' % (kt, why))
+    if stopped or held:
+        raise SystemExit(1)

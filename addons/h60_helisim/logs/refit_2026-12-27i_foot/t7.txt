@@ -1,0 +1,2 @@
+hold    ease  60 foot 1.40 pack/pack                  rate .5/1/1.5/2/3 s:    9   45   73   79   82 | pedal .5/.75/1: 0.41 0.69 0.89 | after up 1/2/3 s:  -40   -4   -1 | most 82
+hold    ease  60 foot 1.40 0.05,0.02,0.01,1/pack      rate .5/1/1.5/2/3 s:    9   44   72   77   80 | pedal .5/.75/1: 0.41 0.69 0.84 | after up 1/2/3 s:  -37   +3   +0 | most 80

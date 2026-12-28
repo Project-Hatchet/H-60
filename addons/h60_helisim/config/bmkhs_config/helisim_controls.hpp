@@ -7,6 +7,7 @@ class Controls {
         variableName = "batt1Switch";
         hctInteraction[] = {"startUp", "b_batt1"};
         rest         = 0;
+        running      = 1;             //on, where the aircraft is placed with its engines running
         wraps        = 1;
         networked    = 1;
         class Positions {
@@ -18,6 +19,7 @@ class Controls {
         variableName = "batt2Switch";
         hctInteraction[] = {"startUp", "b_batt2"};
         rest         = 0;
+        running      = 1;             //on, where the aircraft is placed with its engines running
         wraps        = 1;
         networked    = 1;
         class Positions {
