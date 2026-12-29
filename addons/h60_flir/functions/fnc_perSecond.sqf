@@ -21,6 +21,23 @@ if (((getUserMFDValue _vehicle) # USERMFDV_HMD_FLIRCUE) != _flirCue) then {
   _vehicle setUserMFDValue [USERMFDV_HMD_FLIRCUE, _flirCue];
 };
 
+// Holding on this player's waypoint or map mark: follow it when it changes, and go back to MAN,
+// still looking at the same spot, when it is gone (fnc_slewToPoint)
+(_vehicle getVariable ["hct_h60_flir_pointMode", [0]]) params ["_pointMode", ["_pointPlayer", objNull], ["_pointPos", []]];
+if (_pointMode != 0 && {_pointPlayer == player}) then {
+  private _source = ["FPLN", "TGT"] select (_pointMode == 2);
+  private _newPos = [_source] call hct_h60_fms_fnc_getNavPoint;
+  if (_newPos isEqualTo _pointPos) exitWith {};
+  if (_newPos isEqualTo []) exitWith {
+    _vehicle setVariable ["hct_h60_flir_pointMode", [0], true];
+  };
+  if !(false call hct_h60_flir_otherPilotHasControl) then {
+    [_vehicle, _source] call hct_h60_flir_fnc_slewToPoint;
+  };
+};
+
+[_vehicle] call hct_h60_flir_fnc_updateEosText;
+
 if (_vehicle getVariable ["hct_h60_flir_stowed", true]) then {
   private _bootTime = _vehicle getVariable ["hct_h60_flir_boot_time", -1];
   if (_bootTime == -1) then {
@@ -37,7 +54,7 @@ if (_vehicle getVariable ["hct_h60_flir_stowed", true]) then {
         _vehicle setVariable ["hct_h60_flir_stowed", false, true];
       };
       {
-        if ((getUserMFDValue _vehicle) # _x > 5 - 0.99 && (getUserMFDValue _vehicle) # _x < 5 + 0.99) exitWith {
+        if ((getUserMFDValue _vehicle) # _x > 5 - 0.99 && (getUserMFDValue _vehicle) # _x < 5 + 0.99) then { // every MFD on the FLIR page, not only the first
           [_vehicle, _x, 5, true] call hct_h60_mfd_fnc_switchPage;
         };
       } forEach [USERMFDV_MFD1PAGE, USERMFDV_MFD2PAGE, USERMFDV_MFD3PAGE, USERMFDV_MFD4PAGE];

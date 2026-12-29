@@ -18,12 +18,13 @@
 params [["_state", -1]];
 
 IS_EITHER_PILOT;
-IS_MASTER_ARM;
 
 private _isOn = isLaserOn hct_vehicle;
 private _turnOn = if (_state == -1) then { !_isOn } else { _state == 1 };
 
 if (_turnOn isEqualTo _isOn) exitWith {};
+// switching off always goes through
+if (_turnOn && {!([hct_vehicle, "Laserdesignator_pilotCamera"] call hct_h60_weapons_fnc_canFire)}) exitWith {};
 
 // Weapon, muzzle and fire mode to go back to: selectWeapon alone resets the fire mode.
 private _weaponState = weaponState [hct_vehicle, [-1]];

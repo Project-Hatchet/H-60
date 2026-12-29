@@ -14,8 +14,9 @@ TEXT_FMS_L(L2,FMS_MARGIN_L,FMS_Y2)
 }; // L2
 
 TEXT_FMS_R(R1,FMS_MARGIN_R,FMS_Y1)
-	source = "static";
-	text = "EOS >";
+	source = "userText"; // "EOS >", or "EOS" with none fitted
+	sourceIndex = USERMFDT_EOSMENU;
+	sourceScale = 1;
 }; // R1
 
 TEXT_FMS_R(R2,FMS_MARGIN_R,FMS_Y2)

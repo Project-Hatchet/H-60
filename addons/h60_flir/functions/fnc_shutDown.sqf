@@ -16,6 +16,9 @@ hct_h60_flir_grainOn = nil;
 hct_h60_flir_blackOn = nil;
 hct_h60_flir_stowedHintShown = false;
 if (!(isEngineOn _vehicle)) then {
+    if ((_vehicle getVariable ["hct_h60_flir_scan", []]) isNotEqualTo []) then {
+      _vehicle setVariable ["hct_h60_flir_scan", [], true];
+    };
     _vehicle setPilotCameraTarget objNull;
     _vehicle setPilotCameraDirection [0, 1, 0];
     [_vehicle] call hct_h60_flir_fnc_syncAnimation;
