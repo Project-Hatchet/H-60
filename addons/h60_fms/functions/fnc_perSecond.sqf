@@ -147,6 +147,11 @@ private _strings = switch ((getUserMFDValue _vehicle) # _fms) do {
         };
         _strings
     };
+    case FMS_PAGE_WPN_ROCKETS: {[_vehicle, "ROCKETS"] call hct_h60_weapons_fnc_getStoreLines};
+    case FMS_PAGE_WPN_GUN: {[_vehicle, "GUN"] call hct_h60_weapons_fnc_getStoreLines};
+    case FMS_PAGE_WPN_HELLFIRE: {[_vehicle, "HELLFIRE"] call hct_h60_weapons_fnc_getStoreLines};
+    case FMS_PAGE_WPN_MINIL: {[_vehicle, "MINIL"] call hct_h60_weapons_fnc_getStoreLines};
+    case FMS_PAGE_WPN_MINIR: {[_vehicle, "MINIR"] call hct_h60_weapons_fnc_getStoreLines};
     default {
         ["", "", "", "",""]
     };
@@ -155,5 +160,5 @@ private _strings = switch ((getUserMFDValue _vehicle) # _fms) do {
 fms_locations_page_open = (((getUserMFDValue _vehicle) # _fms) == FMS_PAGE_NAV_LOCATIONS_LIST);
 
 {
-    [_vehicle, _x, _strings # _forEachIndex] call hct_h60_mfd_fnc_setUserText
-} forEach [USERMFDT_FMS1, USERMFDT_FMS2, USERMFDT_FMS3, USERMFDT_FMS4, USERMFDT_FMS5];
+    [_vehicle, _x, _strings param [_forEachIndex, ""]] call hct_h60_mfd_fnc_setUserText
+} forEach [USERMFDT_FMS1, USERMFDT_FMS2, USERMFDT_FMS3, USERMFDT_FMS4, USERMFDT_FMS5, USERMFDT_FMS6];

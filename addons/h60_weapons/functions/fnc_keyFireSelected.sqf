@@ -14,6 +14,7 @@
  */
 
 IS_EITHER_PILOT; // Sets _unit and _vehicle
-IS_MASTER_ARM;
+// The release always goes through: a key let go after the weapon was made safe has to stop the gun.
+// Whether the weapon may fire is checked where it fires (fnc_ehFireSelected).
 
 ["hct_fireSelected", _this + [_vehicle], driver _vehicle] call CBA_fnc_targetEvent;

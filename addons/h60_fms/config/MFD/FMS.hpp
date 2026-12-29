@@ -58,7 +58,8 @@ class Draw {
 	class wpn {
 		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_WPN);
 		#include "fms\wpn_draw.hpp"
-	}; // checklists_startup_2
+	}; // wpn
+	#include "fms\wpn_store_draw.hpp"
 	class nav_locations_list {
 		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_NAV_LOCATIONS_LIST);
 		#include "fms\nav_locations_list.hpp"
@@ -67,10 +68,6 @@ class Draw {
 		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_NAV_LOCATIONS_SEL);
 		#include "fms\nav_locations_sel.hpp"
 	}; // nav_locations_sel
-	class nav_wpn {
-		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_WPN);
-		#include "fms\wpn_draw.hpp"
-	}; // nav_wpn
 	class MSN {
 		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_MSN);
 		#include "fms\mission_draw.hpp"

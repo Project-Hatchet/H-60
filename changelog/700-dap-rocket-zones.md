@@ -3,6 +3,11 @@
 - Replace the DAP's loadout presets with Default (M151), Escort A (M151, flechettes, IR illumination), Escort B (flechettes, M151) and Anti-Tank (AGM-114K), all with the M230 on the left; the DAP now spawns with the Default loadout
 - Each unguided rocket type is now its own weapon, so the crew can choose between the types carried
 - Fire Rockets keybind fires the rocket type selected, or the first type with rounds left when another weapon is selected
-- Show each zone's rocket type and rounds left on the DAP's weapons page and FMS weapons page
+- Show each zone's rocket type and rounds left on the DAP's MFD weapons page and the new FMS ROCKETS page
 - Fix M229, M278, M255A1 and M264 rockets sticking out of the back of the M261 pod
-- Fix the weapon names overlapping on the FMS weapons page; rockets now show only their type, such as M229
+- Rebuild the FMS weapons page after the MH-60M's CDU: rockets, 30MM, Hellfire, both miniguns and Master Arm, each showing SAFE, ARM or NOT INST
+- Add an FMS page behind each installed weapon with its stores and rounds left, and a key to make that weapon safe
+- Master Arm now starts SAFE for every pilot weapon, for both pilots' triggers and the fire keybinds; switching it on arms everything, and the laser and flares are not affected by it on the trigger
+- Show SAFE or ARM beside the Master Arm key on the DAP's MFD weapon control page
+- Fix a gun that keeps firing for a few seconds when Master Arm is switched off while Fire Selected Weapon is held
+- Fix the weapon names overlapping on the FMS weapons page

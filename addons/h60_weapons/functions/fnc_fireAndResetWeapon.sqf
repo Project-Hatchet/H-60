@@ -20,6 +20,8 @@ if (_weapon == "ROCKET") then {
 	};
 };
 if (_weapon == "") exitWith {};
+// "MISSILE" is checked in fnc_commandFireMissile, once it is known which missile that is
+if (_weapon != "MISSILE" && {!([_vehicle, _weapon] call hct_h60_weapons_fnc_canFire)}) exitWith {};
 if (_weapon == "MISSILE") then {
 	[_vehicle] call hct_h60_weapons_fnc_commandFireMissile;
 } else {
