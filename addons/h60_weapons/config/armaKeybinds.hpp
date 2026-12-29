@@ -35,7 +35,7 @@ class CfgUserActions
   class hct_weapons_fireRocket : hct_weapons_fireLaser {
     displayName = "$STR_hct_h60_weapons_FireRockets";
     tooltip = "$STR_hct_h60_weapons_HitThisKeyToFireMentionedWeapon";
-    onActivate = "[hct_vehicle, 'hct_hydra', 'single'] call hct_h60_weapons_fnc_fireAndResetWeapon;";
+    onActivate = "[hct_vehicle, 'ROCKET', 'single'] call hct_h60_weapons_fnc_fireAndResetWeapon;";
   };
   class hct_weapons_fireAPKWS : hct_weapons_fireLaser {
     displayName = "$STR_hct_h60_weapons_FireAPKWS";

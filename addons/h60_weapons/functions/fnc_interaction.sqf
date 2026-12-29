@@ -41,20 +41,21 @@ private _cycleLaserCodes = {
 
 private _stationAssign = {
 	params ["_vehicle", "_pylon", "_targetOwner"];
-	private _pylon = switch (_pylon) do {
-		case "LIB": {1};
-		case "RIB": {2};
-		case "LOB": {3};
-		case "ROB": {4};
-		default {-1};
+	// A station's slots: the store (or rocket zone A), then rocket zones B and E
+	private _slots = switch (_pylon) do {
+		case "LIB": {[1, 3, 5]};
+		case "RIB": {[2, 4, 6]};
+		default {[]}; // no H-60 has outboard stations
 	};
-	if (_pylon == -1) exitWith {};
 	private _turret = [[0], [-1]] select (_targetOwner == "pilot");
-  private _pylonInfo = (getAllPylonsInfo _vehicle) param [_pylon - 1, []];
-  if (_pylonInfo isEqualTo []) exitWith {}; // this airframe has no such station
-  _pylonInfo params ["", "", "_currentTurret", "_magazine", "_ammo"];
   if (_turret isEqualTo [-1]) then {_turret = []};
-  [_vehicle, _turret, _magazine, _ammo, _pylon] call hct_h60_weapons_fnc_assignPylon;
+  private _pylonsInfo = getAllPylonsInfo _vehicle;
+  {
+    (_pylonsInfo param [_x - 1, []]) params ["", "", "", ["_magazine", ""], "_ammo"];
+    if (_magazine != "") then {
+      [_vehicle, _turret, _magazine, _ammo, _x] call hct_h60_weapons_fnc_assignPylon;
+    };
+  } forEach _slots;
 };
 
 switch (_button) do {

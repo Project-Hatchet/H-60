@@ -1,4 +1,5 @@
 PREP(carArmoured);
+PREP(checkZones);
 PREP(coverShare);
 PREP(damageApply);
 PREP(damageSend);

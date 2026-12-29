@@ -35,15 +35,6 @@ class pylonsBackground {
 				{{0.55, 0.86}, 1}
 			};
 		}; // lines
-		class Pylon3
-		{
-			// outboard left station; invalid pylon indexes draw nothing, so this
-			// is safe on 2-station craft (previous value 48 never rendered at all)
-			type = "pylonicon";
-			pos[] = {{0.33,0.87},1};
-			pylon = 3;
-			name = "HCT_H60";
-		}; // Pylon3
 		class Pylon1
 		{
 			type = "pylonicon";
@@ -58,14 +49,35 @@ class pylonsBackground {
 			pylon = 2;
 			name = "HCT_H60";
 		}; // Pylon2
+		// Rocket zones B (3/4) and E (5/6) draw their rows inside zone A's box
+		class Pylon3
+		{
+			type = "pylonicon";
+			pos[] = {{0.4,0.87},1};
+			pylon = 3;
+			name = "HCT_H60";
+		}; // Pylon3
 		class Pylon4
 		{
-			// outboard right station (previous value 49 never rendered)
 			type = "pylonicon";
-			pos[] = {{0.67,0.87},1};
+			pos[] = {{0.6,0.87},1};
 			pylon = 4;
 			name = "HCT_H60";
 		}; // Pylon4
+		class Pylon5
+		{
+			type = "pylonicon";
+			pos[] = {{0.4,0.87},1};
+			pylon = 5;
+			name = "HCT_H60";
+		}; // Pylon5
+		class Pylon6
+		{
+			type = "pylonicon";
+			pos[] = {{0.6,0.87},1};
+			pylon = 6;
+			name = "HCT_H60";
+		}; // Pylon6
 		TEXT_MID_SCALED(LSR,0.5,0.62+0.07,"LSR",0.05)
 
 		TEXT_MID_SCALED(GUNS,0.5,0.69+0.07,"GUNS",0.05)
@@ -78,9 +90,9 @@ class pylonsBackground {
 		color[] = common_red;
 		// the engine defines pylonSelectedN only for stations the aircraft has;
 		// referencing missing ones errors in the MFD evaluator on every spawn.
-		// Every H-60 has two stations.
+		// Only the DAP draws this page; it has two stations of three slots (Pylons.hpp).
 		class gun {
-			condition = "(1 - pylonSelected1 - pylonSelected2) * mgun";
+			condition = "(1 - pylonSelected1 - pylonSelected2 - pylonSelected3 - pylonSelected4 - pylonSelected5 - pylonSelected6) * mgun";
 			class poly {
 				type = "polygon";
 				points[] = {
@@ -93,7 +105,7 @@ class pylonsBackground {
 			};
 		};
 		class laser {
-			condition = "1 - pylonSelected1 - pylonSelected2 - mgun";
+			condition = "1 - pylonSelected1 - pylonSelected2 - pylonSelected3 - pylonSelected4 - pylonSelected5 - pylonSelected6 - mgun";
 			class poly {
 				type = "polygon";
 				points[] = {
@@ -106,7 +118,7 @@ class pylonsBackground {
 			};
 		};
 		class sta1 {
-			condition = "pylonSelected1";
+			condition = "pylonSelected1 + pylonSelected3 + pylonSelected5";
 			class poly {
 				type = "polygon";
 				points[] = {
@@ -119,7 +131,7 @@ class pylonsBackground {
 			};
 		};
 		class sta2 {
-			condition = "pylonSelected2";
+			condition = "pylonSelected2 + pylonSelected4 + pylonSelected6";
 			class poly {
 				type = "polygon";
 				points[] = {

@@ -1,6 +1,6 @@
 TEXT_FMS_C(HEADER_TEXT,0.5,FMS_YHEAD)
 	source = "static";
-	text = "AN/AVS-7 HUD";
+	text = "NVG-HUD CONTROL";
 }; // HEADER_TEXT
 
 TEXT_FMS_L(MSN_Text,FMS_MARGIN_L,FMS_Y5)

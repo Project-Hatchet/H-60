@@ -24,6 +24,7 @@ hct_h60_weapons_isKeyUp = !_isKeyDown;
 if (hct_h60_weapons_isKeyUp) exitWith {};
 
 private _currentWeapon = currentWeapon _vehicle;
+if !([_vehicle, _currentWeapon] call hct_h60_weapons_fnc_canFire) exitWith {};
 // Guns, and any fire mode set to automatic fire (the rocket pod's Ripple), keep firing while
 // the key is held. Everything else fires once per press.
 (weaponState [_vehicle, [-1]]) params ["", "", ["_currentMode", ""]];
@@ -48,7 +49,11 @@ hct_h60_weapons_fireSelectedPFH = [{
     params ["_args", "_pfhID"];
     _args params ["_vehicle", "_currentWeapon", "_endTime"];
 
-    if (hct_h60_weapons_isKeyUp || {CBA_missionTime >= _endTime}) exitWith {
+    if (
+      hct_h60_weapons_isKeyUp ||
+      {CBA_missionTime >= _endTime} ||
+      {!([_vehicle, _currentWeapon] call hct_h60_weapons_fnc_canFire)} // made safe while firing
+    ) exitWith {
         [_pfhID] call CBA_fnc_removePerFrameHandler;
         hct_h60_weapons_fireSelectedPFH = nil;
     };

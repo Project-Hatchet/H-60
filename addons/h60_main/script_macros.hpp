@@ -126,7 +126,7 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 #define USERMFDV_HMD_B 60
 // 11)  //HMD Brighhtness
 #define USERMFDV_HMD_A 61
-// Free: 62, 63, 65, 74-81, 83-85, 88, 89 (the fixed caution lines the boxes replaced)
+// Free: 63, 65, 81, 83-85, 88, 89 (the fixed caution lines the boxes replaced)
 #define USERMFDV_STNHANGL 64 // Left station hang, 1 / 0 - the red cross on the FLIR weapons page
 // The EICAS caution / advisory boxes (h60_mfd pages\cautions\boxes_*.hpp, written by
 // h60_cas fnc_drawBoxes). One value for each caution box: how many of its lines, from the
@@ -139,6 +139,16 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 #define USERMFDV_BOXLR 71 // lower right, the overflow box
 #define USERMFDV_BOXLLPAGING 72 // lower left (advisories) has more than one page: paging arrows, 1 / 0
 #define USERMFDV_BOXLRPAGING 73 // lower right: the same
+// Weapon status, 0 NOT INST / 1 SAFE / 2 ARM - FMS weapons pages, MFD weapon control page
+// (written by h60_weapons fnc_updateArmStatus)
+#define USERMFDV_WPN_ROCKETS 74
+#define USERMFDV_WPN_GUN 75
+#define USERMFDV_WPN_HELLFIRE 76
+#define USERMFDV_WPN_MINIL 77
+#define USERMFDV_WPN_MINIR 78
+#define USERMFDV_WPN_MASTER 79
+// The pilot's selected weapon: 0 none of these, 1 rockets, 2 gun, 3 Hellfire, 4 miniguns
+#define USERMFDV_WPN_SELECTED 80
 #define USERMFDV_STNHANGR 82 // Right station hang, 1 / 0 - the red cross on the FLIR weapons page
 #define USERMFDV_CMWSFAIL 86 // CMWS failed, 1 / 0 - the ASE symbols on the TAC and FLIR pages
 #define USERMFDV_FLIRFAIL 87 // FLIR failed, 1 / 0 - read by the FLIR pages
@@ -168,7 +178,7 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 // Several boxes are used by more than one page. That is safe only because those pages are
 // never drawn at the same time on one screen, and fnc_switchPage blanks boxes 0-19 when the
 // IVHMS page is left. A share is written as a second name that points at the first.
-// Free: 0, 12, 25-29, 43, 44, and everything from 84 up.
+// Free: 0, 12, 26-29, 43, 44, and everything from 84 up.
 #define USERMFDT_WPNAME 7 // Selected waypoint name - FMS, ND, PFD, HMD
 #define USERMFDT_WPTOF 8 // Selected waypoint time of flight - FMS, ND, PFD, HMD
 #define USERMFDT_WIND 9 // Wind speed, kt - ND, PFD (written by h60_helisim fn_updateCockpit)
@@ -185,6 +195,7 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 #define USERMFDT_FMS3 22
 #define USERMFDT_FMS4 23
 #define USERMFDT_FMS5 24
+#define USERMFDT_FMS6 25 // FMS weapon pages, sixth line
 #define USERMFDT_JVMFHEAD 30 // JVMF sender / recipient, or title
 #define USERMFDT_JVMF1 31 // JVMF message lines 1-10
 #define USERMFDT_JVMF2 32

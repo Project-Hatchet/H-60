@@ -37,5 +37,8 @@
         <Key ID="STR_hct_mh60s_Rocket">
             <English>Rocket</English>
         </Key>
+        <Key ID="STR_hct_mh60s_RocketZones">
+            <English>Rockets, Mixed Zones</English>
+        </Key>
     </Package>
 </Project>

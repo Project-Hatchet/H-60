@@ -6,6 +6,16 @@ params ["_vehicle"];
 
 private _weapons = weapons _vehicle;
 
-if ("hct_hellfire_launcher" in _weapons) exitWith {driver _vehicle forceWeaponFire ["hct_hellfire_launcher", "hct_hellfire_launcher"];};
-if ("hct_hellfire_launcher_N" in _weapons) exitWith {driver _vehicle forceWeaponFire ["hct_hellfire_launcher_N", "hct_hellfire_launcher_N"];};
-if ("hct_apkws" in _weapons) exitWith {driver _vehicle forceWeaponFire ["hct_apkws", "Medium_AI"];};
+// The first of these carried is the one fired; made safe, nothing else goes in its place
+{
+	_x params ["_weapon", "_mode"];
+	if (_weapon in _weapons) exitWith {
+		if ([_vehicle, _weapon] call hct_h60_weapons_fnc_canFire) then {
+			driver _vehicle forceWeaponFire [_weapon, _mode];
+		};
+	};
+} forEach [
+	["hct_hellfire_launcher", "hct_hellfire_launcher"],
+	["hct_hellfire_launcher_N", "hct_hellfire_launcher_N"],
+	["hct_apkws", "Medium_AI"]
+];
