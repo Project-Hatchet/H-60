@@ -8,4 +8,5 @@ PREP(perSecond);
 PREP(addWaypoint);
 PREP(selectWaypoint);
 PREP(hasWaypoint);
+PREP(getNavPoint);
 PREP(deleteWaypoint);

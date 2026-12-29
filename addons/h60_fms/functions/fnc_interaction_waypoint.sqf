@@ -82,8 +82,12 @@ switch (_action) do {
         _vehicle setUserMFDValue _pageData;
     };
     case "send": {
-        private _wayPoint = [group player, currentWaypoint group player];
-        private _position = waypointPosition _wayPoint;
+        // what the page shows: the map mark if there is one, or else the waypoint
+        private _position = ["ACTIVE"] call hct_h60_fms_fnc_getNavPoint;
+        if (_position isEqualTo []) exitWith {};
+        private _description = if (customWaypointPosition isNotEqualTo []) then {"MAP MARK"} else {
+            waypointDescription [group player, missionNamespace getVariable ["hct_h60_fms_wpSelection", currentWaypoint group player]]
+        };
 
         private _sender = profileName;
         private _timestamp = [dayTime, "HH:MM"] call BIS_fnc_timeToString;
@@ -92,7 +96,7 @@ switch (_action) do {
         private _messageContent = [
             mapGridPosition _position,
             str (_position # 2),
-            waypointDescription _wayPoint,
+            _description,
             "AUTO SENT FROM FMS",
             "",
             "",
@@ -103,20 +107,6 @@ switch (_action) do {
         ];
         private _message = [_id, _sender, _recipient, 2, _messageContent, [_position], [[_timestamp, _sender, "SENT"]]];
         _message call hct_h60_jvmf_fnc_attemptSendMessage;
-    };
-    case "slew_flir_waypt": {
-        if (call hct_h60_flir_otherPilotHasControl) exitWith {};
-        private _wayPoint = [group player, currentWaypoint group player];
-        private _position = waypointPosition _wayPoint;
-        _vehicle setPilotCameraTarget (AGLToASL (_position));
-        [getPilotCameraDirection _vehicle, AGLToASL _position] call hct_h60_flir_fnc_syncPilotCamera;
-    };
-    case "slew_flir": {
-        if (call hct_h60_flir_otherPilotHasControl) exitWith {};
-        if (isNil "fms_locations_selected") exitWith {};
-        private _location = fms_locations_selected;
-        _vehicle setPilotCameraTarget (AGLToASL (locationPosition _location));
-        [getPilotCameraDirection _vehicle, AGLToASL (locationPosition _location)] call hct_h60_flir_fnc_syncPilotCamera;
     };
 };
 

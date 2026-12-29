@@ -90,7 +90,6 @@ class nav {
   FMS_BTN(FMS_5,"Microdagr Import")
     buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_NAV_IMPORT)],true)] call hct_h60_fms_fnc_interaction_pageChange);
   };
-  FMS_BTN(FMS_8,"Slew FLIR") buttonUp="[vehicle player,""slew_flir_waypt""] call hct_h60_fms_fnc_interaction_waypoint;"; };
   FMS_BTN(FMS_9,"Send WP") buttonUp="[vehicle player,""send""] call hct_h60_fms_fnc_interaction_waypoint;"; };
   FMS_BTN(FMS_10,"Main Menu")
     buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_MENU)],true)] call hct_h60_fms_fnc_interaction_pageChange);
@@ -124,7 +123,6 @@ class nav_location_stores {
 };
 class nav_location_sel {
   condition= USERVAL_EQ(FMS_PAGE_INDEX,FMS_PAGE_NAV_LOCATIONS_SEL);
-  FMS_BTN(FMS_3,"Slew FLIR") buttonUp=QUOTE([ARR_4(vehicle player,QUOTE(QUOTE(slew_flir)),nil,[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_NAV_WAYPOINT)])] call hct_h60_fms_fnc_interaction_waypoint); };
   FMS_BTN(FMS_4,"Add to waypoints") buttonUp=QUOTE([ARR_4(vehicle player,QUOTE(QUOTE(store_save_waypoint)),nil,[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_NAV_WAYPOINT)])] call hct_h60_fms_fnc_interaction_waypoint); };
   FMS_BTN(FMS_10,"Location Stores")
     buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_NAV_LOCATIONS_LIST)],true)] call hct_h60_fms_fnc_interaction_pageChange);
@@ -141,6 +139,12 @@ class performance {
 
 class MSN {
   condition= USERVAL_EQ(FMS_PAGE_INDEX,FMS_PAGE_MSN);
+  class eos { // none fitted: no page to open
+    condition= "_this call hct_h60_flir_fnc_isInstalled";
+    FMS_BTN(FMS_1,"EOS Control")
+      buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_FLIR)],true)] call hct_h60_fms_fnc_interaction_pageChange);
+    };
+  };
   FMS_BTN(FMS_2,"Weapons Systems")
     buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_WPN)],true)] call hct_h60_fms_fnc_interaction_pageChange);
   };
@@ -187,7 +191,7 @@ class wpn {
       buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_WPN_MINIR)],true)] call hct_h60_fms_fnc_interaction_pageChange);
     };
   };
-  FMS_BTN(FMS_10,"Mission Systems")
+  FMS_BTN(FMS_5,"Return")
     buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_MSN)],true)] call hct_h60_fms_fnc_interaction_pageChange);
   };
 };
@@ -199,7 +203,7 @@ class CLASS { \
   FMS_BTN(FMS_6,"Safe / Arm") \
     buttonUp= TOGGLE; \
   }; \
-  FMS_BTN(FMS_10,"Weapons Systems") \
+  FMS_BTN(FMS_5,"Return") \
     buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_WPN)],true)] call hct_h60_fms_fnc_interaction_pageChange); \
   }; \
 }
@@ -212,8 +216,90 @@ FMS_WPN_PAGE(wpn_MINIR,FMS_PAGE_WPN_MINIR,"[_this select 0, 'MINI'] call hct_h60
 
 class FLIR {
   condition=USERVAL_EQ(FMS_PAGE_INDEX,FMS_PAGE_FLIR);
-  FMS_BTN(FMS_10,"Mission Systems")
+  FMS_BTN(FMS_6,"EOS On/Standby")
+    buttonUp = "[_this select 0, 'EOS_POWER'] call hct_h60_flir_fnc_interaction;";
+  };
+  FMS_BTN(FMS_2,"Scan Control")
+    buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_EOS_SCAN)],true)] call hct_h60_fms_fnc_interaction_pageChange);
+  };
+  FMS_BTN(FMS_3,"Laser Control")
+    buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_EOS_LASER)],true)] call hct_h60_fms_fnc_interaction_pageChange);
+  };
+  FMS_BTN(FMS_4,"Point Control")
+    buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_EOS_POINT)],true)] call hct_h60_fms_fnc_interaction_pageChange);
+  };
+  FMS_BTN(FMS_5,"Return")
     buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_MSN)],true)] call hct_h60_fms_fnc_interaction_pageChange);
+  };
+};
+
+class eos_laser {
+  condition=USERVAL_EQ(FMS_PAGE_INDEX,FMS_PAGE_EOS_LASER);
+  FMS_BTN(FMS_6,"Laser Master Arm")
+    buttonUp = "[_this select 0, 'LASER_ARM'] call hct_h60_flir_fnc_interaction;";
+  };
+  FMS_BTN(FMS_7,"LRF/D On/Off")
+    buttonUp = "[_this select 0, 'LASER_ON'] call hct_h60_flir_fnc_interaction;";
+  };
+  FMS_BTN(FMS_10,"Laser Codes")
+    buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_EOS_CODES)],true)] call hct_h60_fms_fnc_interaction_pageChange);
+  };
+  FMS_BTN(FMS_5,"Return")
+    buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_FLIR)],true)] call hct_h60_fms_fnc_interaction_pageChange);
+  };
+};
+
+class eos_codes {
+  condition=USERVAL_EQ(FMS_PAGE_INDEX,FMS_PAGE_EOS_CODES);
+  FMS_BTN(FMS_6,"DSG1 Select / Code")
+    buttonUp = "[_this select 0, 'DSG', 0] call hct_h60_flir_fnc_interaction;";
+  };
+  FMS_BTN(FMS_7,"DSG2 Select / Code")
+    buttonUp = "[_this select 0, 'DSG', 1] call hct_h60_flir_fnc_interaction;";
+  };
+  FMS_BTN(FMS_1,"LST Code")
+    buttonUp = "[_this select 0, 'LST_CODE'] call hct_h60_flir_fnc_interaction;";
+  };
+  FMS_BTN(FMS_5,"Return")
+    buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_EOS_LASER)],true)] call hct_h60_fms_fnc_interaction_pageChange);
+  };
+};
+
+class eos_point {
+  condition=USERVAL_EQ(FMS_PAGE_INDEX,FMS_PAGE_EOS_POINT);
+  class fpln { // no waypoint: nothing to point at
+    condition = "(['FPLN'] call hct_h60_fms_fnc_getNavPoint) isNotEqualTo []";
+    FMS_BTN(FMS_8,"Point EOS: Flight Plan")
+      buttonUp = "[_this select 0, 'POINT', 'FPLN'] call hct_h60_flir_fnc_interaction;";
+    };
+  };
+  class tgt { // no map mark: nothing to point at
+    condition = "(['TGT'] call hct_h60_fms_fnc_getNavPoint) isNotEqualTo []";
+    FMS_BTN(FMS_3,"Point EOS: Map Mark")
+      buttonUp = "[_this select 0, 'POINT', 'TGT'] call hct_h60_flir_fnc_interaction;";
+    };
+  };
+  FMS_BTN(FMS_9,"Point EOS: Manual")
+    buttonUp = "[_this select 0, 'POINT_MAN'] call hct_h60_flir_fnc_interaction;";
+  };
+  FMS_BTN(FMS_5,"Return")
+    buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_FLIR)],true)] call hct_h60_fms_fnc_interaction_pageChange);
+  };
+};
+
+class eos_scan {
+  condition=USERVAL_EQ(FMS_PAGE_INDEX,FMS_PAGE_EOS_SCAN);
+  FMS_BTN(FMS_1,"Scan Rate")
+    buttonUp = "[_this select 0, 'SCAN_RATE'] call hct_h60_flir_fnc_interaction;";
+  };
+  FMS_BTN(FMS_2,"Scan Width")
+    buttonUp = "[_this select 0, 'SCAN_WIDTH'] call hct_h60_flir_fnc_interaction;";
+  };
+  FMS_BTN(FMS_3,"Scan Mode")
+    buttonUp = "[_this select 0, 'SCAN_MODE'] call hct_h60_flir_fnc_interaction;";
+  };
+  FMS_BTN(FMS_5,"Return")
+    buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_FLIR)],true)] call hct_h60_fms_fnc_interaction_pageChange);
   };
 };
 
@@ -234,7 +320,7 @@ class hud {
   FMS_BTN(FMS_9,"DIM")
     buttonUp = QUOTE([ARR_2((_this select 0),-1)] call hct_h60_anvishud_fnc_changeBrightness);
   };
-  FMS_BTN(FMS_10,"Mission Systems")
+  FMS_BTN(FMS_5,"Return")
     buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_MSN)],true)] call hct_h60_fms_fnc_interaction_pageChange);
   };
 };

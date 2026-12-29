@@ -21,13 +21,13 @@ _vehicle setVariable ["hct_h60_hellfire_impactTime", -1];
   USERMFDV_HELLFIRE_TRA,
   USERMFDV_PRI_CH,
   USERMFDV_ALT_CH,
-  USERMFDV_LST,
-  USERMFDV_LRFD,
   USERMFDV_ADVISORIES,
   USERMFDV_LST_MODE
 ];
 
-private _lrfdCode = [_vehicle, "LRFD"] call hct_h60_weapons_fnc_getLaserCode;
-_vehicle setVariable ["ace_laser_code", _lrfdCode, true];
+// The spot tracker and the designator keep the codes the crew set: getting in used to put them
+// back to the first one
+_vehicle setUserMFDValue [USERMFDV_LST, _vehicle getVariable ["hct_h60_weapons_lstCode", 0]];
+[_vehicle] call hct_h60_weapons_fnc_setDesignator;
 
 true

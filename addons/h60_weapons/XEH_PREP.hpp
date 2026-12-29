@@ -7,6 +7,7 @@ PREP(perSecond);
 PREP(fireAndResetWeapon);
 PREP(interaction);
 PREP(getLaserCode);
+PREP(setDesignator);
 PREP(jettisonAll);
 PREP(commandFireMissile);
 PREP(ehFireSelected);

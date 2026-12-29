@@ -100,7 +100,7 @@ TEXT_FMS_L(CM_AMMO,0.6,FMS_Y42)
 	text = "";
 }; // CM_AMMO
 
-TEXT_FMS_L(BACK,FMS_MARGIN_L,FMS_Y5)
+TEXT_FMS_R(BACK,FMS_MARGIN_R,FMS_Y5)
 	source = "static";
-	text = "< MSN SYS";
-}; // BACK
+	text = "RTN >";
+}; // R5

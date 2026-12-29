@@ -37,6 +37,16 @@ params ["_rot_dir", "_target", ["_targetObject", objNull], ["_immediate", false]
 // skipped frames are coalesced and the LATEST state is sent at the next slot,
 // so the other pilot always ends on the final position (<= 0.1 s late).
 // _immediate syncs still go out at once.
+// A pilot pointing the EOS anywhere else (slew, lock, waypoint, laser spot) ends a scan
+if (_propagate && {(hct_vehicle getVariable ["hct_h60_flir_scan", []]) isNotEqualTo []}) then {
+  hct_vehicle setVariable ["hct_h60_flir_scan", [], true];
+};
+
+// and takes it off its flight plan or map mark point (fnc_slewToPoint)
+if (_propagate && {((hct_vehicle getVariable ["hct_h60_flir_pointMode", [0]]) # 0) != 0}) then {
+  hct_vehicle setVariable ["hct_h60_flir_pointMode", [0], true];
+};
+
 if (_propagate && hct_h60_flir_otherPilotIsPlayer) then {
   private _args = [_rot_dir, _target, _targetObject, _immediate, false];
   private _next = missionNamespace getVariable ["hct_h60_flir_nextPropagate", 0];

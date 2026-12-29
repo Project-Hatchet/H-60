@@ -76,6 +76,22 @@ class Draw {
 		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_FLIR);
 		#include "fms\flir_draw.hpp"
 	}; // FLIR
+	class EOS_SCAN {
+		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_EOS_SCAN);
+		#include "fms\scan_draw.hpp"
+	}; // EOS_SCAN
+	class EOS_LASER {
+		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_EOS_LASER);
+		#include "fms\laser_draw.hpp"
+	}; // EOS_LASER
+	class EOS_CODES {
+		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_EOS_CODES);
+		#include "fms\codes_draw.hpp"
+	}; // EOS_CODES
+	class EOS_POINT {
+		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_EOS_POINT);
+		#include "fms\point_draw.hpp"
+	}; // EOS_POINT
 	class HUD {
 		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_HUD);
 		#include "fms\hud_draw.hpp"

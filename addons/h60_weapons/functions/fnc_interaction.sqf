@@ -60,7 +60,7 @@ private _stationAssign = {
 
 switch (_button) do {
 	case "LASER": {
-		[_vehicle, "Laserdesignator_pilotCamera", "Laserdesignator_pilotCamera"] call hct_h60_weapons_fnc_fireAndResetWeapon;
+		[] call hct_h60_weapons_fnc_keyLaserDesignator;
 	};
 	case "PRI_CHAN": {
 		[_vehicle, USERMFDV_PRI_CH, USERMFDV_ALT_CH] call _cycleLaserCodes;
