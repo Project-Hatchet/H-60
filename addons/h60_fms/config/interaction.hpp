@@ -141,13 +141,10 @@ class performance {
 
 class MSN {
   condition= USERVAL_EQ(FMS_PAGE_INDEX,FMS_PAGE_MSN);
-  FMS_BTN(FMS_6,"Weapons Systems")
+  FMS_BTN(FMS_2,"Weapons Systems")
     buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_WPN)],true)] call hct_h60_fms_fnc_interaction_pageChange);
   };
-  FMS_BTN(FMS_7,"AN/APQ-187 Radar")
-    buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_RDR)],true)] call hct_h60_fms_fnc_interaction_pageChange);
-  };
-  FMS_BTN(FMS_8,"HUD")
+  FMS_BTN(FMS_6,"NVG-HUD")
     buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_HUD)],true)] call hct_h60_fms_fnc_interaction_pageChange);
   };
   FMS_BTN(FMS_10,"Main Menu")
@@ -212,13 +209,6 @@ FMS_WPN_PAGE(wpn_HELLFIRE,FMS_PAGE_WPN_HELLFIRE,"[_this select 0, 'HELLFIRE'] ca
 FMS_WPN_PAGE(wpn_MINIL,FMS_PAGE_WPN_MINIL,"[_this select 0, 'MINI'] call hct_h60_weapons_fnc_toggleArm;");
 FMS_WPN_PAGE(wpn_MINIR,FMS_PAGE_WPN_MINIR,"[_this select 0, 'MINI'] call hct_h60_weapons_fnc_toggleArm;");
 #undef FMS_WPN_PAGE
-
-class radar {
-  condition=USERVAL_EQ(FMS_PAGE_INDEX,FMS_PAGE_RDR);
-  FMS_BTN(FMS_10,"Mission Systems")
-    buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_MSN)],true)] call hct_h60_fms_fnc_interaction_pageChange);
-  };
-};
 
 class FLIR {
   condition=USERVAL_EQ(FMS_PAGE_INDEX,FMS_PAGE_FLIR);

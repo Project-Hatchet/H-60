@@ -72,10 +72,6 @@ class Draw {
 		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_MSN);
 		#include "fms\mission_draw.hpp"
 	}; // MSN
-	class RDR {
-		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_RDR);
-		#include "fms\radar_draw.hpp"
-	}; // RDR
 	class FLIR {
 		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_FLIR);
 		#include "fms\flir_draw.hpp"

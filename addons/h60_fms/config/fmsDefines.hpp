@@ -93,7 +93,7 @@
 #define FMS_PAGE_MSN 14
 #define FMS_PAGE_FLIR 15
 #define FMS_PAGE_SKR 16
-#define FMS_PAGE_RDR 17
+// 17 was the radar page, removed: nothing on it worked
 // 18 was the MH-60M helmet display's own page; every variant uses FMS_PAGE_HUD now
 #define FMS_PAGE_HUD 19
 #define FMS_PAGE_PERFPLAN 20

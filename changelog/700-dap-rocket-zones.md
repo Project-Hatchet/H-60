@@ -11,3 +11,5 @@
 - Show SAFE or ARM beside the Master Arm key on the DAP's MFD weapon control page
 - Fix a gun that keeps firing for a few seconds when Master Arm is switched off while Fire Selected Weapon is held
 - Fix the weapon names overlapping on the FMS weapons page
+- Rearrange the FMS Mission Systems menu: NVG-HUD (was HUD) and CMWS (was ASE) on the left, EOS (was FLIR) and WEAPONS on the right
+- Remove the FMS radar page, which did nothing
