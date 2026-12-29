@@ -1,0 +1,8 @@
+- Add an FMS CMWS CONTROL page, opened from Mission Systems: chaff and flares left, the dispensers' SAFE / ARM, and AUTO / BYPASS
+- Flares now start SAFE: arm the dispensers on CMWS CONTROL before any seat can release them, and nothing releases on the ground
+- Add AUTO flares: armed and in AUTO, the CMWS releases three rounds from every flare bucket by itself at an incoming heat seeking missile; BYPASS leaves it to the crew
+- Add chaff, released by hand, one cartridge a press, with the new "Release Chaff" keybind by either pilot; it only works against radar guided missiles
+- Change the countermeasure loads: 60 flares and 30 chaff on the UH-60M and HH-60M, 60 flares and 60 chaff on the MH-60M and DAP, 120 flares and 60 chaff on the HH-60G/M
+- One press of the countermeasure key now releases one flare from every bucket: two on most aircraft, four on the HH-60G/M
+- Flares now leave downward and chaff upward, each from its own bucket
+- Add DISP ARMED, DISP GO BYPASS, CHAFF LOW and CHAFF OUT advisories

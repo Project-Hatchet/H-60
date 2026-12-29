@@ -49,11 +49,35 @@ if ([_vehicle] call _primeBoost) then {
 ADVISORY("BOOST PUMP 1 ON",((_this # 0) animationPhase "Switch_fuelboostpump1" == 0))
 ADVISORY("BOOST PUMP 2 ON",((_this # 0) animationPhase "Switch_fuelboostpump2" == 0))
 
-if ((_this # 0) magazineTurretAmmo ["60Rnd_CMFlareMagazine",[-1]] < 30 && (_this # 0) magazineTurretAmmo ["60Rnd_CMFlareMagazine",[-1]] > 0) then {
-    [_vehicle, "FLARE LOW", {((_this # 0) magazineTurretAmmo ["60Rnd_CMFlareMagazine",[-1]] < 30 && (_this # 0) magazineTurretAmmo ["60Rnd_CMFlareMagazine",[-1]] > 0)}, false, true] call hct_h60_cas_fnc_registerCautionAdvisory;
+// Flares and chaff, -1 with no dispenser for it. Written out for their commas, like the APU's
+private _flares = [_vehicle, "FLARE"] call hct_h60_weapons_fnc_getCmCount;
+if (_flares > 0 && _flares < 30) then {
+    [_vehicle, "FLARE LOW", {private _count = [_this # 0, "FLARE"] call hct_h60_weapons_fnc_getCmCount; _count > 0 && _count < 30}, false, true] call hct_h60_cas_fnc_registerCautionAdvisory;
 };
-if ((_this # 0) magazineTurretAmmo ["60Rnd_CMFlareMagazine",[-1]] == 0) then {
-    [_vehicle, "FLARE OUT", {((_this # 0) magazineTurretAmmo ["60Rnd_CMFlareMagazine",[-1]] == 0)}, false, true] call hct_h60_cas_fnc_registerCautionAdvisory;
+if (_flares == 0) then {
+    [_vehicle, "FLARE OUT", {([_this # 0, "FLARE"] call hct_h60_weapons_fnc_getCmCount) == 0}, false, true] call hct_h60_cas_fnc_registerCautionAdvisory;
+};
+private _chaff = [_vehicle, "CHAFF"] call hct_h60_weapons_fnc_getCmCount;
+if (_chaff > 0 && _chaff < 10) then {
+    [_vehicle, "CHAFF LOW", {private _count = [_this # 0, "CHAFF"] call hct_h60_weapons_fnc_getCmCount; _count > 0 && _count < 10}, false, true] call hct_h60_cas_fnc_registerCautionAdvisory;
+};
+if (_chaff == 0) then {
+    [_vehicle, "CHAFF OUT", {([_this # 0, "CHAFF"] call hct_h60_weapons_fnc_getCmCount) == 0}, false, true] call hct_h60_cas_fnc_registerCautionAdvisory;
+};
+
+// The dispensers' own arming, on the FMS CMWS CONTROL page
+if !(_vehicle getVariable ["hct_h60_weapons_cmws_isSafe", true]) then {
+    [_vehicle, "DISP ARMED", {!((_this # 0) getVariable ["hct_h60_weapons_cmws_isSafe", true])}, false, true] call hct_h60_cas_fnc_registerCautionAdvisory;
+};
+// AUTO cannot work with the CMWS failed: tells the crew to go to BYPASS and release by hand
+private _goBypass = {
+    params ["_vehicle"];
+    !(_vehicle getVariable ["hct_h60_weapons_cmws_isBypass", false])
+    && {(_vehicle getHitPointDamage "hitRWR") > 0.5}
+    && {getNumber (configOf _vehicle >> "incomingMissileDetectionSystem") > 0}
+};
+if ([_vehicle] call _goBypass) then {
+    [_vehicle, "DISP GO BYPASS", _goBypass, false, true] call hct_h60_cas_fnc_registerCautionAdvisory;
 };
 
 ADVISORY("LANDING LIGHT ON",(((_this # 0) animationSourcePhase "LandingLight_Show") > 0.5))

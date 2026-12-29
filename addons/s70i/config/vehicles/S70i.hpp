@@ -10,6 +10,8 @@ class hct_S70i: hct_H60_base {
     faction = "CIV_F";
     lockDetectionSystem = 0;
     incomingMissileDetectionSystem = 0;
+    weapons[]={"hct_wpn_flareLauncher"};
+    magazines[]={"60Rnd_CMFlareMagazine"};
     scope = 2;
     forceInGarage = 1;
     cargoAction[] = {};

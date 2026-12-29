@@ -262,8 +262,14 @@ class hct_H60_base: Heli_Transport_01_base_F {
     class TransportWeapons{};
     radarType = 4;
 
-    weapons[]={"CMFlareLauncher"};
-    magazines[]={"60Rnd_CMFlareMagazine"};
+    // The UH-60Ms': a flare bucket on each side and a chaff bucket on the left
+    weapons[]={"hct_wpn_flareLauncher", "hct_wpn_chaffLauncher"};
+    magazines[]={"60Rnd_CMFlareMagazine", "hct_30Rnd_chaff"};
+    // One point on every variant, however many buckets it has: Arma launches a cartridge from
+    // each point listed for every round used, and the Fired event only gives us one of them.
+    // h60_weapons fnc_cmFired moves each cartridge to its bucket.
+    memoryPointCM[] = {"flare_launcher2"};
+    memoryPointCMDir[] = {"flare_launcher2_dir"};
 
     class Damage
     {

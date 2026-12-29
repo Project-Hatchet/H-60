@@ -152,6 +152,7 @@ private _strings = switch ((getUserMFDValue _vehicle) # _fms) do {
     case FMS_PAGE_WPN_HELLFIRE: {[_vehicle, "HELLFIRE"] call hct_h60_weapons_fnc_getStoreLines};
     case FMS_PAGE_WPN_MINIL: {[_vehicle, "MINIL"] call hct_h60_weapons_fnc_getStoreLines};
     case FMS_PAGE_WPN_MINIR: {[_vehicle, "MINIR"] call hct_h60_weapons_fnc_getStoreLines};
+    case FMS_PAGE_CMWS: {[_vehicle] call hct_h60_weapons_fnc_getCmwsLines};
     case FMS_PAGE_EOS_POINT: {[_vehicle] call hct_h60_flir_fnc_getPointLines};
     default {
         ["", "", "", "",""]

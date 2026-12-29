@@ -4,6 +4,9 @@
         <Key ID="STR_hct_h60_weapons_AdjustPylonPosition">
             <English>Adjust Pylon Position</English>
         </Key>
+        <Key ID="STR_hct_h60_weapons_Chaff">
+            <English>Chaff</English>
+        </Key>
         <Key ID="STR_hct_h60_weapons_ChangeTheWeaponSelectedByThePilot">
             <English>Change the weapon selected by the pilot.</English>
         </Key>
@@ -63,6 +66,12 @@
         </Key>
         <Key ID="STR_hct_h60_weapons_PylonPosition">
             <English>Pylon Position: %1 m</English>
+        </Key>
+        <Key ID="STR_hct_h60_weapons_ReleaseChaff">
+            <English>Release Chaff</English>
+        </Key>
+        <Key ID="STR_hct_h60_weapons_ReleaseChaffInfo">
+            <English>Pilots only. Arm the dispensers first on the FMS CMWS CONTROL page. Flares use Arma's countermeasure key.</English>
         </Key>
         <Key ID="STR_hct_h60_weapons_ToggleBetweenSafeAndArm">
             <English>Toggle between Safe and Arm</English>

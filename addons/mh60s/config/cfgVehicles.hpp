@@ -36,7 +36,7 @@ class CfgVehicles {
     }; // Heli_Transport_01_base_F
     class hct_MH60S_Pylons_GAU21L: hct_H60_base {
         class pilotCamera: hct_templateFLIR {};
-        weapons[]={"CMFlareLauncher", "Laserdesignator_pilotcamera"};
+        weapons[]={"hct_wpn_flareLauncher", "Laserdesignator_pilotcamera"};
         magazines[]={"60Rnd_CMFlareMagazine", "Laserbatteries"};
         driverWeaponsInfoType = "Rsc_vtx_MELB_Turret_UnitInfo";
         memoryPointDriverOptics = "pilotcamera_flir_pos";
@@ -76,7 +76,7 @@ class CfgVehicles {
     }; // hct_MH60S_Pylons_GAU21L
     class hct_MH60S_GAU21L: hct_H60_base {
         class pilotCamera: hct_templateFLIR {};
-        weapons[]={"CMFlareLauncher", "Laserdesignator_pilotcamera"};
+        weapons[]={"hct_wpn_flareLauncher", "Laserdesignator_pilotcamera"};
         magazines[]={"60Rnd_CMFlareMagazine", "Laserbatteries"};
         driverWeaponsInfoType = "Rsc_vtx_MELB_Turret_UnitInfo";
         memoryPointDriverOptics = "pilotcamera_flir_pos";
@@ -111,7 +111,7 @@ class CfgVehicles {
     }; // hct_MH60S_GAU21L
     class hct_MH60S_Pylons: hct_H60_base {
         class pilotCamera: hct_templateFLIR {};
-        weapons[]={"CMFlareLauncher", "Laserdesignator_pilotcamera"};
+        weapons[]={"hct_wpn_flareLauncher", "Laserdesignator_pilotcamera"};
         magazines[]={"60Rnd_CMFlareMagazine", "Laserbatteries"};
         driverWeaponsInfoType = "Rsc_vtx_MELB_Turret_UnitInfo";
         memoryPointDriverOptics = "pilotcamera_flir_pos";
@@ -147,7 +147,7 @@ class CfgVehicles {
     }; // hct_MH60S_Pylons_GAU21L
     class hct_MH60S: hct_H60_base {
         class pilotCamera: hct_templateFLIR {};
-        weapons[]={"CMFlareLauncher", "Laserdesignator_pilotcamera"};
+        weapons[]={"hct_wpn_flareLauncher", "Laserdesignator_pilotcamera"};
         magazines[]={"60Rnd_CMFlareMagazine", "Laserbatteries"};
         driverWeaponsInfoType = "Rsc_vtx_MELB_Turret_UnitInfo";
         memoryPointDriverOptics = "pilotcamera_flir_pos";

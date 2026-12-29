@@ -19,7 +19,7 @@ params ["_vehicle"];
 
 private _currentWeapon = currentWeapon _vehicle;
 
-private _weapons = weapons _vehicle - ["CMFlareLauncher", "Laserdesignator_pilotCamera"];
+private _weapons = weapons _vehicle - ["CMFlareLauncher", "hct_wpn_flareLauncher", "hct_wpn_chaffLauncher", "Laserdesignator_pilotCamera"];
 if (_weapons isEqualTo []) exitWith {};
 private _currentWeaponIndex = _weapons find _currentWeapon;
 private _nextWeaponIndex = _currentWeaponIndex + 1;
