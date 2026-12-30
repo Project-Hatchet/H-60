@@ -58,6 +58,11 @@ class CfgUserActions
     onActivate = "[1] call hct_h60_weapons_fnc_keyIRLaser;";		// _this is always true.
     onDeactivate = "[0] call hct_h60_weapons_fnc_keyIRLaser;";		// _this is always false.
   };
+  class hct_weapons_releaseChaff : hct_weapons_fireLaser {
+    displayName = "$STR_hct_h60_weapons_ReleaseChaff";
+    tooltip = "$STR_hct_h60_weapons_ReleaseChaffInfo";
+    onActivate = "call hct_h60_weapons_fnc_keyChaff;";		// _this is always true.
+  };
 };
 class CfgDefaultKeysPresets {};
 class UserActionGroups
@@ -74,6 +79,7 @@ class UserActionGroups
       "hct_weapons_fireLaser",
       "hct_weapons_fireLaserHold",
       "hct_weapons_fireMissile",
+      "hct_weapons_releaseChaff",
       "hct_weapons_irLaser",
       "hct_weapons_irLaserHold"
     }; // List of all actions inside this category.

@@ -87,6 +87,15 @@ switch (_button) do {
 	case "SEL_MSL": {
 		[_vehicle, ["hct_hellfire_launcher", "hct_hellfire_launcher_N"]] call _cycleWeapon;
 	};
+	case "CMWS_ARM": {
+		_vehicle setVariable ["hct_h60_weapons_cmws_isSafe", !(_vehicle getVariable ["hct_h60_weapons_cmws_isSafe", true]), true];
+		[_vehicle] call hct_h60_fms_fnc_perSecond;
+	};
+	case "CMWS_MODE": {
+		if (getNumber (configOf _vehicle >> "incomingMissileDetectionSystem") == 0) exitWith {}; // NOT INST
+		_vehicle setVariable ["hct_h60_weapons_cmws_isBypass", !(_vehicle getVariable ["hct_h60_weapons_cmws_isBypass", false]), true];
+		[_vehicle] call hct_h60_fms_fnc_perSecond;
+	};
 	case "RIB": {_this call _stationAssign};
 	case "ROB": {_this call _stationAssign};
 	case "LIB": {_this call _stationAssign};

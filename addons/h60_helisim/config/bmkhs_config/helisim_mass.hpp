@@ -308,7 +308,7 @@
     };
 
     //Internal rounds - counted per round left, all magazines matching each entry.
-    numMagazines = 4;
+    numMagazines = 5;
     class Magazines {
         class Mag01 {  //door M134 belts, both doors
             match        = "2000rnd_65x39";
@@ -329,6 +329,11 @@
             match        = "cmflaremagazine";
             arm[]        = { 0.000, -2.500, -0.400};
             massPerRound = 0.25;
+        };
+        class Mag05 {  //chaff, estimate
+            match        = "rnd_chaff";
+            arm[]        = { 0.000, -2.500, -0.400};
+            massPerRound = 0.15;
         };
     };
 

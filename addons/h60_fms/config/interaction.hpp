@@ -148,11 +148,27 @@ class MSN {
   FMS_BTN(FMS_2,"Weapons Systems")
     buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_WPN)],true)] call hct_h60_fms_fnc_interaction_pageChange);
   };
+  FMS_BTN(FMS_7,"CMWS")
+    buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_CMWS)],true)] call hct_h60_fms_fnc_interaction_pageChange);
+  };
   FMS_BTN(FMS_6,"NVG-HUD")
     buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_HUD)],true)] call hct_h60_fms_fnc_interaction_pageChange);
   };
   FMS_BTN(FMS_10,"Main Menu")
     buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_MENU)],true)] call hct_h60_fms_fnc_interaction_pageChange);
+  };
+};
+
+class cmws {
+  condition=USERVAL_EQ(FMS_PAGE_INDEX,FMS_PAGE_CMWS);
+  FMS_BTN(FMS_7,"Dispenser Safe/Arm")
+    buttonUp = "[_this select 0, 'CMWS_ARM'] call hct_h60_weapons_fnc_interaction;";
+  };
+  FMS_BTN(FMS_2,"Auto/Bypass")
+    buttonUp = "[_this select 0, 'CMWS_MODE'] call hct_h60_weapons_fnc_interaction;";
+  };
+  FMS_BTN(FMS_5,"Return")
+    buttonUp= QUOTE([ARR_3((_this select 0),[ARR_2(FMS_PAGE_INDEX,FMS_PAGE_MSN)],true)] call hct_h60_fms_fnc_interaction_pageChange);
   };
 };
 

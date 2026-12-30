@@ -72,6 +72,10 @@ class Draw {
 		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_MSN);
 		#include "fms\mission_draw.hpp"
 	}; // MSN
+	class CMWS {
+		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_CMWS);
+		#include "fms\cmws_draw.hpp"
+	}; // CMWS
 	class FLIR {
 		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_FLIR);
 		#include "fms\flir_draw.hpp"
