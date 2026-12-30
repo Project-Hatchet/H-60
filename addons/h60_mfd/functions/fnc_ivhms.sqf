@@ -58,6 +58,13 @@ _vehicle setUserMFDText [USERMFDT_IVHMS_CBALABEL, "CBA"];
 // 16 CBA Vers
 _vehicle setUserMFDText [USERMFDT_IVHMS_CBAVER, getText (configFile >> "CfgPatches" >> "CBA_main" >> "versionStr")];
 
+// H-60 CONFIG, two lines. The machine flying the aircraft is asked as well when it is not this one
+_vehicle setVariable ["hct_h60_mfd_ownerConfig", nil];
+[_vehicle] call FUNC(ivhmsConfig);
+if (!local _vehicle) then {
+    ["hct_h60_helisim_configAsk", [_vehicle, clientOwner], _vehicle] call CBA_fnc_targetEvent;
+};
+
 // MODS
 private _mods = getLoadedModsInfo apply {((_x # 1) regexReplace ["\W",""]) select [0,15]} joinString "|";
 // 17 MODS1

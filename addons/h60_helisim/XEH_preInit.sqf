@@ -3,6 +3,38 @@ hct_h60_helisim_baseClass = getText (configFile >> "CfgPatches" >> "hct_h60_heli
 //FMC input from a machine that doesn't own the aircraft. Control moves are Core's: bmkhs_fnc_controlCrewSet
 ["hct_h60_helisim_fmcInput", {_this call hct_h60_helisim_fnc_fmcInput}] call CBA_fnc_addEventHandler;
 
+//The config check of the IVHMS page (fn_configCheck, fn_configRun)
+hct_h60_helisim_configResults = createHashMap;
+hct_h60_helisim_configEditsOf = createHashMap;
+hct_h60_helisim_configQueue = [];
+hct_h60_helisim_configScript = scriptNull;
+//Lists that others may add to without changing what is ours
+hct_h60_helisim_configHarmless = ["useractions", "attributes", "eventhandlers", "acreracks", "acreintercoms", "ace_actions", "ace_selfactions"];
+//What someone else's aircraft, built on ours, may have of its own: its looks, name, side, default fit and cargo
+hct_h60_helisim_configLooks = hct_h60_helisim_configHarmless + [
+    "hiddenselectionstextures", "hiddenselectionsmaterials", "texturelist", "texturesources", "animationlist", "animationsources", "damage",
+    "displayname", "displaynameshort", "descriptionshort", "author", "authors", "dlc", "picture", "icon", "editorpreview",
+    "editorcategory", "editorsubcategory", "category", "vehicleclass", "scope", "scopecurator", "scopearsenal", "forceingarage", "_generalmacro",
+    "side", "faction", "crew", "typicalcargo", "transportitems", "transportmagazines", "transportweapons", "transportbackpacks"
+];
+//The aircraft flies on its owner's machine, so that one is asked too, and answers when it has it
+["hct_h60_helisim_configAsk", {
+    [
+        {([_this # 0] call hct_h60_helisim_fnc_configStatus) isNotEqualTo []},
+        {
+            params ["_heli", "_client"];
+            ["hct_h60_helisim_configAnswer", [_heli, [_heli] call hct_h60_helisim_fnc_configStatus], _client] call CBA_fnc_ownerEvent;
+        },
+        _this,
+        120
+    ] call CBA_fnc_waitUntilAndExecute;
+}] call CBA_fnc_addEventHandler;
+["hct_h60_helisim_configAnswer", {
+    params ["_heli", "_result"];
+    _heli setVariable ["hct_h60_mfd_ownerConfig", _result];
+    [_heli] call hct_h60_mfd_fnc_ivhmsConfig;
+}] call CBA_fnc_addEventHandler;
+
 //FD panel knobs - {animation source, target units per phase, range, Core's value action, step}
 hct_h60_helisim_fdKnobs = createHashMapFromArray [
     ["ralt", ["FD_1_ROT", 100,  1000,  "bmkhs_fdRaltTarget", 10]],

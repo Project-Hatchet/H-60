@@ -25,6 +25,14 @@ class CfgFunctions
             class updateLimits    {R;};
             class updateBackupPump {R;};
             class erfsEmpty       {R;};
+            class configDiff      {R;};
+            class configCheck     {R;};
+            class configStatus    {R;};
+            class configRun       {R;};
+            class configEdits     {R;};
+            class configOthers    {R;};
+            class configOnlyAdded {R;};
+            class configArea      {R;};
         };
     };
 };

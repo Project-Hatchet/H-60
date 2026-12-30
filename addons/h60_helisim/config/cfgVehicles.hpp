@@ -1,5 +1,7 @@
 #include "\bmkhs_helisim\fmOverride.hpp"
 
+#include "shippedConfig.hpp"
+
 class CfgVehicles {
     class Heli_Transport_01_base_F;
     class hct_H60_base: Heli_Transport_01_base_F {

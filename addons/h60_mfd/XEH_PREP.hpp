@@ -10,6 +10,7 @@ PREP(switchPage);
 PREP(tac_cursorToWorld);
 PREP(setUserText);
 PREP(ivhms);
+PREP(ivhmsConfig);
 PREP(setPylonValue);
 PREP(slewTAC);
 PREP(renderBFTUnits);
