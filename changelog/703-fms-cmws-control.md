@@ -4,5 +4,6 @@
 - Add chaff, released by hand, one cartridge a press, with the new "Release Chaff" keybind by either pilot; it only works against radar guided missiles
 - Change the countermeasure loads: 60 flares and 30 chaff on the UH-60M and HH-60M, 60 flares and 60 chaff on the MH-60M and DAP, 120 flares and 60 chaff on the HH-60G/M
 - One press of the countermeasure key now releases one flare from every bucket: two on most aircraft, four on the HH-60G/M
+- Flares and chaff have the launch sound of the AH-64D, courtesy of its team
 - Flares now leave downward and chaff upward, each from its own bucket
 - Add DISP ARMED, DISP GO BYPASS, CHAFF LOW and CHAFF OUT advisories

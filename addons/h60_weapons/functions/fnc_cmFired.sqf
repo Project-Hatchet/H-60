@@ -84,5 +84,6 @@ if (_position isNotEqualTo [0, 0, 0]) then {
 };
 
 if (hasInterface && {_weapon != "CMFlareLauncher"}) then { // Arma's own launcher has its sound
-	playSound3D ["A3\Sounds_F\weapons\HMG\HMG_grenade.wss", _vehicle, false, _vehicle modelToWorldVisualWorld _position, 1, 1, 300, 0, true];
+	// The AH-64D's sound (fza_ah64_ase), for flares and chaff alike as on theirs. Used with the AH-64D team's permission
+	playSound3D ["z\vtx\addons\uh60_weapons\audio\countermeasures\flare_launch.ogg", _vehicle, false, _vehicle modelToWorldVisualWorld _position, 1, 1, 300, 0, true];
 };
