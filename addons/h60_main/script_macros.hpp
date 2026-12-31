@@ -262,7 +262,7 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 // and its LASER CONTROL page. SAFE and ARM have a text each because their colours differ
 #define USERMFDT_LSRSAFE 89 // the laser's own master arm: SAFE, or empty
 #define USERMFDT_LSRARM 90 // ARM, or empty
-#define USERMFDT_LSRON 91 // LRF/D, ON / OFF
+#define USERMFDT_LSRON 91 // LRF/D: ON while the laser is firing, else OFF
 #define USERMFDT_LSRRANGE 92 // last range lased, km
 // and the LASER CODES page: each designator's line, in use (green) or not (white), else empty
 #define USERMFDT_DSG1ON 93

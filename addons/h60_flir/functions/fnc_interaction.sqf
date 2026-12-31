@@ -95,7 +95,8 @@ switch (_button) do {
 		_vehicle setVariable ["hct_h60_weapons_laser_isSafe", !(_vehicle getVariable ["hct_h60_weapons_laser_isSafe", true]), true];
 	};
 	case "LASER_ON": {
-		_vehicle setVariable ["hct_h60_weapons_laser_isOn", !(_vehicle getVariable ["hct_h60_weapons_laser_isOn", true]), true];
+		// fires or stops the laser like its keybind, so MASTER ARM has to be on
+		[] call hct_h60_weapons_fnc_keyLaserDesignator;
 	};
 	// The FMS's EOS CONTROL and SCAN CONTROL pages
 	case "EOS_POWER": {
@@ -120,8 +121,8 @@ switch (_button) do {
 	};
 };
 
-// made safe or switched off while lasing
-if (_button in ["LASER_ARM", "LASER_ON"] && {isLaserOn _vehicle} && {!([_vehicle, "Laserdesignator_pilotCamera"] call hct_h60_weapons_fnc_canFire)}) then {
+// made safe while lasing
+if (_button == "LASER_ARM" && {isLaserOn _vehicle} && {!([_vehicle, "Laserdesignator_pilotCamera"] call hct_h60_weapons_fnc_canFire)}) then {
 	[_vehicle] call hct_h60_flir_fnc_toggleLaser;
 };
 

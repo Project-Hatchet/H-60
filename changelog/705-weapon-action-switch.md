@@ -6,6 +6,7 @@
 - Fire Selected Weapon no longer stops by itself after 10 seconds: it fires until released, and stops if the pilot leaves the seat or selects another weapon
 - The pilots' weapons no longer fire on the ground, unless the new WOW OVERRIDE key on the FMS WEAPONS page is ON; flares and chaff stay held on the ground either way, and the laser and door guns are not affected
 - Add SINGLE and RIPPLE keys to the FMS ROCKETS page for the unguided rockets' fire mode
+- The LRF/D key on the FMS LASER CONTROL page now fires and stops the laser while its Master Arm is on, and reads ON only while the laser is firing
 - Remove the leftover countermeasure readout from the FMS WEAPONS page
 - Remove the Next Weapon keybind: use the WAS or the game's Weapon Group keys
 - Rename the Release Chaff keybind to Dispense Chaff, and list the H-60 Weapons keybinds alphabetically
