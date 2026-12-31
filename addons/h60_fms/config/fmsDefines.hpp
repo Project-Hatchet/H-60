@@ -76,6 +76,8 @@
 
 #define COND_ISNUMBER_EXPR(INDEX,VALUE) (user##INDEX>(VALUE-1))*(user##INDEX<(VALUE+1))
 #define COND_ISNUMBER(INDEX,VALUE) QUOTE(COND_ISNUMBER_EXPR(INDEX,VALUE))
+#define COND_ISNOT_EXPR(INDEX,VALUE) (user##INDEX<VALUE)+(user##INDEX>VALUE)
+#define COND_ISNOT(INDEX,VALUE) QUOTE(COND_ISNOT_EXPR(INDEX,VALUE))
 #define FMS_PAGE_MENU 0
 #define FMS_LISTS_MENU 1
 #define FMS_LISTS_STARTUP_1 2
@@ -93,7 +95,7 @@
 #define FMS_PAGE_MSN 14
 #define FMS_PAGE_FLIR 15
 #define FMS_PAGE_SKR 16
-#define FMS_PAGE_RDR 17
+// 17 was the radar page, removed: nothing on it worked
 // 18 was the MH-60M helmet display's own page; every variant uses FMS_PAGE_HUD now
 #define FMS_PAGE_HUD 19
 #define FMS_PAGE_PERFPLAN 20
@@ -101,6 +103,17 @@
 #define FMS_PAGE_COMM_ACRE 22
 #define FMS_PAGE_COMM_INFO_ACRE 23
 #define FMS_PAGE_COMM_PRESETS_ACRE 24
+// The page behind each weapon on FMS_PAGE_WPN
+#define FMS_PAGE_WPN_ROCKETS 25
+#define FMS_PAGE_WPN_GUN 26
+#define FMS_PAGE_WPN_HELLFIRE 27
+#define FMS_PAGE_WPN_MINIL 28
+#define FMS_PAGE_WPN_MINIR 29
+// The pages behind FMS_PAGE_FLIR (EOS CONTROL)
+#define FMS_PAGE_EOS_SCAN 30
+#define FMS_PAGE_EOS_LASER 31
+#define FMS_PAGE_EOS_CODES 32
+#define FMS_PAGE_EOS_POINT 33
 
 #define FMS_L_PAGE_INDEX USERMFDV_FMS1PAGE
 #define FMS_R_PAGE_INDEX USERMFDV_FMS2PAGE

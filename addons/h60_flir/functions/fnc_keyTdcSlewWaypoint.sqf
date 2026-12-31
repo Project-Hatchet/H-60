@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: Perk
- * Slew FLIR to the current group waypoint same as the FLIR page's
+ * Slew FLIR to the active point (map mark, or else the waypoint) same as the FLIR page's
  * "Slew To Waypoint" button.
  *
  * Arguments:
@@ -16,14 +16,6 @@
 
 IS_EITHER_PILOT;
 
-if (!hct_h60_flir_controllable) exitWith {};
-if (call hct_h60_flir_otherPilotHasControl) exitWith {};
-
-private _currentWaypointIndex = currentWaypoint group player;
-private _waypoints = waypoints group player;
-
-if (_currentWaypointIndex >= count _waypoints) exitWith {}; // no valid waypoint
-
-private _target = AGLToASL waypointPosition [group player, _currentWaypointIndex];
-hct_vehicle setPilotCameraTarget _target;
-[[], _target] call hct_h60_flir_fnc_syncPilotCamera;
+// the point the nav displays show: the map mark if there is one, or else the waypoint
+private _source = ["FPLN", "TGT"] select ((["TGT"] call hct_h60_fms_fnc_getNavPoint) isNotEqualTo []);
+[hct_vehicle, _source] call hct_h60_flir_fnc_slewToPoint;

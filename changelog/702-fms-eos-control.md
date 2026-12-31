@@ -1,0 +1,13 @@
+- Add an EOS CONTROL page to the FMS, opened from Mission Systems on aircraft with a FLIR
+- Add an EOS on / standby key: the FLIR can now be stowed again after it has been deployed
+- Add an FMS SCAN CONTROL page behind EOS CONTROL, with an EOS scan that sweeps side to side from wherever the FLIR is looking, 15 or 30 degrees to each side, at a low or high rate; slewing or locking the FLIR ends it
+- Fix only one MFD changing to the FLIR picture when the FLIR finishes deploying with its page open on several
+- Add an FMS LASER CONTROL page behind EOS CONTROL: the laser's own Master Arm, LRF/D on / off and the last range lased
+- The laser now has its own Master Arm, which starts SAFE and holds every way of firing it for both pilots; the weapons Master Arm no longer affects the laser
+- Add an FMS LASER CODES page behind LASER CONTROL: two designator codes to switch between and the laser spot tracker code, each set to code A, B, C or D
+- Fix a changed designator or spot tracker code applying only for the pilot who changed it, and going back to code A when a pilot got in
+- Add an FMS EOS POINT CONTROL page behind EOS CONTROL: the grid, bearing, distance and elevation of the point the FLIR is looking at
+- Point the FLIR from EOS POINT CONTROL: FPLN holds it on the active waypoint, ACTIVE TGT on your map mark (Shift + left click), and MAN is a pilot steering it
+- Remove the FLIR slew keys from the FMS navigation and stored location pages; EOS POINT CONTROL replaces them
+- Fix the MFD's Slew To Waypoint key and keybind ignoring the map mark, and slewing to the corner of the map with no waypoint
+- Fix the FMS navigation page's grid and SEND key ignoring the map mark

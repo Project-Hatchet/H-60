@@ -15,3 +15,11 @@ class Extended_PostInit_EventHandlers {
         init = QUOTE(call COMPILE_FILE(XEH_postInit));
     };
 };
+
+class Extended_FiredBIS_EventHandlers {
+    class hct_H60_base {
+        class ADDON {
+            firedBIS = QUOTE(call hct_h60_weapons_fnc_cmFired);
+        };
+    };
+};

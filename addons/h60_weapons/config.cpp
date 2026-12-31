@@ -5,7 +5,7 @@ class CfgPatches {
     class ADDON {
         name = COMPONENT_NAME;
         units[] = {"hct_pylon"};
-        weapons[] = {};
+        weapons[] = {"hct_wpn_flareLauncher", "hct_wpn_chaffLauncher", "hct_wpn_was"};
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
           "hct_UH60",
@@ -25,6 +25,7 @@ class CfgPatches {
 
 #include "CfgEventHandlers.hpp"
 
+#include "config\countermeasures.hpp"
 #include "config\mfdDefines.hpp"
 // Sound base classes the weapon addons (cannon, Hellfire, rockets) build their sound sets on.
 #include "config\sounds\cfgDistanceFilters.hpp"

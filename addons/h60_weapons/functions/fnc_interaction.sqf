@@ -41,25 +41,26 @@ private _cycleLaserCodes = {
 
 private _stationAssign = {
 	params ["_vehicle", "_pylon", "_targetOwner"];
-	private _pylon = switch (_pylon) do {
-		case "LIB": {1};
-		case "RIB": {2};
-		case "LOB": {3};
-		case "ROB": {4};
-		default {-1};
+	// A station's slots: the store (or rocket zone A), then rocket zones B and E
+	private _slots = switch (_pylon) do {
+		case "LIB": {[1, 3, 5]};
+		case "RIB": {[2, 4, 6]};
+		default {[]}; // no H-60 has outboard stations
 	};
-	if (_pylon == -1) exitWith {};
 	private _turret = [[0], [-1]] select (_targetOwner == "pilot");
-  private _pylonInfo = (getAllPylonsInfo _vehicle) param [_pylon - 1, []];
-  if (_pylonInfo isEqualTo []) exitWith {}; // this airframe has no such station
-  _pylonInfo params ["", "", "_currentTurret", "_magazine", "_ammo"];
   if (_turret isEqualTo [-1]) then {_turret = []};
-  [_vehicle, _turret, _magazine, _ammo, _pylon] call hct_h60_weapons_fnc_assignPylon;
+  private _pylonsInfo = getAllPylonsInfo _vehicle;
+  {
+    (_pylonsInfo param [_x - 1, []]) params ["", "", "", ["_magazine", ""], "_ammo"];
+    if (_magazine != "") then {
+      [_vehicle, _turret, _magazine, _ammo, _x] call hct_h60_weapons_fnc_assignPylon;
+    };
+  } forEach _slots;
 };
 
 switch (_button) do {
 	case "LASER": {
-		[_vehicle, "Laserdesignator_pilotCamera", "Laserdesignator_pilotCamera"] call hct_h60_weapons_fnc_fireAndResetWeapon;
+		[] call hct_h60_weapons_fnc_keyLaserDesignator;
 	};
 	case "PRI_CHAN": {
 		[_vehicle, USERMFDV_PRI_CH, USERMFDV_ALT_CH] call _cycleLaserCodes;
@@ -85,6 +86,24 @@ switch (_button) do {
 	};
 	case "SEL_MSL": {
 		[_vehicle, ["hct_hellfire_launcher", "hct_hellfire_launcher_N"]] call _cycleWeapon;
+	};
+	case "WOW_OVRD": {
+		_vehicle setVariable ["hct_h60_weapons_wowOverride", !(_vehicle getVariable ["hct_h60_weapons_wowOverride", false]), true];
+		[_vehicle] call hct_h60_weapons_fnc_updateArmStatus;
+	};
+	case "RKT_MODE": {
+		[QGVAR(rocketMode), [_vehicle, _var], _vehicle] call CBA_fnc_targetEvent;
+		// Shown at once; the aircraft's owner confirms it
+		_vehicle setUserMFDValue [USERMFDV_WPN_RKTMODE, parseNumber (_var == "Burst")];
+	};
+	case "CMWS_ARM": {
+		_vehicle setVariable ["hct_h60_weapons_cmws_isSafe", !(_vehicle getVariable ["hct_h60_weapons_cmws_isSafe", true]), true];
+		[_vehicle] call hct_h60_fms_fnc_perSecond;
+	};
+	case "CMWS_MODE": {
+		if (getNumber (configOf _vehicle >> "incomingMissileDetectionSystem") == 0) exitWith {}; // NOT INST
+		_vehicle setVariable ["hct_h60_weapons_cmws_isBypass", !(_vehicle getVariable ["hct_h60_weapons_cmws_isBypass", false]), true];
+		[_vehicle] call hct_h60_fms_fnc_perSecond;
 	};
 	case "RIB": {_this call _stationAssign};
 	case "ROB": {_this call _stationAssign};

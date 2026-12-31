@@ -58,7 +58,8 @@ class Draw {
 	class wpn {
 		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_WPN);
 		#include "fms\wpn_draw.hpp"
-	}; // checklists_startup_2
+	}; // wpn
+	#include "fms\wpn_store_draw.hpp"
 	class nav_locations_list {
 		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_NAV_LOCATIONS_LIST);
 		#include "fms\nav_locations_list.hpp"
@@ -67,22 +68,34 @@ class Draw {
 		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_NAV_LOCATIONS_SEL);
 		#include "fms\nav_locations_sel.hpp"
 	}; // nav_locations_sel
-	class nav_wpn {
-		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_WPN);
-		#include "fms\wpn_draw.hpp"
-	}; // nav_wpn
 	class MSN {
 		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_MSN);
 		#include "fms\mission_draw.hpp"
 	}; // MSN
-	class RDR {
-		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_RDR);
-		#include "fms\radar_draw.hpp"
-	}; // RDR
+	class CMWS {
+		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_CMWS);
+		#include "fms\cmws_draw.hpp"
+	}; // CMWS
 	class FLIR {
 		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_FLIR);
 		#include "fms\flir_draw.hpp"
 	}; // FLIR
+	class EOS_SCAN {
+		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_EOS_SCAN);
+		#include "fms\scan_draw.hpp"
+	}; // EOS_SCAN
+	class EOS_LASER {
+		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_EOS_LASER);
+		#include "fms\laser_draw.hpp"
+	}; // EOS_LASER
+	class EOS_CODES {
+		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_EOS_CODES);
+		#include "fms\codes_draw.hpp"
+	}; // EOS_CODES
+	class EOS_POINT {
+		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_EOS_POINT);
+		#include "fms\point_draw.hpp"
+	}; // EOS_POINT
 	class HUD {
 		condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_HUD);
 		#include "fms\hud_draw.hpp"

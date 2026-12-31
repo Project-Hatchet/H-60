@@ -118,6 +118,8 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 #define USERMFDV_TAC_MOVE 57
 // FLIR deployed, 1 / 0 - draws the FLIR line of sight on the HMD
 #define USERMFDV_HMD_FLIRCUE 62
+// What points the EOS, 0 none (stowed) / 1 MAN / 2 FPLN / 3 ACTIVE TGT - FMS EOS POINT CONTROL page
+#define USERMFDV_EOSPOINT 63
 // 8)   //HMD Color R
 #define USERMFDV_HMD_R 58
 // 9)   //HMD Color G
@@ -126,7 +128,7 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 #define USERMFDV_HMD_B 60
 // 11)  //HMD Brighhtness
 #define USERMFDV_HMD_A 61
-// Free: 62, 63, 65, 74-81, 83-85, 88, 89 (the fixed caution lines the boxes replaced)
+// Free: 65, 84, 85, 88, 89 (the fixed caution lines the boxes replaced)
 #define USERMFDV_STNHANGL 64 // Left station hang, 1 / 0 - the red cross on the FLIR weapons page
 // The EICAS caution / advisory boxes (h60_mfd pages\cautions\boxes_*.hpp, written by
 // h60_cas fnc_drawBoxes). One value for each caution box: how many of its lines, from the
@@ -139,6 +141,18 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 #define USERMFDV_BOXLR 71 // lower right, the overflow box
 #define USERMFDV_BOXLLPAGING 72 // lower left (advisories) has more than one page: paging arrows, 1 / 0
 #define USERMFDV_BOXLRPAGING 73 // lower right: the same
+// Weapon status, 0 NOT INST / 1 SAFE / 2 ARM - FMS weapons pages, MFD weapon control page
+// (written by h60_weapons fnc_updateArmStatus)
+#define USERMFDV_WPN_ROCKETS 74
+#define USERMFDV_WPN_GUN 75
+#define USERMFDV_WPN_HELLFIRE 76
+#define USERMFDV_WPN_MINIL 77
+#define USERMFDV_WPN_MINIR 78
+#define USERMFDV_WPN_MASTER 79
+// The pilot's selected weapon: 0 none of these, 1 rockets, 2 gun, 3 Hellfire, 4 miniguns
+#define USERMFDV_WPN_SELECTED 80
+#define USERMFDV_WPN_WOWOVRD 81 // Weapons' weight on wheels override, 1 ON / 0 OFF - FMS weapons page
+#define USERMFDV_WPN_RKTMODE 83 // Rocket fire mode, 0 Single / 1 Ripple - FMS ROCKETS page
 #define USERMFDV_STNHANGR 82 // Right station hang, 1 / 0 - the red cross on the FLIR weapons page
 #define USERMFDV_CMWSFAIL 86 // CMWS failed, 1 / 0 - the ASE symbols on the TAC and FLIR pages
 #define USERMFDV_FLIRFAIL 87 // FLIR failed, 1 / 0 - read by the FLIR pages
@@ -169,7 +183,7 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 // Several boxes are used by more than one page. That is safe only because those pages are
 // never drawn at the same time on one screen, and fnc_switchPage blanks boxes 1-19 and 31-40 when the
 // IVHMS page is left. A share is written as a second name that points at the first.
-// Free: 0, 12, 25-29, 43, 44, and everything from 84 up.
+// Free: 0, 12, 26-29, 43, 44, and everything from 101 up.
 #define USERMFDT_WPNAME 7 // Selected waypoint name - FMS, ND, PFD, HMD
 #define USERMFDT_WPTOF 8 // Selected waypoint time of flight - FMS, ND, PFD, HMD
 #define USERMFDT_WIND 9 // Wind speed, kt - ND, PFD (written by h60_helisim fn_updateCockpit)
@@ -186,6 +200,7 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 #define USERMFDT_FMS3 22
 #define USERMFDT_FMS4 23
 #define USERMFDT_FMS5 24
+#define USERMFDT_FMS6 25 // FMS weapon pages, sixth line
 #define USERMFDT_JVMFHEAD 30 // JVMF sender / recipient, or title
 #define USERMFDT_JVMF1 31 // JVMF message lines 1-10
 #define USERMFDT_JVMF2 32
@@ -239,6 +254,26 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 #define USERMFDT_BOXLR6 81
 #define USERMFDT_BOXLLPAGE 82 // "PAGE n OF N" under the lower left box
 #define USERMFDT_BOXLRPAGE 83 // "PAGE n OF N" under the lower right box
+// The FMS's EOS CONTROL and SCAN CONTROL pages (written by h60_flir fnc_updateEosText)
+#define USERMFDT_EOSMENU 84 // the Mission Systems menu's EOS line, with an arrow when one is fitted
+#define USERMFDT_EOSSTATE 85 // ON / WARMUP / STANDBY
+#define USERMFDT_EOSRATE 86 // scan rate, LOW / HIGH
+#define USERMFDT_EOSWIDTH 87 // scan width, degrees to each side
+#define USERMFDT_EOSSCAN 88 // scan mode, ON / OFF
+// and its LASER CONTROL page. SAFE and ARM have a text each because their colours differ
+#define USERMFDT_LSRSAFE 89 // the laser's own master arm: SAFE, or empty
+#define USERMFDT_LSRARM 90 // ARM, or empty
+#define USERMFDT_LSRON 91 // LRF/D: ON while the laser is firing, else OFF
+#define USERMFDT_LSRRANGE 92 // last range lased, km
+// and the LASER CODES page: each designator's line, in use (green) or not (white), else empty
+#define USERMFDT_DSG1ON 93
+#define USERMFDT_DSG1OFF 94
+#define USERMFDT_DSG2ON 95
+#define USERMFDT_DSG2OFF 96
+#define USERMFDT_LSTCODE 97 // the spot tracker's code
+#define USERMFDT_PTFPLN 98 // EOS POINT CONTROL page: the FPLN, MAN and ACTIVE TGT lines
+#define USERMFDT_PTMAN 99
+#define USERMFDT_PTTGT 100
 // The IVHMS page (fnc_ivhms): 1-6 are its own, the rest it borrows while it is up
 #define USERMFDT_IVHMS_FRAMEWORK 1
 #define USERMFDT_IVHMS_AIRCRAFT 2

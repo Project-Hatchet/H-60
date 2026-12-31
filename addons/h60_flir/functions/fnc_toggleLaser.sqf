@@ -19,6 +19,9 @@ if (isNull _pilot) exitWith {
   false
 };
 
+// switching off always goes through
+if (!isLaserOn _vehicle && {!([_vehicle, "Laserdesignator_pilotCamera"] call hct_h60_weapons_fnc_canFire)}) exitWith {false};
+
 private _turretPath = [-1];
 private _magazine = "Laserbatteries";
 

@@ -45,6 +45,10 @@ switch (true) do {
       };
       if (_vehicle getVariable ["hct_h60_flir_stowed", true]) then {
         _vehicle setUserMFDValue [_mfdIndex, FLIR_MODE_STOWED];
+        // Stowed from the FMS while the video was up: take it off the screen and stop the feed
+        _vehicle setObjectTexture [MFD_OVERLAY(_mfdIndex), ""];
+        _vehicle setObjectMaterial [MFD_OVERLAY(_mfdIndex), ""];
+        if (!hct_h60_flir_isInScriptedCamera) then {[_vehicle] call hct_h60_flir_fnc_pipStop};
       } else {
         // Never gets to here currently
         _vehicle setObjectTexture [MFD_OVERLAY(_mfdIndex), ["texture"] call hct_h60_mfd_fnc_flirVideo]; // the feed at this client's aspect

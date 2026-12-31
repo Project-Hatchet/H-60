@@ -53,6 +53,10 @@ if (_otherHasControl) then {
   _hasSlewInput = false;
 };
 
+// While the EOS scans only deliberate input takes it over, not a mouselook twitch
+private _isScanning = (_vehicle getVariable ["hct_h60_flir_scan", []]) isNotEqualTo [];
+if (_isScanning && {!_hasSlewInput}) then {hct_h60_flir_isSlewing = false};
+
 // Tracking state machine (per design spec):
 //   FREE    - camera moves freely
 //   GEOLOCK - holds a ground point; slew input DRAGS the point, which stays
@@ -114,6 +118,7 @@ if (!_hasSlewInput) then {
 
 if (
   _otherHasControl
+  && {!_isScanning}
   && {_inNativeGunnerView}
   && {isNull _trackedObj}
   && {!(hct_h60_flir_pilotCameraTarget param [0, false])}

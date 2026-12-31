@@ -37,3 +37,13 @@ PREP(FlirAimToggle);
 PREP(intersectAtPolar);
 PREP(autoScanPattern);
 PREP(laserTrack);
+
+// FMS EOS CONTROL page
+PREP(isInstalled);
+PREP(getScanPhase);
+PREP(setScan);
+PREP(scan);
+PREP(updateEosText);
+PREP(getPointLines);
+PREP(getLookDir);
+PREP(slewToPoint);

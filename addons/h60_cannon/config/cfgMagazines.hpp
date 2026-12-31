@@ -20,8 +20,10 @@ class CfgMagazines {
       };
     };
   };
+  // The gun is carried on the left only. Kept, on no station, for missions and scripts that name it
   class HCT_M230_Chaingun_R: HCT_M230_Chaingun_L {
-    hardpoints[] =    {"HCT_ST_R"};
+    scope = 1;
+    hardpoints[] =    {};
     model = QPATHTOF(data\M230_R.p3d);
   };
 };

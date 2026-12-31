@@ -4,17 +4,32 @@
         <Key ID="STR_hct_h60_weapons_AdjustPylonPosition">
             <English>Adjust Pylon Position</English>
         </Key>
-        <Key ID="STR_hct_h60_weapons_ChangeTheWeaponSelectedByThePilot">
-            <English>Change the weapon selected by the pilot.</English>
+        <Key ID="STR_hct_h60_weapons_Chaff">
+            <English>Chaff</English>
         </Key>
-        <Key ID="STR_hct_h60_weapons_FireAPKWS">
-            <English>Fire APKWS</English>
+        <Key ID="STR_hct_h60_weapons_DispenseChaff">
+            <English>Dispense Chaff</English>
+        </Key>
+        <Key ID="STR_hct_h60_weapons_DispenseChaffInfo">
+            <English>Pilots only. Arm the dispensers first on the FMS CMWS CONTROL page. Flares use Arma's countermeasure key.</English>
+        </Key>
+        <Key ID="STR_hct_h60_weapons_FireGun">
+            <English>Fire 30MM [HOLD]</English>
+        </Key>
+        <Key ID="STR_hct_h60_weapons_FireGunInfo">
+            <English>DAP pilots only. Fires the M230 while held, whatever weapon is selected. Needs Master Arm.</English>
         </Key>
         <Key ID="STR_hct_h60_weapons_FireLaserHOLD">
             <English>Fire Laser [HOLD]</English>
         </Key>
         <Key ID="STR_hct_h60_weapons_FireLaserTOGGLE">
             <English>Fire Laser [TOGGLE]</English>
+        </Key>
+        <Key ID="STR_hct_h60_weapons_FireMinis">
+            <English>Fire Miniguns [HOLD]</English>
+        </Key>
+        <Key ID="STR_hct_h60_weapons_FireMinisInfo">
+            <English>DAP pilots only. Fires the fixed miniguns while held, whatever weapon is selected. Needs Master Arm.</English>
         </Key>
         <Key ID="STR_hct_h60_weapons_FireMissile">
             <English>Fire Missile</English>
@@ -55,9 +70,6 @@
         <Key ID="STR_hct_h60_weapons_MasterArm">
             <English>Master Arm</English>
         </Key>
-        <Key ID="STR_hct_h60_weapons_NextWeapon">
-            <English>Next Weapon</English>
-        </Key>
         <Key ID="STR_hct_h60_weapons_Pylon">
             <English>Pylon</English>
         </Key>
@@ -66,6 +78,27 @@
         </Key>
         <Key ID="STR_hct_h60_weapons_ToggleBetweenSafeAndArm">
             <English>Toggle between Safe and Arm</English>
+        </Key>
+        <Key ID="STR_hct_h60_weapons_Was">
+            <English>WAS</English>
+        </Key>
+        <Key ID="STR_hct_h60_weapons_WasAft">
+            <English>WAS Aft (Previous Rocket Type)</English>
+        </Key>
+        <Key ID="STR_hct_h60_weapons_WasFore">
+            <English>WAS Fore (Next Rocket Type)</English>
+        </Key>
+        <Key ID="STR_hct_h60_weapons_WasLeft">
+            <English>WAS Left (Left Pylon)</English>
+        </Key>
+        <Key ID="STR_hct_h60_weapons_WasRight">
+            <English>WAS Right (Right Pylon)</English>
+        </Key>
+        <Key ID="STR_hct_h60_weapons_WasSideInfo">
+            <English>DAP and MH-60S pilots. Selects the weapon on that pylon; press again to select nothing.</English>
+        </Key>
+        <Key ID="STR_hct_h60_weapons_WasTypeInfo">
+            <English>DAP pilots. Steps through the rocket types on the selected pylon.</English>
         </Key>
     </Package>
 </Project>

@@ -8,6 +8,11 @@ GVAR(pylonPositionParams) = [];
 GVAR(irLaserPFH) = -1;
 GVAR(laserEmitters) = [];
 
+// CMWS (fnc_cmwsMissile)
+GVAR(missiles) = [];
+GVAR(heatSeekers) = createHashMap;
+GVAR(cmwsPFH) = -1;
+
 hct_h60_weapons_laserCodes = [
 	1111,
 	1112,

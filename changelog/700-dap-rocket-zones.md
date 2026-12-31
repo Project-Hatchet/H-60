@@ -1,0 +1,15 @@
+- Add rocket pod zones to the DAP and MH-60S: each M261 pod can be loaded by zone (A 12, B 4, E 3 rockets) with a different rocket type in each
+- Remove the full 19-round pods from the DAP's and MH-60S's loadout options, as rockets now load by zone; missions or scripts that fit a 19-round pod need changing to the zone pods
+- Replace the DAP's loadout presets with Default (M151), Escort A (M151, flechettes, IR illumination), Escort B (flechettes, M151) and Anti-Tank (AGM-114K), all with the M230 on the left; the DAP now spawns with the Default loadout
+- Each unguided rocket type is now its own weapon, so the crew can choose between the types carried
+- Fire Rockets keybind fires the rocket type selected, or the first type with rounds left when another weapon is selected
+- Show each zone's rocket type and rounds left on the DAP's MFD weapons page and the new FMS ROCKETS page
+- Fix M229, M278, M255A1 and M264 rockets sticking out of the back of the M261 pod
+- Rebuild the FMS weapons page after the MH-60M's CDU: rockets, 30MM, Hellfire, both miniguns and Master Arm, each showing SAFE, ARM or NOT INST
+- Add an FMS page behind each installed weapon with its stores and rounds left, and a key to make that weapon safe
+- Master Arm now starts SAFE for every pilot weapon, for both pilots' triggers and the fire keybinds; switching it on arms everything, and the laser and flares are not affected by it on the trigger
+- Show SAFE or ARM beside the Master Arm key on the DAP's MFD weapon control page
+- Fix a gun that keeps firing for a few seconds when Master Arm is switched off while Fire Selected Weapon is held
+- Fix the weapon names overlapping on the FMS weapons page
+- Rearrange the FMS Mission Systems menu: NVG-HUD (was HUD) and CMWS (was ASE) on the left, EOS (was FLIR) and WEAPONS on the right
+- Remove the FMS radar page, which did nothing

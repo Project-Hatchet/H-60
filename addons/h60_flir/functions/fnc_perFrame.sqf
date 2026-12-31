@@ -40,6 +40,23 @@ if (getUserMFDValue _vehicle select USERMFDV_LST_MODE > 0) then {
   _this call hct_h60_flir_fnc_laserTrack;
 };
 
+// LAST RANGE on the FMS's LASER CONTROL page: every machine reads the same laser spot itself
+private _isLasing = isLaserOn _vehicle;
+if (_isLasing) then {
+  private _spot = laserTarget _vehicle;
+  if (!isNull _spot) then {hct_h60_flir_lastRange = [_vehicle, _vehicle distance _spot]};
+};
+// and its LRF/D line follows the laser at once, however it was fired
+if ((missionNamespace getVariable ["hct_h60_flir_wasLasing", false]) isNotEqualTo _isLasing) then {
+  hct_h60_flir_wasLasing = _isLasing;
+  [_vehicle] call hct_h60_flir_fnc_updateEosText;
+};
+
+private _scan = _vehicle getVariable ["hct_h60_flir_scan", []];
+if (_scan isNotEqualTo []) then {
+  [_vehicle, _scan] call hct_h60_flir_fnc_scan;
+};
+
 private _flirStowed = _vehicle getVariable ["hct_h60_flir_stowed", true];
 private _blackOn = _flirStowed && _inFullScreenCam;
 if (isNil "hct_h60_flir_blackOn" || {hct_h60_flir_blackOn isNotEqualTo _blackOn}) then {

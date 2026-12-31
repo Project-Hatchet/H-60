@@ -41,18 +41,18 @@ private _strings = switch ((getUserMFDValue _vehicle) # _fms) do {
         ]
     };
     case FMS_PAGE_NAV_WAYPOINT: {
-        private _waypoints = waypoints group player;
+        private _count = count waypoints group player;
         private _waypointIndex = missionNamespace getVariable ["hct_h60_fms_wpSelection", currentWaypoint group player];
-        if (_waypointIndex == -1 || {_waypointIndex >= count _waypoints}) then {
-          ["", format["%1/%2", 0, count _waypoints], "", "",""]
-        } else {
-          private _wayPoint = [group player, _waypointIndex];
-          private _position = waypointPosition _wayPoint;
+        private _number = [0, _waypointIndex + 1] select (_waypointIndex > -1 && {_waypointIndex < _count});
+        // the grid of the point the page names: the map mark if there is one, or else the waypoint
+        private _position = ["ACTIVE"] call hct_h60_fms_fnc_getNavPoint;
+        private _str = "";
+        if (_position isNotEqualTo []) then {
           private _gridArea = [worldName] call ace_common_fnc_getMGRSdata;
           private _grid = [_position] call ace_common_fnc_getMapGridFromPos;
-          private _str = format ["%1    %2    %3    %4", _gridArea select 0, _gridArea select 1, _grid select 0, _grid select 1];
-          [_str, format["%1/%2", _waypointIndex + 1, count _waypoints], "", "",""]
-        }
+          _str = format ["%1    %2    %3    %4", _gridArea select 0, _gridArea select 1, _grid select 0, _grid select 1];
+        };
+        [_str, format["%1/%2", _number, _count], "", "",""]
     };
     case FMS_PAGE_NAV_IMPORT: {
         private _autoCycle = _vehicle getVariable ["hct_h60_fms_import_autoCycle", false];
@@ -147,6 +147,13 @@ private _strings = switch ((getUserMFDValue _vehicle) # _fms) do {
         };
         _strings
     };
+    case FMS_PAGE_WPN_ROCKETS: {[_vehicle, "ROCKETS"] call hct_h60_weapons_fnc_getStoreLines};
+    case FMS_PAGE_WPN_GUN: {[_vehicle, "GUN"] call hct_h60_weapons_fnc_getStoreLines};
+    case FMS_PAGE_WPN_HELLFIRE: {[_vehicle, "HELLFIRE"] call hct_h60_weapons_fnc_getStoreLines};
+    case FMS_PAGE_WPN_MINIL: {[_vehicle, "MINIL"] call hct_h60_weapons_fnc_getStoreLines};
+    case FMS_PAGE_WPN_MINIR: {[_vehicle, "MINIR"] call hct_h60_weapons_fnc_getStoreLines};
+    case FMS_PAGE_CMWS: {[_vehicle] call hct_h60_weapons_fnc_getCmwsLines};
+    case FMS_PAGE_EOS_POINT: {[_vehicle] call hct_h60_flir_fnc_getPointLines};
     default {
         ["", "", "", "",""]
     };
@@ -155,5 +162,5 @@ private _strings = switch ((getUserMFDValue _vehicle) # _fms) do {
 fms_locations_page_open = (((getUserMFDValue _vehicle) # _fms) == FMS_PAGE_NAV_LOCATIONS_LIST);
 
 {
-    [_vehicle, _x, _strings # _forEachIndex] call hct_h60_mfd_fnc_setUserText
-} forEach [USERMFDT_FMS1, USERMFDT_FMS2, USERMFDT_FMS3, USERMFDT_FMS4, USERMFDT_FMS5];
+    [_vehicle, _x, _strings param [_forEachIndex, ""]] call hct_h60_mfd_fnc_setUserText
+} forEach [USERMFDT_FMS1, USERMFDT_FMS2, USERMFDT_FMS3, USERMFDT_FMS4, USERMFDT_FMS5, USERMFDT_FMS6];

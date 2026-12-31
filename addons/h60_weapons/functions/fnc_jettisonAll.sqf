@@ -1,9 +1,10 @@
 /*
  * hct_h60_weapons_fnc_jettisonAll
  *
- * Jettisons every store on pylons 1-4 (not the M230 chain guns): each is moved to
- * a falling dummy that drops after a short random delay. Called from the cockpit
- * JETT button.
+ * Jettisons the store on each station (not the M230 chain guns): it is moved to a
+ * falling dummy that drops after a short random delay. A zoned rocket pod goes as
+ * one: the dummy carries zone A, which is the pod, and zones B and E are emptied.
+ * Called from the cockpit JETT button.
  *
  * params: none (acts on hct_vehicle)
  */
@@ -13,7 +14,8 @@ if (isNull _vehicle) exitWith {};
 
 private _magazines = getPylonMagazines _vehicle;
 {
-	_x params ["_pylon", "_position", "_damageThreshold"];
+	_x params ["_slots", "_position"];
+	private _pylon = _slots # 0;
 	// airframes with fewer pylons simply have nothing at the higher indices
 	private _magazine = _magazines param [_pylon - 1, ""];
 	if (_magazine != "" && {!(_magazine in ["HCT_M230_Chaingun_R", "HCT_M230_Chaingun_L"])}) then {
@@ -24,7 +26,9 @@ private _magazines = getPylonMagazines _vehicle;
 		_pylonDummy attachTo [_vehicle, _position];
 		_pylonDummy disableCollisionWith _vehicle;
 		_pylonDummy allowDamage false;
-		_vehicle setPylonLoadout [_pylon, "", false, []];
+		{
+			if ((_magazines param [_x - 1, ""]) != "") then {_vehicle setPylonLoadout [_x, "", false, []]};
+		} forEach _slots;
 		// release after a random delay (was a spawned script with sleep per store)
 		[{
 			params ["_dummy"];
@@ -36,8 +40,7 @@ private _magazines = getPylonMagazines _vehicle;
 		}, [_pylonDummy], random 2] call CBA_fnc_waitAndExecute;
 	};
 } forEach [
-	[1, [-2, 2.4, -1.4], 0.5],
-	[2, [ 2, 2.4, -1.4], 0.5],
-	[3, [-2.8, 2.3, -1.4], 0.5],
-	[4, [ 2.8, 2.3, -1.4], 0.5]
+	// slots of rocket zones A, B and E; any other store is in the first
+	[[1, 3, 5], [-2, 2.4, -1.4]],
+	[[2, 4, 6], [ 2, 2.4, -1.4]]
 ];
