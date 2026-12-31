@@ -12,3 +12,4 @@
 - Remove the Fire APKWS keybind: select APKWS and use Fire Selected Weapon
 - The M230 is now carried on the left station only; missions with one on the right need it moved to the left
 - The MH-60S now takes APKWS as its only rockets, and its three loadout presets with unguided rockets are removed; missions with other rockets on it need changing
+- The editor now takes off rockets in zones B and E when that side has no zone A pod, and says so; before, they stayed on in the editor and were only removed once the mission started

@@ -1,8 +1,7 @@
 /* ----------------------------------------------------------------------------
 Function: hct_h60_hydra_fnc_checkZones
-Description: Keeps a zoned rocket pod's loadout possible. Zone A carries the pod,
-    so rockets in zones B and E are taken off when their station's zone A slot
-    holds anything else (a gun, Hellfires, a full 19-round pod) or nothing.
+Description: Keeps a zoned rocket pod's loadout possible: rockets in zones B and E are taken off
+    when their station has no zone A pod (fnc_looseZones). fnc_edenZones does it in the editor.
     Unlike the AH-64D, the two stations may hold different types in the same zone.
     Run every second for each H-60 where it is local (XEH_postInit). As on the
     AH-64D, pylons are changed only where the aircraft and the copilot's turret
@@ -17,20 +16,12 @@ if (count _mags < 6) exitWith {}; // no rocket zones on this aircraft
 if ((_heli getVariable ["hct_h60_hydra_checkedPylons", []]) isEqualTo _mags) exitWith {};
 if !(local _heli && {_heli turretLocal [0]}) exitWith {};
 
-private _cleared = false;
+private _loose = [_mags] call hct_h60_hydra_fnc_looseZones;
 {
-    _x params ["_zoneA", "_zoneB", "_zoneE"];
-    if (getNumber (configFile >> "CfgMagazines" >> (_mags # (_zoneA - 1)) >> "hct_zonePod") != 1) then {
-        {
-            if (_mags # (_x - 1) != "") then {
-                _heli setPylonLoadout [_x, "", false, []];
-                _cleared = true;
-            };
-        } forEach [_zoneB, _zoneE];
-    };
-} forEach [[1, 3, 5], [2, 4, 6]]; // left and right station, slots of zones A, B and E
+    _heli setPylonLoadout [_x, "", false, []];
+} forEach _loose;
 
-if (_cleared && {hasInterface}) then {
+if (_loose isNotEqualTo [] && {hasInterface}) then {
     systemChat localize "STR_hct_h60_hydra_ZonesCleared";
 };
 

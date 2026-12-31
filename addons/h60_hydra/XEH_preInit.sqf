@@ -31,4 +31,20 @@ hct_h60_hydra_damagePfh      = -1;
     _this call hct_h60_hydra_fnc_damageVehicle;
 }] call CBA_fnc_addEventHandler;
 
+// In the editor, an aircraft's loadout is checked when its attributes are confirmed. The aircraft of
+// a mission being opened are placed before this runs, so class event handlers never reach them: they
+// are hooked, and checked, here. The class event handler is for those placed later.
+if (is3DEN) then {
+    private _fnc_hook = {
+        params ["_heli"];
+        _heli addEventHandler ["AttributesChanged3DEN", {
+            params ["_heli"];
+            [_heli] call hct_h60_hydra_fnc_edenZones;
+        }];
+    };
+    {[_x] call _fnc_hook} forEach ((all3DENEntities param [0, []]) select {_x isKindOf "hct_H60_base"});
+    ["hct_H60_base", "Init", _fnc_hook] call CBA_fnc_addClassEventHandler;
+    [] call hct_h60_hydra_fnc_edenZones;
+};
+
 ADDON = true;
