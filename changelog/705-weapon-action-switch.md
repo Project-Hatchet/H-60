@@ -1,0 +1,16 @@
+- Add a weapon action switch (WAS) to the DAP and the MH-60S with pylons: WAS Left and WAS Right select what that pylon carries, and pressing the same side again selects nothing. Both pilots work the same selection
+- Add WAS Fore and WAS Aft, which step through the rocket types on the DAP's selected pylon
+- An FMS showing a weapons page follows the WAS to the page of the weapon selected
+- The DAP and the MH-60S with pylons now start with no weapon selected when the first pilot gets in
+- Add Fire 30MM and Fire Miniguns keybinds for the DAP's pilots: they fire while held, whatever weapon is selected, and still need Master Arm
+- Fire Selected Weapon no longer stops by itself after 10 seconds: it fires until released, and stops if the pilot leaves the seat or selects another weapon
+- The pilots' weapons no longer fire on the ground, unless the new WOW OVERRIDE key on the FMS WEAPONS page is ON; flares and chaff stay held on the ground either way, and the laser and door guns are not affected
+- Add SINGLE and RIPPLE keys to the FMS ROCKETS page for the unguided rockets' fire mode
+- The LRF/D key on the FMS LASER CONTROL page now fires and stops the laser while its Master Arm is on, and reads ON only while the laser is firing
+- Remove the leftover countermeasure readout from the FMS WEAPONS page
+- Remove the Next Weapon keybind: use the WAS or the game's Weapon Group keys
+- Rename the Release Chaff keybind to Dispense Chaff, and list the H-60 Weapons keybinds alphabetically
+- Remove the Fire APKWS keybind: select APKWS and use Fire Selected Weapon
+- The M230 is now carried on the left station only; missions with one on the right need it moved to the left
+- The MH-60S now takes APKWS as its only rockets, and its three loadout presets with unguided rockets are removed; missions with other rockets on it need changing
+- The editor now takes off rockets in zones B and E when that side has no zone A pod, and says so; before, they stayed on in the editor and were only removed once the mission started

@@ -87,6 +87,15 @@ switch (_button) do {
 	case "SEL_MSL": {
 		[_vehicle, ["hct_hellfire_launcher", "hct_hellfire_launcher_N"]] call _cycleWeapon;
 	};
+	case "WOW_OVRD": {
+		_vehicle setVariable ["hct_h60_weapons_wowOverride", !(_vehicle getVariable ["hct_h60_weapons_wowOverride", false]), true];
+		[_vehicle] call hct_h60_weapons_fnc_updateArmStatus;
+	};
+	case "RKT_MODE": {
+		[QGVAR(rocketMode), [_vehicle, _var], _vehicle] call CBA_fnc_targetEvent;
+		// Shown at once; the aircraft's owner confirms it
+		_vehicle setUserMFDValue [USERMFDV_WPN_RKTMODE, parseNumber (_var == "Burst")];
+	};
 	case "CMWS_ARM": {
 		_vehicle setVariable ["hct_h60_weapons_cmws_isSafe", !(_vehicle getVariable ["hct_h60_weapons_cmws_isSafe", true]), true];
 		[_vehicle] call hct_h60_fms_fnc_perSecond;

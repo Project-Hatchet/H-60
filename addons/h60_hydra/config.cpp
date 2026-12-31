@@ -20,6 +20,7 @@ class CfgPatches {
 };
 
 #include "CfgEventHandlers.hpp"
+#include "Cfg3DEN.hpp"
 
 // The drawing macros the pylon picture (config\rocketMFD.hpp) is written with.
 #include "\z\vtx\addons\uh60_weapons\config\mfdDefines.hpp"

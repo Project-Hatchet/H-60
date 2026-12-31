@@ -2,7 +2,7 @@
 /*
  * hct_h60_weapons_fnc_keyChaff
  *
- * The Release Chaff key: either pilot. Chaff is only ever released by hand.
+ * The Dispense Chaff key: either pilot. Chaff is only ever released by hand.
  */
 
 IS_EITHER_PILOT;

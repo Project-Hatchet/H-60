@@ -177,6 +177,9 @@ class wpn {
   FMS_BTN(FMS_2,"Master Arm")
     buttonUp= "call hct_h60_weapons_fnc_keyMasterArm;";
   };
+  FMS_BTN(FMS_10,"Weight On Wheels Override") // L5: on L4 it crowded the left minigun's key
+    buttonUp= "[_this select 0, 'WOW_OVRD'] call hct_h60_weapons_fnc_interaction;";
+  };
   class rockets { // NOT INST: no page to open
     condition=USERVAL_GT(USERMFDV_WPN_ROCKETS,0);
     FMS_BTN(FMS_6,"Rockets")
@@ -229,6 +232,15 @@ FMS_WPN_PAGE(wpn_HELLFIRE,FMS_PAGE_WPN_HELLFIRE,"[_this select 0, 'HELLFIRE'] ca
 FMS_WPN_PAGE(wpn_MINIL,FMS_PAGE_WPN_MINIL,"[_this select 0, 'MINI'] call hct_h60_weapons_fnc_toggleArm;");
 FMS_WPN_PAGE(wpn_MINIR,FMS_PAGE_WPN_MINIR,"[_this select 0, 'MINI'] call hct_h60_weapons_fnc_toggleArm;");
 #undef FMS_WPN_PAGE
+class wpn_ROCKETS_mode {
+  condition=USERVAL_EQ(FMS_PAGE_INDEX,FMS_PAGE_WPN_ROCKETS);
+  FMS_BTN(FMS_9,"Single")
+    buttonUp= "[_this select 0, 'RKT_MODE', 'Single'] call hct_h60_weapons_fnc_interaction;";
+  };
+  FMS_BTN(FMS_4,"Ripple")
+    buttonUp= "[_this select 0, 'RKT_MODE', 'Burst'] call hct_h60_weapons_fnc_interaction;";
+  };
+};
 
 class FLIR {
   condition=USERVAL_EQ(FMS_PAGE_INDEX,FMS_PAGE_FLIR);

@@ -59,7 +59,7 @@ private _hasTgt = _isDeployed && {(["TGT"] call hct_h60_fms_fnc_getNavPoint) isN
   [USERMFDT_EOSSCAN, ["ON:", "OFF:"] select ((_vehicle getVariable ["hct_h60_flir_scan", []]) isEqualTo [])],
   [USERMFDT_LSRSAFE, ["", ":SAFE"] select _laserSafe],
   [USERMFDT_LSRARM, [":ARM", ""] select _laserSafe],
-  [USERMFDT_LSRON, [":OFF", ":ON"] select (_vehicle getVariable ["hct_h60_weapons_laser_isOn", true])],
+  [USERMFDT_LSRON, [":OFF", ":ON"] select (isLaserOn _vehicle)],
   [USERMFDT_LSRRANGE, if (_rangeVehicle == _vehicle) then {format ["%1KM", (_range / 1000) toFixed 2]} else {"--.--KM"}],
   [USERMFDT_DSG1ON, ["", "*" + _dsg1] select (_dsgActive == 0)],
   [USERMFDT_DSG1OFF, [":" + _dsg1, ""] select (_dsgActive == 0)],

@@ -3,6 +3,7 @@
 #define FMS_WPN_WHITE RGBA256(220,220,220,1.0)
 #define FMS_WPN_YELLOW RGBA256(256,256,0,1.0)
 #define FMS_WPN_GREY RGBA256(120,120,120,1.0)
+#define FMS_WPN_RED RGBA256(256,0,0,1.0)
 
 // SAFETEXT and ARMTEXT carry the ":" on lines whose key switches them
 #define FMS_WPN_STATUS(CLASS,ALIGN,X,Y,SLOT,SAFETEXT,ARMTEXT) \
@@ -87,18 +88,30 @@ FMS_WPN_STATUS(MASTER_ST,"left",FMS_MARGIN_R,FMS_Y22,USERMFDV_WPN_MASTER,"SAFE:"
 FMS_WPN_NAME(MINIR,"left",FMS_MARGIN_R,FMS_Y3,USERMFDV_WPN_MINIR,"MINI","MINI >",4);
 FMS_WPN_STATUS(MINIR_ST,"left",FMS_MARGIN_R,FMS_Y32,USERMFDV_WPN_MINIR,"SAFE","ARM");
 
-TEXT_FMS_R(CM_LBL,0.5,FMS_Y42)
-	source = "cmWeapon";
-	sourceIndex = 0;
-	sourceScale = 1;
-	text = "";
-}; // CM_LBL
-TEXT_FMS_L(CM_AMMO,0.6,FMS_Y42)
-	source = "cmAmmo";
-	sourceIndex = 0;
-	sourceScale = 1;
-	text = "";
-}; // CM_AMMO
+// Weapons are held with weight on wheels, unless this is ON (fnc_canFire)
+class WOW {
+	color[] = FMS_WPN_WHITE;
+	TEXT_FMS_L(TXT,FMS_MARGIN_L,FMS_Y5)
+		source = "static";
+		text = "WOW OVERRIDE";
+	};
+}; // WOW
+class WOW_OFF {
+	condition = USER_LT(USERMFDV_WPN_WOWOVRD,1);
+	color[] = common_green;
+	TEXT_FMS_L(TXT,FMS_MARGIN_L,FMS_Y52)
+		source = "static";
+		text = ":OFF";
+	};
+}; // WOW_OFF
+class WOW_ON {
+	condition = USER_GT(USERMFDV_WPN_WOWOVRD,0);
+	color[] = FMS_WPN_RED;
+	TEXT_FMS_L(TXT,FMS_MARGIN_L,FMS_Y52)
+		source = "static";
+		text = ":ON";
+	};
+}; // WOW_ON
 
 TEXT_FMS_R(BACK,FMS_MARGIN_R,FMS_Y5)
 	source = "static";

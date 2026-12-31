@@ -43,4 +43,5 @@ class CfgWeapons {
         displayName = "$STR_hct_h60_weapons_Chaff";
         magazines[] = {"hct_30Rnd_chaff", "hct_60Rnd_chaff"};
     };
+    #include "weaponActionSwitch.hpp"
 };
