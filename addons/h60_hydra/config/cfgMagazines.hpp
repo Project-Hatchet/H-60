@@ -88,10 +88,11 @@ class CfgMagazines {
   #define ZONE_A_MODEL QPATHTOF(data\pod_m261_zoneA.p3d)
   #define ZONE_B_MODEL QPATHTOF(data\pod_m261_zoneB.p3d)
   #define ZONE_E_MODEL QPATHTOF(data\pod_m261_zoneE.p3d)
+  // Each type also has hardpoints of its own (HCT_ST_APKWS_A), for an aircraft that takes only that.
   // ROUND is the mass of one rocket (kg); 36.3 kg is the launcher.
   #define ROCKET_ZONES(NAME,CODE,ROUND) \
   class HCT_PylonRack_M261_##NAME##_zoneA: HCT_PylonRack_M261_##NAME { \
-    hardpoints[] = {"HCT_ST_ZONE_A"}; \
+    hardpoints[] = {"HCT_ST_ZONE_A", QUOTE(HCT_ST_##NAME##_A)}; \
     hct_zonePod = 1; \
     count = 12; \
     displayName = QUOTE($STR_hct_h60_hydra_ZoneA##NAME); \
@@ -105,7 +106,7 @@ class CfgMagazines {
     }; \
   }; \
   class HCT_PylonRack_M261_##NAME##_zoneB: HCT_PylonRack_M261_##NAME { \
-    hardpoints[] = {"HCT_ST_ZONE_B"}; \
+    hardpoints[] = {"HCT_ST_ZONE_B", QUOTE(HCT_ST_##NAME##_B)}; \
     count = 4; \
     displayName = QUOTE($STR_hct_h60_hydra_ZoneB##NAME); \
     mass = 4 * ROUND; \
@@ -118,7 +119,7 @@ class CfgMagazines {
     }; \
   }; \
   class HCT_PylonRack_M261_##NAME##_zoneE: HCT_PylonRack_M261_##NAME { \
-    hardpoints[] = {"HCT_ST_ZONE_E"}; \
+    hardpoints[] = {"HCT_ST_ZONE_E", QUOTE(HCT_ST_##NAME##_E)}; \
     count = 3; \
     displayName = QUOTE($STR_hct_h60_hydra_ZoneE##NAME); \
     mass = 3 * ROUND; \

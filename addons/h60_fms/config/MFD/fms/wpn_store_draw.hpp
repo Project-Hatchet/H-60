@@ -32,6 +32,27 @@ class wpn_rockets {
 	FMS_WPN_LINE(L_E,"right",FMS_MARGIN_L,FMS_Y32,USERMFDT_FMS5)
 	FMS_WPN_STATIC(ZONE_E,"center",0.5,FMS_Y32,"E")
 	FMS_WPN_LINE(R_E,"left",FMS_MARGIN_R,FMS_Y32,USERMFDT_FMS6)
+	// The fire mode in use is green with an asterisk, and a colon at its key
+	class SINGLE {
+		condition = USER_LT(USERMFDV_WPN_RKTMODE,1);
+		color[] = common_green;
+		FMS_WPN_STATIC(S,"right",FMS_MARGIN_L,FMS_Y4,":SINGLE*")
+	};
+	class SINGLE_OFF {
+		condition = USER_GT(USERMFDV_WPN_RKTMODE,0);
+		color[] = FMS_WPN_WHITE;
+		FMS_WPN_STATIC(S,"right",FMS_MARGIN_L,FMS_Y4,"SINGLE")
+	};
+	class RIPPLE {
+		condition = USER_GT(USERMFDV_WPN_RKTMODE,0);
+		color[] = common_green;
+		FMS_WPN_STATIC(R,"left",FMS_MARGIN_R,FMS_Y4,"*RIPPLE:")
+	};
+	class RIPPLE_OFF {
+		condition = USER_LT(USERMFDV_WPN_RKTMODE,1);
+		color[] = FMS_WPN_WHITE;
+		FMS_WPN_STATIC(R,"left",FMS_MARGIN_R,FMS_Y4,"RIPPLE")
+	};
 }; // wpn_rockets
 
 #define FMS_WPN_STATIONS \
@@ -46,7 +67,10 @@ class wpn_gun {
 	condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_WPN_GUN);
 	FMS_WPN_PAGE_COMMON("30MM")
 	FMS_WPN_STATUS(ST,"right",FMS_MARGIN_L,FMS_Y1,USERMFDV_WPN_GUN,":SAFE",":ARM");
-	FMS_WPN_STATIONS
+	// The gun is carried on the left only
+	FMS_WPN_STATIC(LEFT,"right",FMS_MARGIN_L,FMS_Y2,"LEFT")
+	FMS_WPN_LINE(L_NAME,"right",FMS_MARGIN_L,FMS_Y22,USERMFDT_FMS1)
+	FMS_WPN_LINE(L_ROUNDS,"right",FMS_MARGIN_L,FMS_Y3,USERMFDT_FMS3)
 }; // wpn_gun
 class wpn_hellfire {
 	condition = COND_ISNUMBER(FMS_PAGE_INDEX,FMS_PAGE_WPN_HELLFIRE);
@@ -92,3 +116,4 @@ class wpn_mini_r {
 #undef FMS_WPN_WHITE
 #undef FMS_WPN_YELLOW
 #undef FMS_WPN_GREY
+#undef FMS_WPN_RED

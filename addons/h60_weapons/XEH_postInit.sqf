@@ -13,7 +13,9 @@ if (hasInterface) then {
 };
 
 ["hct_fireSelected", {call hct_h60_weapons_fnc_ehFireSelected}] call CBA_fnc_addEventHandler;
-["hct_nextWeapon", {call hct_h60_weapons_fnc_ehNextWeapon}] call CBA_fnc_addEventHandler;
+[QGVAR(was), LINKFUNC(ehWas)] call CBA_fnc_addEventHandler;
+[QGVAR(rocketMode), LINKFUNC(setRocketMode)] call CBA_fnc_addEventHandler;
+[QGVAR(gunTrigger), LINKFUNC(ehGunTrigger)] call CBA_fnc_addEventHandler;
 [QGVAR(assignPylonEH), LINKFUNC(assignPylon)] call CBA_fnc_addEventHandler;
 [QGVAR(cmDispense), LINKFUNC(cmDispense)] call CBA_fnc_addEventHandler;
 [QGVAR(assignPylonLocalEH), LINKFUNC(assignPylonLocal)] call CBA_fnc_addEventHandler;

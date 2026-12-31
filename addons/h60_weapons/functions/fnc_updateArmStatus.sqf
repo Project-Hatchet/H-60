@@ -3,7 +3,7 @@
  * hct_h60_weapons_fnc_updateArmStatus
  *
  * Works out what the FMS WEAPONS pages and the MFD show for each weapon: 0 NOT INST, 1 SAFE,
- * 2 ARM; and which weapon the pilot has selected. Also tells the pilots when Master Arm changes.
+ * 2 ARM; which weapon the pilot has selected, the WOW override and the rocket fire mode. Also tells the pilots when Master Arm changes.
  *
  * params [(object) vehicle]
  */
@@ -38,6 +38,19 @@ private _miniL = if (_hasFixedMinis) then {["MINI", true] call _fnc_state} else 
 private _miniR = if (_hasFixedMinis) then {["MINI", true] call _fnc_state} else {[[2], "R"] call _fnc_doorGun};
 private _selected = 1 + (["ROCKETS", "GUN", "HELLFIRE", "MINI"] find ((_vehicle currentWeaponTurret [-1]) call hct_h60_weapons_fnc_getWeaponKey));
 
+// The game's own fire mode key changes the mode as well: the page follows it
+if (local _vehicle) then {
+	(weaponState [_vehicle, [-1]]) params [["_weapon", ""], "", ["_mode", ""]];
+	if (
+		_weapon isKindOf ["hct_hydra", configFile >> "CfgWeapons"]
+		&& {_mode in ["Single", "Burst"]}
+		&& {_mode != (_vehicle getVariable ["hct_h60_weapons_rocketMode", "Single"])}
+	) then {
+		_vehicle setVariable ["hct_h60_weapons_rocketMode", _mode, true];
+	};
+};
+private _isRipple = (_vehicle getVariable ["hct_h60_weapons_rocketMode", "Single"]) == "Burst";
+
 private _values = getUserMFDValue _vehicle;
 {
 	_x params ["_index", "_value"];
@@ -51,7 +64,9 @@ private _values = getUserMFDValue _vehicle;
 	[USERMFDV_WPN_MINIL, _miniL],
 	[USERMFDV_WPN_MINIR, _miniR],
 	[USERMFDV_WPN_MASTER, [2, 1] select _masterSafe],
-	[USERMFDV_WPN_SELECTED, _selected]
+	[USERMFDV_WPN_SELECTED, _selected],
+	[USERMFDV_WPN_WOWOVRD, parseNumber (_vehicle getVariable ["hct_h60_weapons_wowOverride", false])],
+	[USERMFDV_WPN_RKTMODE, parseNumber _isRipple]
 ];
 
 // Either pilot can switch Master Arm, so both are told

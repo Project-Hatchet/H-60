@@ -5,7 +5,7 @@ class CfgPatches {
     class ADDON {
         name = COMPONENT_NAME;
         units[] = {"hct_pylon"};
-        weapons[] = {"hct_wpn_flareLauncher", "hct_wpn_chaffLauncher"};
+        weapons[] = {"hct_wpn_flareLauncher", "hct_wpn_chaffLauncher", "hct_wpn_was"};
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
           "hct_UH60",

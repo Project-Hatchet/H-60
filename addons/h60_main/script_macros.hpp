@@ -128,7 +128,7 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 #define USERMFDV_HMD_B 60
 // 11)  //HMD Brighhtness
 #define USERMFDV_HMD_A 61
-// Free: 65, 81, 83-85, 88, 89 (the fixed caution lines the boxes replaced)
+// Free: 65, 84, 85, 88, 89 (the fixed caution lines the boxes replaced)
 #define USERMFDV_STNHANGL 64 // Left station hang, 1 / 0 - the red cross on the FLIR weapons page
 // The EICAS caution / advisory boxes (h60_mfd pages\cautions\boxes_*.hpp, written by
 // h60_cas fnc_drawBoxes). One value for each caution box: how many of its lines, from the
@@ -151,6 +151,8 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 #define USERMFDV_WPN_MASTER 79
 // The pilot's selected weapon: 0 none of these, 1 rockets, 2 gun, 3 Hellfire, 4 miniguns
 #define USERMFDV_WPN_SELECTED 80
+#define USERMFDV_WPN_WOWOVRD 81 // Weapons' weight on wheels override, 1 ON / 0 OFF - FMS weapons page
+#define USERMFDV_WPN_RKTMODE 83 // Rocket fire mode, 0 Single / 1 Ripple - FMS ROCKETS page
 #define USERMFDV_STNHANGR 82 // Right station hang, 1 / 0 - the red cross on the FLIR weapons page
 #define USERMFDV_CMWSFAIL 86 // CMWS failed, 1 / 0 - the ASE symbols on the TAC and FLIR pages
 #define USERMFDV_FLIRFAIL 87 // FLIR failed, 1 / 0 - read by the FLIR pages

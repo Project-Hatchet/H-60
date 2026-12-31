@@ -19,11 +19,6 @@ class CfgUserActions
     tooltip = "$STR_hct_h60_weapons_ToggleBetweenSafeAndArm";
     onActivate = "call hct_h60_weapons_fnc_keyMasterArm;";		// _this is always true.
   };
-  class hct_weapons_nextWeapon: hct_weapons_fireLaser {
-    displayName = "$STR_hct_h60_weapons_NextWeapon";
-    tooltip = "$STR_hct_h60_weapons_ChangeTheWeaponSelectedByThePilot";
-    onActivate = "call hct_h60_weapons_fnc_keyNextWeapon;";		// _this is always true.
-  };
   class hct_weapons_fireSelected {
     displayName = "$STR_hct_h60_weapons_FireSelectedWeapon";
     tooltip = "$STR_hct_h60_weapons_FireTheWeaponCurrentlySelectedByThePilot";
@@ -37,10 +32,37 @@ class CfgUserActions
     tooltip = "$STR_hct_h60_weapons_HitThisKeyToFireMentionedWeapon";
     onActivate = "[hct_vehicle, 'ROCKET', 'single'] call hct_h60_weapons_fnc_fireAndResetWeapon;";
   };
-  class hct_weapons_fireAPKWS : hct_weapons_fireLaser {
-    displayName = "$STR_hct_h60_weapons_FireAPKWS";
-    tooltip = "$STR_hct_h60_weapons_HitThisKeyToFireMentionedWeapon";
-    onActivate = "[hct_vehicle, 'hct_apkws', 'Medium_AI'] call hct_h60_weapons_fnc_fireAndResetWeapon;";
+  class hct_weapons_wasLeft : hct_weapons_fireLaser {
+    displayName = "$STR_hct_h60_weapons_WasLeft";
+    tooltip = "$STR_hct_h60_weapons_WasSideInfo";
+    onActivate = "['LEFT'] call hct_h60_weapons_fnc_keyWas;";		// _this is always true.
+  };
+  class hct_weapons_wasRight : hct_weapons_fireLaser {
+    displayName = "$STR_hct_h60_weapons_WasRight";
+    tooltip = "$STR_hct_h60_weapons_WasSideInfo";
+    onActivate = "['RIGHT'] call hct_h60_weapons_fnc_keyWas;";		// _this is always true.
+  };
+  class hct_weapons_wasFore : hct_weapons_fireLaser {
+    displayName = "$STR_hct_h60_weapons_WasFore";
+    tooltip = "$STR_hct_h60_weapons_WasTypeInfo";
+    onActivate = "['FORE'] call hct_h60_weapons_fnc_keyWas;";		// _this is always true.
+  };
+  class hct_weapons_wasAft : hct_weapons_fireLaser {
+    displayName = "$STR_hct_h60_weapons_WasAft";
+    tooltip = "$STR_hct_h60_weapons_WasTypeInfo";
+    onActivate = "['AFT'] call hct_h60_weapons_fnc_keyWas;";		// _this is always true.
+  };
+  class hct_weapons_fireGun : hct_weapons_fireLaser {
+    displayName = "$STR_hct_h60_weapons_FireGun";
+    tooltip = "$STR_hct_h60_weapons_FireGunInfo";
+    onActivate = "['GUN', true] call hct_h60_weapons_fnc_keyGunTrigger;";		// _this is always true.
+    onDeactivate = "['GUN', false] call hct_h60_weapons_fnc_keyGunTrigger;";		// _this is always false.
+  };
+  class hct_weapons_fireMinis : hct_weapons_fireLaser {
+    displayName = "$STR_hct_h60_weapons_FireMinis";
+    tooltip = "$STR_hct_h60_weapons_FireMinisInfo";
+    onActivate = "['MINI', true] call hct_h60_weapons_fnc_keyGunTrigger;";		// _this is always true.
+    onDeactivate = "['MINI', false] call hct_h60_weapons_fnc_keyGunTrigger;";		// _this is always false.
   };
   class hct_weapons_fireMissile : hct_weapons_fireLaser {
     displayName = "$STR_hct_h60_weapons_FireMissile";
@@ -59,8 +81,8 @@ class CfgUserActions
     onDeactivate = "[0] call hct_h60_weapons_fnc_keyIRLaser;";		// _this is always false.
   };
   class hct_weapons_releaseChaff : hct_weapons_fireLaser {
-    displayName = "$STR_hct_h60_weapons_ReleaseChaff";
-    tooltip = "$STR_hct_h60_weapons_ReleaseChaffInfo";
+    displayName = "$STR_hct_h60_weapons_DispenseChaff";
+    tooltip = "$STR_hct_h60_weapons_DispenseChaffInfo";
     onActivate = "call hct_h60_weapons_fnc_keyChaff;";		// _this is always true.
   };
 };
@@ -70,18 +92,22 @@ class UserActionGroups
   class hct_keybinds_weapons {
     name = "H-60 Weapons"; // Display name of your category.
     isAddon = 1;
-    group[] = {
-      "hct_weapons_masterArm",
-      "hct_weapons_nextWeapon",
-      "hct_weapons_fireSelected",
-      "hct_weapons_fireAPKWS",
-      "hct_weapons_fireRocket",
-      "hct_weapons_fireLaser",
-      "hct_weapons_fireLaserHold",
-      "hct_weapons_fireMissile",
+    group[] = { // in the order of their names in the controls menu
       "hct_weapons_releaseChaff",
+      "hct_weapons_fireGun",
+      "hct_weapons_fireLaserHold",
+      "hct_weapons_fireLaser",
+      "hct_weapons_fireMinis",
+      "hct_weapons_fireMissile",
+      "hct_weapons_fireRocket",
+      "hct_weapons_fireSelected",
       "hct_weapons_irLaser",
-      "hct_weapons_irLaserHold"
+      "hct_weapons_irLaserHold",
+      "hct_weapons_masterArm",
+      "hct_weapons_wasAft",
+      "hct_weapons_wasFore",
+      "hct_weapons_wasLeft",
+      "hct_weapons_wasRight"
     }; // List of all actions inside this category.
   };
 };
