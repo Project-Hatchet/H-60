@@ -184,11 +184,8 @@ class hud {
   FMS_BTN(FMS_6,"OFF")
     buttonUp = "[-1] call hct_h60_anvishud_fnc_toggleHud;";
   };
-  FMS_BTN(FMS_7,"IMPERIAL ON")
+  FMS_BTN(FMS_1,"ON")
     buttonUp = "[1] call hct_h60_anvishud_fnc_toggleHud;";
-  };
-  FMS_BTN(FMS_2,"METRIC ON")
-    buttonUp = "[3] call hct_h60_anvishud_fnc_toggleHud;";
   };
   FMS_BTN(FMS_4,"BRT")
     buttonUp = QUOTE([ARR_2((_this select 0),1)] call hct_h60_anvishud_fnc_changeBrightness);
