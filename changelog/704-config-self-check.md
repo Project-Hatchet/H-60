@@ -1,0 +1,2 @@
+- Add an H-60 CONFIG line to the IVHMS page that shows whether the aircraft is as it shipped, or another addon has changed how part of it works. Liveries do not count, and it only reports: nothing is changed or blocked
+- Write the same check to the RPT log for troubleshooting

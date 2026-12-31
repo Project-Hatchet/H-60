@@ -142,6 +142,7 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 #define USERMFDV_STNHANGR 82 // Right station hang, 1 / 0 - the red cross on the FLIR weapons page
 #define USERMFDV_CMWSFAIL 86 // CMWS failed, 1 / 0 - the ASE symbols on the TAC and FLIR pages
 #define USERMFDV_FLIRFAIL 87 // FLIR failed, 1 / 0 - read by the FLIR pages
+#define USERMFDV_IVHMSMODIFIED 88 // H-60 CONFIG on the IVHMS page is not STANDARD, 1 / 0 - fnc_ivhmsConfig
 #define USERMFDV_HELLFIRE_BOX 90 // HF engagement box
 #define USERMFDV_HELLFIRE_TRA 91 // HF Trajectory
 #define USERMFDV_PRI_CH 92 // PRI CHAN
@@ -166,7 +167,7 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 // User MFD Texts: the one list of text boxes (setUserMFDText / source = "userText" in MFD
 // config). Same rule as the values above. The row is the same size as the value row.
 // Several boxes are used by more than one page. That is safe only because those pages are
-// never drawn at the same time on one screen, and fnc_switchPage blanks boxes 0-19 when the
+// never drawn at the same time on one screen, and fnc_switchPage blanks boxes 1-19 and 31-40 when the
 // IVHMS page is left. A share is written as a second name that points at the first.
 // Free: 0, 12, 25-29, 43, 44, and everything from 84 up.
 #define USERMFDT_WPNAME 7 // Selected waypoint name - FMS, ND, PFD, HMD
@@ -249,6 +250,8 @@ if (_unit isNotEqualTo (driver _vehicle) && {(_vehicle unitTurret _unit) isNotEq
 #define USERMFDT_IVHMS_CONFIG USERMFDT_WIND
 #define USERMFDT_IVHMS_ACELABEL 13 // written by fnc_ivhms, no page draws it
 #define USERMFDT_IVHMS_CBALABEL USERMFDT_OVERLAY2 // written by fnc_ivhms; the IVHMS page does not draw it
+#define USERMFDT_IVHMS_INTEGRITY1 USERMFDT_JVMF1
+#define USERMFDT_IVHMS_INTEGRITY2 USERMFDT_JVMF2
 #define USERMFDT_IVHMS_MODS1 USERMFDT_JVMF8
 #define USERMFDT_IVHMS_MODS2 USERMFDT_JVMF9
 #define USERMFDT_IVHMS_MODS3 USERMFDT_JVMF10

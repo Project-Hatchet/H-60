@@ -75,6 +75,8 @@ switch (true) do {
 if (!(_pageIndex in [MFD_PAGE_IVHMS,MFD_PAGE_IVHMS_NUMS])) then {
     if (!hct_h60_mfd_allowText) then {
       for "_i" from USERMFDT_IVHMS_FRAMEWORK to USERMFDT_OVERLAY6 step 1 do { _vehicle setUserMFDText [_i, ""]; };
+      // The JVMF lines it borrowed too: with no messages nothing else would clear them
+      for "_i" from USERMFDT_JVMF1 to USERMFDT_JVMF10 do { _vehicle setUserMFDText [_i, ""]; };
     };
     hct_h60_mfd_allowText = true;
     {

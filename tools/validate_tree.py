@@ -326,8 +326,8 @@ CORE_CONFIG_PLACEHOLDERS = {
 }
 # Developer tools show Core's debug texts on purpose (Phase 4 ruling R3).
 CORE_INTERNAL_ALLOWED = {"addons/h60_misc/functions/fnc_devPanel.sqf", "addons/h60_misc/functions/fnc_quickstart.sqf"}
-# Not variables: Core's CfgPatches class and PBO prefix.
-CORE_LITERALS = {"bmkhs_helisim"}
+# Not variables: Core's CfgPatches class and PBO prefix, and its CfgFunctions class.
+CORE_LITERALS = {"bmkhs_helisim", "bmkhs_helisim_project"}
 
 
 def core_pattern(name, pack_values):
