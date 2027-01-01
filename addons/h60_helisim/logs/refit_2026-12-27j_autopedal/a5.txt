@@ -1,4 +1,0 @@
-longL pack/pack                                      rate at 1/2/3/4 s after:  -50  +41  -24  -50 | worst 2-4 s  56, 4-6 100, 7-9  84 | nose past release: 3 s  -52, end -132 | SWINGS
-longL pack/0.02028,0.004057,0.02028,1                rate at 1/2/3/4 s after:  -51   +8   +0   +1 | worst 2-4 s   8, 4-6   1, 7-9   0 | nose past release: 3 s  -80, end  -77 | stops
-longL pack/0.03,0.004,0.03,1                         rate at 1/2/3/4 s after:  -51  +20   -4   -2 | worst 2-4 s  20, 4-6   2, 7-9   0 | nose past release: 3 s  -76, end  -79 | stops
-longL pack/0.03,0.004,0.045,1                        rate at 1/2/3/4 s after:  -51  +27  -14   -3 | worst 2-4 s  27, 4-6   3, 7-9   0 | nose past release: 3 s  -72, end  -80 | stops

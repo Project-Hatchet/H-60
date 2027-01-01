@@ -1,4 +1,0 @@
-﻿8278 kg (18250 lb), 0 ft, density 1.2250. Hold: no sideslip below 40 kt, wings level from it
-   kt | pitch (real)   | bank  (real) | sideslip (real) | pedal   (real)  | cyc fwd (real)  | cyc left (real) | coll  | torque (real)
-    0 |  +1.37 (     ) | -2.41 (-2.4) |   +0.00 (+0.0)  | -0.001 (      ) | +0.001 (     )  | -0.114 (     )  | 0.613 |  82.5% ( 81.0) 
-    0 kt: ball +0.0421 g (lateral force over the weight - not centered at this hold)

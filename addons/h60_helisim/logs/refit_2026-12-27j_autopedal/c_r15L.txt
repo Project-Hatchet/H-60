@@ -1,3 +1,0 @@
-r15L  pack/0.04,0.01,0.025,1                         rate at 1/2/3/4 s after:  -61   -8   -1   +0 | worst 2-4 s   8, 4-6   0, 7-9   0 | nose past release: 3 s -105, end -104 | stops
-r15L  pack/0.06,0.015,0.0375,1                       rate at 1/2/3/4 s after:  -60  +27  -16   -7 | worst 2-4 s  31, 4-6  19, 7-9   0 | nose past release: 3 s  -73, end  -87 | stops
-r15L  pack/0.08,0.02,0.05,1                          rate at 1/2/3/4 s after:  -59  +32   -8  -45 | worst 2-4 s  49, 4-6  75, 7-9  73 | nose past release: 3 s  -62, end -150 | SWINGS

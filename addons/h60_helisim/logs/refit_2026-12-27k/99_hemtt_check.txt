@@ -1,9 +1,0 @@
-﻿ INFO Config loaded for Hatchet H-60 Pack 0.8.1.0
- INFO Running checks
- INFO Validated 0 files for binarization
- INFO Rapified 85 addon configs
- INFO Auto-added 33 units
- INFO Auto-added 11 weapons
- INFO Compiled 353 sqf files
- INFO Checked 23 stringtables
- INFO HEMTT 1.25.0 is available, please update
